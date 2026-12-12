@@ -2,65 +2,21 @@
   'use strict';
 
   /* ------------------------------------------------------------------------
-     1. Obsidian Dark / Swiss Bone Light Theme Toggle + WebGL2 Sync
+     1. Mount Obsidian Authority Darkroom Visual FX
      ------------------------------------------------------------------------ */
-  var htmlEl = document.documentElement;
-  var themeBtn = document.getElementById('themeToggle');
-  var themeLabel = document.getElementById('themeLabel');
-  var themeMeta = document.querySelector('meta[name="theme-color"]');
-  var heroFxController = null;
-
-  function applyTheme(mode) {
-    htmlEl.setAttribute('data-theme', mode);
-    if (themeLabel) {
-      themeLabel.textContent = mode === 'bone' ? 'Obsidian mode' : 'Bone mode';
-    }
-    if (themeMeta) {
-      themeMeta.setAttribute('content', mode === 'bone' ? '#F2F2EE' : '#0D0E0F');
-    }
-    if (heroFxController && heroFxController.setTheme) {
-      heroFxController.setTheme(mode);
-    }
-    try {
-      localStorage.setItem('sf_theme', mode);
-    } catch (_) {
-      /* ignore storage restrictions */
-    }
-  }
-
-  var savedTheme = 'obsidian';
-  try {
-    var stored = localStorage.getItem('sf_theme');
-    if (stored === 'bone' || stored === 'obsidian') savedTheme = stored;
-  } catch (_) {
-    /* ignore */
-  }
-  applyTheme(savedTheme);
-
-  if (themeBtn) {
-    themeBtn.addEventListener('click', function () {
-      var next = htmlEl.getAttribute('data-theme') === 'bone' ? 'obsidian' : 'bone';
-      applyTheme(next);
-    });
-  }
-
-  /* ------------------------------------------------------------------------
-     2. Boot Garjana Visual Fusion FX (Dipole Hero, Chroma Cards, Wordmark, Clock)
-     ------------------------------------------------------------------------ */
-  if (window.__isdFX) {
-    heroFxController = window.__isdFX.mountDipoleHero(
+  if (window.__sfFX) {
+    window.__sfFX.mountDarkroomField(
       document.getElementById('heroFieldCanvas'),
-      document.getElementById('top'),
-      document.getElementById('heroFieldToggle'),
-      document.getElementById('heroFieldPulse')
+      document.getElementById('top')
     );
-    window.__isdFX.mountChromaRipples(document.getElementById('main-content'));
-    window.__isdFX.mountScrollWordmark(document.getElementById('scrollWordmark'));
-    window.__isdFX.mountColomboClock(document.getElementById('colomboClock'));
+    window.__sfFX.mountMetricScramble();
+    window.__sfFX.mountPortraitReveal();
+    window.__sfFX.mountScrollWordmark(document.getElementById('scrollWordmark'));
+    window.__sfFX.mountColomboClock(document.getElementById('colomboClock'));
   }
 
   /* ------------------------------------------------------------------------
-     3. Accessible Mobile Navigation Drawer
+     2. Accessible Mobile Navigation Drawer
      ------------------------------------------------------------------------ */
   var menuToggle = document.getElementById('menuToggle');
   var mobileDrawer = document.getElementById('mobileDrawer');
@@ -86,199 +42,236 @@
   }
 
   /* ------------------------------------------------------------------------
-     4. Hero Interactive Telemetry Ledger (SecOps & EDR / Cloud & IAM / AppSec & AI)
+     3. Interactive 4-Tab Engineering Proof Console (Oxide Centerpiece)
      ------------------------------------------------------------------------ */
-  var ledgerData = {
-    secops: {
-      header: 'SECOPS & EDR // 24/7 TELEMETRY',
-      status: '-35% MTTR',
-      std: 'MITRE ATT&CK · KQL · TheHive',
-      delivery: 'ISO 27001 · SOC 2',
-      rows: [
-        { id: 'EDR-01', desc: 'CrowdStrike Falcon containment across 5,000+ endpoints', state: 'CONTAINED', kind: 'pass' },
-        { id: 'SIEM-04', desc: 'Wazuh, Elastic Stack, and TheHive correlation pipelines', state: '-50% TRIAGE', kind: 'pass' },
-        { id: 'MAIL-09', desc: 'Mimecast DMARC and impersonation defense rules', state: '-60% BEC', kind: 'pass' },
-        { id: 'NDR-12', desc: 'Darktrace anomaly detection across 300+ segments', state: 'MONITORED', kind: 'fp' }
+  var consoleData = {
+    kql: {
+      filename: 'detect_lotl_token_abuse.kql',
+      badge: '-50% ALERT TRIAGE',
+      tag: 'MITRE T1059.001 · T1078.004',
+      title: 'Behavioral Living-off-the-Land Correlation',
+      desc: 'Correlates encoded PowerShell execution spawned from office or WMI parents against medium- or high-risk Entra ID sign-ins inside a 20-minute window to isolate real compromises from noisy admin tasks.',
+      code: [
+        '// CrowdStrike + Entra ID behavioral correlation (ATT&CK T1059.001)',
+        'let EncodedExec = DeviceProcessEvents',
+        '| where Timestamp > ago(2h)',
+        '| where ProcessCommandLine has_any ("-enc", "FromBase64String")',
+        '| where InitiatingProcessFileName in~ ("winword.exe", "wmiprvse.exe")',
+        '| project ProcTime=Timestamp, DeviceName, AccountUpn, CommandLine;',
+        'SigninLogs',
+        '| where TimeGenerated > ago(2h) and ResultType == "0"',
+        '| where RiskLevelDuringSignIn in ("medium", "high")',
+        '| join kind=inner EncodedExec',
+        '    on $left.UserPrincipalName == $right.AccountUpn',
+        '| where abs(datetime_diff("minute", ProcTime, TimeGenerated)) <= 20',
+        '| project ProcTime, DeviceName, AccountUpn, IPAddress, CommandLine'
+      ].join('\n'),
+      specs: [
+        { k: 'IMPACT', v: '-50% manual SOC alert triage time' },
+        { k: 'TELEMETRY', v: 'CrowdStrike Falcon · Wazuh · Elastic · Sentinel' },
+        { k: 'VALIDATION', v: 'Verified across 15+ Cymulate BAS runs' },
+        { k: 'ALIGNMENT', v: 'MITRE ATT&CK · ISO 27001 · SOC 2' }
       ]
     },
-    cloud: {
-      header: 'CLOUD & ZERO TRUST // POSTURE',
-      status: '+40% HYGIENE',
-      std: 'AWS · Azure · GCP · Zscaler',
-      delivery: '95%+ Patch SLA',
-      rows: [
-        { id: 'CLD-01', desc: 'Python + Qualys API sensor CID audit on AWS, Azure, GCP', state: 'VERIFIED', kind: 'pass' },
-        { id: 'ZTA-05', desc: 'Zscaler ZIA/ZPA access policy for 500+ hybrid staff', state: 'ENFORCED', kind: 'pass' },
-        { id: 'WAF-08', desc: 'Imperva WAF rulesets blocking OWASP and zero-day traffic', state: 'LOCKED', kind: 'pass' },
-        { id: 'PAM-11', desc: 'CyberArk PAM and Keeper privileged vault governance', state: 'HARDENED', kind: 'fp' }
+    python: {
+      filename: 'audit_cloud_sensor_hygiene.py',
+      badge: '+40% CLOUD HYGIENE',
+      tag: 'AWS · AZURE · GCP · QUALYS CAR',
+      title: 'Cross-Cloud CrowdStrike & Qualys Reconciliation',
+      desc: 'Audits live AWS, Microsoft Azure, and GCP workloads against expected CrowdStrike Falcon Customer IDs and triggers automated Qualys CAR API tagging for unmanaged or drifting instances.',
+      code: [
+        '# Reconcile CrowdStrike CID posture across AWS, Azure & GCP',
+        'def audit_sensor_hygiene(cloud_hosts, falcon_cids, qualys):',
+        '    drift = []',
+        '    for host in cloud_hosts:',
+        '        cid = falcon_cids.get(host.instance_id)',
+        '        if cid != EXPECTED_TENANT_CID:',
+        '            drift.append({',
+        '                "cloud": host.provider,',
+        '                "asset_id": host.instance_id,',
+        '                "status": "CID_MISMATCH" if cid else "UNMANAGED",',
+        '            })',
+        '            qualys.tag_asset(host.qualys_id, "secops:remediate")',
+        '    return {"checked": len(cloud_hosts), "flagged": len(drift)}'
+      ].join('\n'),
+      specs: [
+        { k: 'IMPACT', v: '+40% multi-cloud asset hygiene across fleet' },
+        { k: 'PATCH SLA', v: '95%+ critical patching SLA on VMDR & Rapid7' },
+        { k: 'STACK', v: 'Python · PowerShell · Qualys CAR · Falcon API' },
+        { k: 'COVERAGE', v: 'AWS, Microsoft Azure, and Google Cloud' }
       ]
     },
-    appsec: {
-      header: 'APPSEC & AI SECURITY // VALIDATION',
-      status: '>90% SLA FIX',
-      std: 'OWASP · PTES · Cymulate BAS',
-      delivery: 'C|EH v12 Certified',
-      rows: [
-        { id: 'PT-01', desc: 'Manual web pentests via Burp Suite Pro (25+ high findings)', state: 'CLOSED', kind: 'pass' },
-        { id: 'BAS-06', desc: 'Cymulate breach simulations across 15+ ATT&CK paths', state: 'VALIDATED', kind: 'pass' },
-        { id: 'RAG-10', desc: 'Secora AI governance RAG with Entra ID SSO and RBAC', state: 'ISOLATED', kind: 'pass' },
-        { id: 'CFG-14', desc: 'Nessus and MBSS OS baseline hardening across fleet', state: '-30% DRIFT', kind: 'fp' }
+    http: {
+      filename: 'bola_boundary_remediation.http',
+      badge: '25+ HIGH VULNS · >90% SLA',
+      tag: 'BURP SUITE PRO · OWASP API1:2023',
+      title: 'Manual Authorization Verification & Fix Diff',
+      desc: 'Sanitized Burp Suite Pro verification proving cross-tenant object mutation on a billing webhook endpoint, paired with the exact tenant-scoped query diff shipped to close the bug inside SLA.',
+      code: [
+        'PATCH /api/v2/accounts/10482/billing-webhook HTTP/1.1',
+        'Host: portal.target-redacted.internal',
+        'Authorization: Bearer <tenant_b_low_priv_jwt>',
+        'Content-Type: application/json',
+        '',
+        '{"webhook_url": "https://verify.redacted/poc-echo"}',
+        '',
+        '# Response before fix -> HTTP/1.1 200 OK (cross-tenant BOLA)',
+        '--- a/routes/billing.py',
+        '+++ b/routes/billing.py',
+        '- acct = db.get_account(account_id)',
+        '+ acct = db.get_account(account_id, org_id=jwt.org_id)',
+        '+ if not acct: raise HTTPException(403, "Forbidden")'
+      ].join('\n'),
+      specs: [
+        { k: 'OUTCOME', v: '25+ high-severity findings (>90% SLA closed)' },
+        { k: 'TOOLING', v: 'Burp Suite Pro · Nmap · Acunetix · Nessus' },
+        { k: 'BASELINES', v: 'MBSS hardening (-30% configuration drift)' },
+        { k: 'METHOD', v: 'PTES · MITRE ATT&CK · OWASP Top 10' }
+      ]
+    },
+    rag: {
+      filename: 'secora_tenant_rbac_gate.py',
+      badge: 'FAIL-CLOSED ISOLATION',
+      tag: 'ENTRA ID SSO · CHROMADB RBAC',
+      title: 'Fail-Closed Multi-Tenant RAG Policy Guardrail',
+      desc: 'Enforces strict tenant and role claims from Microsoft Entra ID before hybrid Reciprocal Rank Fusion retrieval touches ChromaDB, blocking cross-tenant leakage and prompt-injection payloads.',
+      code: [
+        '# Fail-closed multi-tenant RAG policy gate (Secora)',
+        'def query_policy_corpus(claims, prompt, store):',
+        '    tenant_id = claims.get("tid")',
+        '    roles = set(claims.get("roles", []))',
+        '    if not tenant_id or not roles.intersection(ALLOWED_ROLES):',
+        '        raise PermissionError("Fail-closed: missing tenant")',
+        '    sanitized = guard_prompt_injection(prompt)',
+        '    return store.hybrid_rrf_search(',
+        '        query=sanitized,',
+        '        where={',
+        '            "tenant_id": tenant_id,',
+        '            "clearance": {"$in": list(roles)},',
+        '        },',
+        '        k=6,',
+        '    )'
+      ].join('\n'),
+      specs: [
+        { k: 'PLATFORM', v: 'FastAPI · Next.js 15 · TypeScript · AWS EC2' },
+        { k: 'MODEL', v: 'Anthropic Claude Opus SSE + ChromaDB RRF' },
+        { k: 'CONTROLS', v: 'Entra ID SSO · RBAC · Audit Log · CSP/HSTS' },
+        { k: 'DEFENSE', v: 'Heading-aware chunking & prompt guardrails' }
       ]
     }
   };
 
-  var ledgerHeader = document.getElementById('ledgerHeader');
-  var ledgerStatus = document.getElementById('ledgerStatus');
-  var ledgerRows = document.getElementById('ledgerRows');
-  var ledgerStd = document.getElementById('ledgerStd');
-  var ledgerDelivery = document.getElementById('ledgerDelivery');
-  var ledgerTabs = document.querySelectorAll('.ledger__tab');
+  var consoleTabs = document.querySelectorAll('.console-tab');
+  var consoleFilename = document.getElementById('consoleFilename');
+  var consoleBadge = document.getElementById('consoleBadge');
+  var consoleCode = document.getElementById('consoleCode');
+  var consoleTag = document.getElementById('consoleTag');
+  var consoleTitle = document.getElementById('consoleTitle');
+  var consoleDesc = document.getElementById('consoleDesc');
+  var consoleSpecs = document.getElementById('consoleSpecs');
+  var consoleMeta = document.getElementById('consoleMeta');
+  var consoleCopyBtn = document.getElementById('consoleCopyBtn');
+  var activeConsoleKey = 'kql';
 
-  function renderLedger(key) {
-    var item = ledgerData[key];
-    if (!item || !ledgerRows) return;
-    if (ledgerHeader) ledgerHeader.textContent = item.header;
-    if (ledgerStatus) ledgerStatus.textContent = item.status;
-    if (ledgerStd) ledgerStd.textContent = item.std;
-    if (ledgerDelivery) ledgerDelivery.textContent = item.delivery;
+  function renderConsole(key) {
+    var item = consoleData[key];
+    if (!item) return;
+    activeConsoleKey = key;
 
-    ledgerRows.textContent = '';
-    ledgerRows.classList.remove('step-anim');
-    void ledgerRows.offsetWidth;
-    ledgerRows.classList.add('step-anim');
+    if (consoleFilename) consoleFilename.textContent = item.filename;
+    if (consoleBadge) consoleBadge.textContent = item.badge;
+    if (consoleCode) consoleCode.textContent = item.code;
+    if (consoleTag) consoleTag.textContent = item.tag;
+    if (consoleTitle) consoleTitle.textContent = item.title;
+    if (consoleDesc) consoleDesc.textContent = item.desc;
 
-    item.rows.forEach(function (row) {
-      var rowEl = document.createElement('div');
-      rowEl.className = 'ledger__row';
+    if (consoleSpecs) {
+      consoleSpecs.textContent = '';
+      item.specs.forEach(function (sp) {
+        var row = document.createElement('div');
+        row.className = 'console-dl__row';
 
-      var idEl = document.createElement('span');
-      idEl.className = row.kind === 'fp' ? 'ledger__id ledger__id--muted' : 'ledger__id';
-      idEl.textContent = row.id;
+        var dt = document.createElement('dt');
+        dt.textContent = sp.k;
 
-      var descEl = document.createElement('span');
-      descEl.className = 'ledger__desc';
-      descEl.textContent = row.desc;
+        var dd = document.createElement('dd');
+        dd.textContent = sp.v;
 
-      var chipEl = document.createElement('span');
-      chipEl.className = row.kind === 'fp' ? 'status-chip status-chip--fp' : 'status-chip status-chip--pass';
-      chipEl.textContent = row.state;
+        row.appendChild(dt);
+        row.appendChild(dd);
+        consoleSpecs.appendChild(row);
+      });
+    }
 
-      rowEl.appendChild(idEl);
-      rowEl.appendChild(descEl);
-      rowEl.appendChild(chipEl);
-      ledgerRows.appendChild(rowEl);
-    });
+    if (consoleMeta) {
+      consoleMeta.classList.remove('step-anim');
+      void consoleMeta.offsetWidth;
+      consoleMeta.classList.add('step-anim');
+    }
+    if (consoleCopyBtn) consoleCopyBtn.textContent = 'Copy';
   }
 
-  ledgerTabs.forEach(function (tab) {
+  function selectConsoleTab(key) {
+    consoleTabs.forEach(function (t) {
+      t.setAttribute('aria-selected', t.getAttribute('data-console') === key ? 'true' : 'false');
+    });
+    renderConsole(key);
+  }
+
+  consoleTabs.forEach(function (tab) {
     tab.addEventListener('click', function () {
-      var key = tab.getAttribute('data-ledger');
-      ledgerTabs.forEach(function (t) {
-        t.setAttribute('aria-selected', t === tab ? 'true' : 'false');
-      });
-      renderLedger(key);
+      selectConsoleTab(tab.getAttribute('data-console'));
     });
   });
 
-  /* ------------------------------------------------------------------------
-     5. Interactive 5-Stage SOC Defense Signal Pipeline SVG
-     ------------------------------------------------------------------------ */
-  var defenseStages = [
-    {
-      label: 'STAGE 01 // SURFACE',
-      text: 'Continuous inventory across 5,000+ CrowdStrike and SentinelOne endpoints, AWS, Azure, and GCP accounts, Zscaler ZIA/ZPA gateways, and external web perimeters via Qualys VMDR, CTM 360, and SecurityScorecard.',
-      artifact: 'SCOPE: +40% CLOUD HYGIENE'
-    },
-    {
-      label: 'STAGE 02 // INGEST',
-      text: 'Normalized log collection from CrowdStrike ProcessRollup2, AWS CloudTrail, Entra ID sign-ins, Imperva WAF, and Mimecast gateways into Wazuh, Elastic Stack, Splunk, and FortiSIEM pipelines.',
-      artifact: 'SIGNAL: 24/7 MULTI-CLOUD LOGS'
-    },
-    {
-      label: 'STAGE 03 // CORRELATE',
-      text: 'Behavioral KQL and Elastic correlation rules joining encoded endpoint execution (MITRE T1059.001) with cross-region cloud IAM role assumptions (T1078.004) to cut manual alert triage time by 50%.',
-      artifact: 'IMPACT: -50% MANUAL TRIAGE'
-    },
-    {
-      label: 'STAGE 04 // CONTAIN',
-      text: 'Coordinated response playbooks executing CrowdStrike RTR host isolation, Zscaler ZPA tunnel termination, Entra ID refresh-token revocation, and TheHive / Jira postmortems mapped to ISO 27001 and SOC 2.',
-      artifact: 'IMPACT: -35% INCIDENT MTTR'
-    },
-    {
-      label: 'STAGE 05 // VERIFY',
-      text: 'Controls re-tested through 15+ Cymulate Breach & Attack Simulations, manual Burp Suite Pro web pentesting (>90% findings fixed inside SLA), and Nessus MBSS baseline audits (-30% config drift).',
-      artifact: 'PROOF: 95%+ PATCH SLA'
-    }
-  ];
-
-  var signalNodes = document.querySelectorAll('.signal-node');
-  var defenseReadout = document.getElementById('defenseReadout');
-  var stageLabel = document.getElementById('stageLabel');
-  var stageText = document.getElementById('stageText');
-  var stageArtifact = document.getElementById('stageArtifact');
-
-  function selectStage(idx) {
-    var data = defenseStages[idx];
-    if (!data) return;
-    signalNodes.forEach(function (n, i) {
-      n.setAttribute('aria-pressed', i === idx ? 'true' : 'false');
-    });
-    if (stageLabel) stageLabel.textContent = data.label;
-    if (stageText) stageText.textContent = data.text;
-    if (stageArtifact) stageArtifact.textContent = data.artifact;
-    if (defenseReadout) {
-      defenseReadout.classList.remove('step-anim');
-      void defenseReadout.offsetWidth;
-      defenseReadout.classList.add('step-anim');
-    }
-  }
-
-  signalNodes.forEach(function (node) {
-    var idx = parseInt(node.getAttribute('data-stage'), 10);
-    node.addEventListener('click', function () {
-      selectStage(idx);
-    });
-    node.addEventListener('keydown', function (ev) {
-      if (ev.key === 'Enter' || ev.key === ' ') {
-        ev.preventDefault();
-        selectStage(idx);
+  if (consoleCopyBtn) {
+    consoleCopyBtn.addEventListener('click', function () {
+      var text = consoleData[activeConsoleKey] ? consoleData[activeConsoleKey].code : '';
+      if (!text) return;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () {
+          consoleCopyBtn.textContent = 'Copied';
+          setTimeout(function () { consoleCopyBtn.textContent = 'Copy'; }, 1800);
+        }).catch(function () {
+          consoleCopyBtn.textContent = 'Ready';
+        });
       }
     });
-  });
+  }
 
   /* ------------------------------------------------------------------------
-     6. Filterable 25-Tool Production Arsenal (Real logos/ icons)
+     4. Filterable 25-Platform Production Arsenal (All real logos/ icons)
      ------------------------------------------------------------------------ */
   var arsenalTools = [
-    { name: 'CrowdStrike Falcon', cat: 'edr', catLabel: 'EDR & Email', logo: 'logos/crowdstrike.svg', fit: 'cover', desc: '5,000+ endpoint administration, RTR host isolation, and custom IOA tuning (-35% MTTR).' },
-    { name: 'SentinelOne', cat: 'edr', catLabel: 'EDR & Email', logo: 'logos/sentinelone.svg', fit: 'cover', desc: '500+ agent rollout, Storyline threat hunting, and automated endpoint rollback.' },
+    { name: 'CrowdStrike Falcon', cat: 'edr', catLabel: 'EDR & Email', logos: [{ src: 'logos/crowdstrike.svg', fit: 'cover', alt: 'CrowdStrike' }], desc: '5,000+ endpoint administration, RTR host isolation, and custom IOA tuning (-35% MTTR).' },
+    { name: 'SentinelOne', cat: 'edr', catLabel: 'EDR & Email', logos: [{ src: 'logos/sentinelone.svg', fit: 'cover', alt: 'SentinelOne' }], desc: '500+ agent rollout, Storyline threat hunting, and automated endpoint rollback.' },
     { name: 'Mimecast', cat: 'edr', catLabel: 'EDR & Email', mono: 'MIMECAST', desc: 'DMARC and impersonation defense policies cutting phishing and BEC incidents by 60%.' },
-    { name: 'Cybereason', cat: 'edr', catLabel: 'EDR & Email', logo: 'logos/cybereason.svg', fit: 'cover', desc: 'MalOp process-tree investigation and containment across enterprise hosts.' },
+    { name: 'Cybereason', cat: 'edr', catLabel: 'EDR & Email', logos: [{ src: 'logos/cybereason.svg', fit: 'cover', alt: 'Cybereason' }], desc: 'MalOp process-tree investigation and containment across enterprise hosts.' },
 
     { name: 'Wazuh SIEM/XDR', cat: 'siem', catLabel: 'SIEM & IR', mono: 'WAZUH', desc: 'Full production deployment, custom XML decoders, and active response pipelines.' },
-    { name: 'Splunk', cat: 'siem', catLabel: 'SIEM & IR', logo: 'logos/splunk.svg', fit: 'contain', desc: 'SPL threat hunting queries, correlation searches, and executive SOC dashboards.' },
+    { name: 'Splunk', cat: 'siem', catLabel: 'SIEM & IR', logos: [{ src: 'logos/splunk.svg', fit: 'contain', alt: 'Splunk' }], desc: 'SPL threat hunting queries, correlation searches, and executive SOC dashboards.' },
     { name: 'Elastic Stack (ELK)', cat: 'siem', catLabel: 'SIEM & IR', mono: 'ELASTIC', desc: 'Log ingestion pipelines, Kibana detection rules, and index lifecycle governance.' },
-    { name: 'TheHive & Jira', cat: 'siem', catLabel: 'SIEM & IR', logo: 'logos/jira.svg', fit: 'contain', desc: 'SOC case management, observable enrichment, and incident SLA tracking (-50% triage).' },
-    { name: 'Microsoft Sentinel / KQL', cat: 'siem', catLabel: 'SIEM & IR', logo: 'logos/azure.svg', fit: 'contain', desc: 'Behavioral KQL query writing for endpoint, identity, and cloud alert correlation.' },
-    { name: 'McAfee ESM & FortiSIEM', cat: 'siem', catLabel: 'SIEM & IR', logo: 'logos/mcafee.svg', fit: 'cover', desc: '24/7 MSSP multi-tenant log correlation, alert triage, and compliance reporting.' },
+    { name: 'TheHive & Jira', cat: 'siem', catLabel: 'SIEM & IR', logos: [{ src: 'logos/jira.svg', fit: 'contain', alt: 'Jira' }], desc: 'SOC case management, observable enrichment, and incident SLA tracking (-50% triage).' },
+    { name: 'Microsoft Sentinel / KQL', cat: 'siem', catLabel: 'SIEM & IR', logos: [{ src: 'logos/azure.svg', fit: 'contain', alt: 'Microsoft Azure Sentinel' }], desc: 'Behavioral KQL query writing for endpoint, identity, and cloud alert correlation.' },
+    { name: 'McAfee ESM & FortiSIEM', cat: 'siem', catLabel: 'SIEM & IR', logos: [{ src: 'logos/mcafee.svg', fit: 'cover', alt: 'McAfee' }, { src: 'logos/fortinet.svg', fit: 'cover', alt: 'Fortinet' }], desc: '24/7 MSSP multi-tenant log correlation, alert triage, and compliance reporting.' },
 
-    { name: 'AWS Security', cat: 'cloud', catLabel: 'Cloud & Zero Trust', logo: 'logos/aws.svg', fit: 'contain', desc: 'CloudTrail, GuardDuty, EC2 hardening, and cross-cloud sensor compliance automation.' },
-    { name: 'Microsoft Azure & Defender', cat: 'cloud', catLabel: 'Cloud & Zero Trust', logo: 'logos/azure.svg', fit: 'contain', desc: 'Defender for Cloud, Entra ID SSO, and MCAS governance across 20+ client tenants.' },
+    { name: 'AWS Security', cat: 'cloud', catLabel: 'Cloud & Zero Trust', logos: [{ src: 'logos/aws.svg', fit: 'contain', alt: 'AWS' }], desc: 'CloudTrail, GuardDuty, EC2 hardening, and cross-cloud sensor compliance automation.' },
+    { name: 'Microsoft Azure & Defender', cat: 'cloud', catLabel: 'Cloud & Zero Trust', logos: [{ src: 'logos/azure.svg', fit: 'contain', alt: 'Azure' }], desc: 'Defender for Cloud, Entra ID SSO, and MCAS governance across 20+ client tenants.' },
     { name: 'Google Cloud (GCP)', cat: 'cloud', catLabel: 'Cloud & Zero Trust', mono: 'GCP', desc: 'Multi-cloud workload inventory and automated CrowdStrike CID compliance checks.' },
-    { name: 'Zscaler ZIA / ZPA', cat: 'cloud', catLabel: 'Cloud & Zero Trust', logo: 'logos/zscaler.svg', fit: 'cover', desc: 'Zero-trust web and private application access policies for 500+ hybrid staff.' },
+    { name: 'Zscaler ZIA / ZPA', cat: 'cloud', catLabel: 'Cloud & Zero Trust', logos: [{ src: 'logos/zscaler.svg', fit: 'cover', alt: 'Zscaler' }], desc: 'Zero-trust web and private application access policies for 500+ hybrid staff.' },
     { name: 'Imperva WAF', cat: 'cloud', catLabel: 'Cloud & Zero Trust', mono: 'IMPERVA', desc: 'Web application firewall rulesets blocking OWASP Top 10 and zero-day exploit traffic.' },
-    { name: 'Fortinet & Palo Alto', cat: 'cloud', catLabel: 'Cloud & Zero Trust', logo: 'logos/paloalto.svg', fit: 'cover', desc: 'NGFW, FortiGate, Prisma, and IDS/IPS policy management at 99.5%+ control uptime.' },
+    { name: 'Fortinet & Palo Alto', cat: 'cloud', catLabel: 'Cloud & Zero Trust', logos: [{ src: 'logos/paloalto.svg', fit: 'cover', alt: 'Palo Alto' }, { src: 'logos/fortinet.svg', fit: 'cover', alt: 'Fortinet' }], desc: 'NGFW, FortiGate, Prisma, and IDS/IPS policy management at 99.5%+ control uptime.' },
 
-    { name: 'Qualys VMDR & TotalCloud', cat: 'vuln', catLabel: 'Vuln & AppSec', logo: 'logos/qualys.svg', fit: 'cover', desc: 'Vulnerability management and Python CAR API automation (+40% hygiene, 95%+ SLA).' },
-    { name: 'Nessus & Rapid7', cat: 'vuln', catLabel: 'Vuln & AppSec', logo: 'logos/rapid7.svg', fit: 'cover', desc: 'OS and network vulnerability scanning alongside MBSS baseline audits (-30% drift).' },
-    { name: 'Burp Suite Pro', cat: 'vuln', catLabel: 'Vuln & AppSec', logo: 'logos/burpsuite.svg', fit: 'cover', desc: 'Manual web application and API penetration testing (25+ high-severity findings).' },
+    { name: 'Qualys VMDR & TotalCloud', cat: 'vuln', catLabel: 'Vuln & AppSec', logos: [{ src: 'logos/qualys.svg', fit: 'cover', alt: 'Qualys' }], desc: 'Vulnerability management and Python CAR API automation (+40% hygiene, 95%+ SLA).' },
+    { name: 'Nessus & Rapid7', cat: 'vuln', catLabel: 'Vuln & AppSec', logos: [{ src: 'logos/tenable.svg', fit: 'cover', alt: 'Tenable Nessus' }, { src: 'logos/rapid7.svg', fit: 'cover', alt: 'Rapid7' }], desc: 'OS and network vulnerability scanning alongside MBSS baseline audits (-30% drift).' },
+    { name: 'Burp Suite Pro', cat: 'vuln', catLabel: 'Vuln & AppSec', logos: [{ src: 'logos/burpsuite.svg', fit: 'cover', alt: 'Burp Suite' }], desc: 'Manual web application and API penetration testing (25+ high-severity findings).' },
     { name: 'Cymulate BAS', cat: 'vuln', catLabel: 'Vuln & AppSec', mono: 'CYMULATE', desc: '15+ MITRE ATT&CK breach and attack simulation campaigns validating live controls.' },
-    { name: 'Nmap, OWASP ZAP & Acunetix', cat: 'vuln', catLabel: 'Vuln & AppSec', logo: 'logos/owasp.svg', fit: 'cover', desc: 'Network reconnaissance, service enumeration, and automated DAST correlation.' },
-    { name: 'SecurityScorecard & CTM 360', cat: 'vuln', catLabel: 'Vuln & AppSec', logo: 'logos/securityscorecard.svg', fit: 'cover', desc: 'Continuous external attack surface monitoring and third-party vendor risk tracking.' },
+    { name: 'Nmap, OWASP ZAP & Acunetix', cat: 'vuln', catLabel: 'Vuln & AppSec', logos: [{ src: 'logos/nmap.svg', fit: 'cover', alt: 'Nmap' }, { src: 'logos/owasp.svg', fit: 'cover', alt: 'OWASP' }, { src: 'logos/acunetix.svg', fit: 'cover', alt: 'Acunetix' }], desc: 'Network reconnaissance, service enumeration, and automated DAST correlation.' },
+    { name: 'SecurityScorecard & CTM 360', cat: 'vuln', catLabel: 'Vuln & AppSec', logos: [{ src: 'logos/securityscorecard.svg', fit: 'cover', alt: 'SecurityScorecard' }], desc: 'Continuous external attack surface monitoring and third-party vendor risk tracking.' },
 
-    { name: 'CyberArk PAM', cat: 'identity', catLabel: 'Identity & NDR', logo: 'logos/cyberark.svg', fit: 'cover', desc: 'Privileged account vaulting, session isolation, and CyberArk L1 Trustee certified.' },
-    { name: 'Keeper & BeyondTrust', cat: 'identity', catLabel: 'Identity & NDR', logo: 'logos/keeper.svg', fit: 'cover', desc: 'Enterprise secrets management and endpoint privilege governance across teams.' },
-    { name: 'Darktrace NDR', cat: 'identity', catLabel: 'Identity & NDR', logo: 'logos/darktrace.svg', fit: 'cover', desc: 'Behavioral network anomaly detection and insider threat visibility on 300+ segments.' }
+    { name: 'CyberArk PAM', cat: 'identity', catLabel: 'Identity & NDR', logos: [{ src: 'logos/cyberark.svg', fit: 'cover', alt: 'CyberArk' }], desc: 'Privileged account vaulting, session isolation, and CyberArk L1 Trustee certified.' },
+    { name: 'Keeper & BeyondTrust', cat: 'identity', catLabel: 'Identity & NDR', logos: [{ src: 'logos/keeper.svg', fit: 'cover', alt: 'Keeper' }], desc: 'Enterprise secrets management and endpoint privilege governance across teams.' },
+    { name: 'Darktrace NDR', cat: 'identity', catLabel: 'Identity & NDR', logos: [{ src: 'logos/darktrace.svg', fit: 'cover', alt: 'Darktrace' }], desc: 'Behavioral network anomaly detection and insider threat visibility on 300+ segments.' }
   ];
 
   var arsenalGrid = document.getElementById('arsenalGrid');
@@ -302,31 +295,41 @@
       var top = document.createElement('div');
       top.className = 'arsenal-card__top';
 
-      var logoWrap = document.createElement('div');
-      logoWrap.className = 'arsenal-logo';
+      var logosGroup = document.createElement('div');
+      logosGroup.className = 'arsenal-logos';
 
-      if (tool.logo) {
-        var img = document.createElement('img');
-        img.src = tool.logo;
-        img.alt = tool.name + ' logo';
-        img.width = 76;
-        img.height = 32;
-        img.loading = 'lazy';
-        img.decoding = 'async';
-        img.className = tool.fit === 'contain' ? 'arsenal-logo__img--contain' : 'arsenal-logo__img--cover';
-        logoWrap.appendChild(img);
+      if (tool.logos && tool.logos.length) {
+        tool.logos.forEach(function (lg) {
+          var box = document.createElement('div');
+          box.className = 'arsenal-logo';
+
+          var img = document.createElement('img');
+          img.src = lg.src;
+          img.alt = lg.alt + ' logo';
+          img.width = 62;
+          img.height = 24;
+          img.loading = 'lazy';
+          img.decoding = 'async';
+          img.className = lg.fit === 'contain' ? 'arsenal-logo__img--contain' : 'arsenal-logo__img--cover';
+          box.appendChild(img);
+          logosGroup.appendChild(box);
+        });
       } else {
+        var boxMono = document.createElement('div');
+        boxMono.className = 'arsenal-logo';
+
         var mono = document.createElement('span');
         mono.className = 'arsenal-logo__mono';
         mono.textContent = tool.mono;
-        logoWrap.appendChild(mono);
+        boxMono.appendChild(mono);
+        logosGroup.appendChild(boxMono);
       }
 
       var catSpan = document.createElement('span');
       catSpan.className = 'arsenal-cat';
       catSpan.textContent = tool.catLabel;
 
-      top.appendChild(logoWrap);
+      top.appendChild(logosGroup);
       top.appendChild(catSpan);
 
       var title = document.createElement('h3');
@@ -360,7 +363,7 @@
   renderArsenal('all');
 
   /* ------------------------------------------------------------------------
-     7. Verified 16-Episode Podcast Archive Filter (Real local thumbnails/)
+     5. Verified 16-Episode Broadcast Archive (Real local thumbnails/)
      ------------------------------------------------------------------------ */
   var episodes = [
     { id: '3eRaN8HDpLw', date: 'Sep 2026', show: 'Global Watch', title: 'Are We Already Under AI Control?', topic: 'ai', url: 'https://youtu.be/3eRaN8HDpLw' },
@@ -406,8 +409,8 @@
       thumb.className = 'episode-row__thumb';
       thumb.src = 'thumbnails/' + ep.id + '.jpg';
       thumb.alt = ep.title;
-      thumb.width = 112;
-      thumb.height = 63;
+      thumb.width = 96;
+      thumb.height = 54;
       thumb.loading = 'lazy';
       thumb.decoding = 'async';
 
@@ -425,7 +428,7 @@
 
       var link = document.createElement('span');
       link.className = 'episode-row__link';
-      link.textContent = 'Watch episode';
+      link.textContent = 'Watch ->';
 
       row.appendChild(thumb);
       row.appendChild(body);
@@ -448,7 +451,7 @@
 
       var action = document.createElement('span');
       action.className = 'episode-row__link';
-      action.textContent = 'Expand archive';
+      action.textContent = 'Expand ->';
 
       moreRow.appendChild(tag);
       moreRow.appendChild(label);
@@ -473,16 +476,19 @@
   renderEpisodes('all', false);
 
   /* ------------------------------------------------------------------------
-     8. Global '/' Command-Palette Finder Modal
+     6. Global '/' Command Index Modal
      ------------------------------------------------------------------------ */
   var finderIndex = [
     { title: 'Download Curriculum Vitae (Sandaru_Fernando_CV.pdf)', cat: 'DOCUMENT', href: '/Sandaru_Fernando_CV.pdf', external: true, keys: 'cv resume pdf download' },
-    { title: 'Five-Stage SOC Defense Signal Pipeline', cat: 'DEFENSE', href: '#capabilities', keys: 'surface ingest correlate contain verify soc siem kql' },
-    { title: 'Independent Cloud & Security Consultant — InfoSec Diaries', cat: 'ROLE 01', href: '#experience', keys: 'freelance consultant educator infosec diaries aws azure gcp' },
-    { title: 'SecOps Analyst — CORA Group / Carlson / Kognitiv', cat: 'ROLE 02', href: '#experience', keys: 'cora carlson kognitiv crowdstrike qualys zscaler imperva mimecast' },
-    { title: 'Senior Executive, Penetration Testing — Dialog Axiata PLC', cat: 'ROLE 03', href: '#experience', keys: 'dialog axiata pentest burp cymulate bas nessus mbss' },
-    { title: 'Associate Engineer, Network & Security — N-Able (Pvt) Ltd', cat: 'ROLE 04', href: '#experience', keys: 'n-able wazuh elk thehive sentinelone soc l2' },
-    { title: 'Deputy SOC Lead & Analyst — CryptoGen (Pvt) Ltd', cat: 'ROLE 05', href: '#experience', keys: 'cryptogen mssp darktrace azure defender mcas' },
+    { title: 'Console: KQL Behavioral Detection Query', cat: 'CONSOLE 01', href: '#console', consoleTab: 'kql', keys: 'kql detection crowdstrike siem mitre att&ck triage' },
+    { title: 'Console: Python Cross-Cloud Hygiene Script', cat: 'CONSOLE 02', href: '#console', consoleTab: 'python', keys: 'python aws azure gcp qualys car cid cloud hygiene' },
+    { title: 'Console: HTTP Manual AppSec BOLA Proof', cat: 'CONSOLE 03', href: '#console', consoleTab: 'http', keys: 'burp suite http bola api appsec pentest diff' },
+    { title: 'Console: Secora Fail-Closed RAG RBAC Gate', cat: 'CONSOLE 04', href: '#console', consoleTab: 'rag', keys: 'secora ai rag entra sso chromadb rbac guardrail' },
+    { title: 'Independent Cloud & Security Consultant · InfoSec Diaries', cat: 'ROLE 01', href: '#experience', keys: 'freelance consultant educator infosec diaries aws azure gcp' },
+    { title: 'SecOps Analyst · CORA Group / Carlson / Kognitiv', cat: 'ROLE 02', href: '#experience', keys: 'cora carlson kognitiv crowdstrike qualys zscaler imperva mimecast' },
+    { title: 'Senior Executive, Penetration Testing · Dialog Axiata PLC', cat: 'ROLE 03', href: '#experience', keys: 'dialog axiata pentest burp cymulate bas nessus mbss' },
+    { title: 'Associate Engineer, Network & Security · N-Able (Pvt) Ltd', cat: 'ROLE 04', href: '#experience', keys: 'n-able wazuh elk thehive sentinelone soc l2' },
+    { title: 'Deputy SOC Lead & Analyst · CryptoGen (Pvt) Ltd', cat: 'ROLE 05', href: '#experience', keys: 'cryptogen mssp darktrace azure defender mcas' },
     { title: 'Secora: AI Policy & Governance Assistant', cat: 'PROJECT 01', href: '#projects', keys: 'secora ai rag fastapi nextjs chromadb claude entra sso rbac' },
     { title: 'Cross-Cloud CrowdStrike & Qualys Hygiene Engine', cat: 'PROJECT 02', href: '#projects', keys: 'python qualys api crowdstrike cid aws azure gcp' },
     { title: 'Production Open-Source SIEM Stack (Wazuh + ELK + TheHive)', cat: 'PROJECT 03', href: '#projects', keys: 'siem wazuh elastic thehive detection rules' },
@@ -492,7 +498,7 @@
     { title: 'InfoSec Diaries Practice (infosecdiaries.vercel.app)', cat: 'ECOSYSTEM', href: 'https://infosecdiaries.vercel.app/', external: true, keys: 'infosec diaries website practice va consultation' },
     { title: 'NIBM CertHub ISC2 CC Academy Portal', cat: 'ECOSYSTEM', href: 'https://nibmcc-academy.vercel.app/', external: true, keys: 'nibm isc2 cc academy portal labs' },
     { title: 'InfoSec Diaries LinkedIn Company Page', cat: 'ECOSYSTEM', href: 'https://www.linkedin.com/company/infosecdiaries/', external: true, keys: 'linkedin company infosec diaries' },
-    { title: 'Contact Sandaru Fernando (hansakasandaru99@gmail.com)', cat: 'CONTACT', href: '#contact', keys: 'email linkedin github contact hiring remote relocation uae' }
+    { title: 'Direct Contact (hansakasandaru99@gmail.com)', cat: 'CONTACT', href: '#contact', keys: 'email linkedin github contact hiring remote relocation uae' }
   ];
 
   arsenalTools.forEach(function (tool) {
@@ -537,7 +543,7 @@
     if (!currentMatches.length) {
       var empty = document.createElement('div');
       empty.className = 'finder-item';
-      empty.textContent = 'No matching roles, projects, tools, certifications, or broadcasts.';
+      empty.textContent = 'No matching entries found.';
       finderList.appendChild(empty);
       return;
     }
@@ -549,7 +555,6 @@
       btn.setAttribute('role', 'option');
 
       var t = document.createElement('span');
-      t.className = 'finder-item__title';
       t.textContent = entry.title;
 
       var c = document.createElement('span');
@@ -579,6 +584,7 @@
     if (entry.external) {
       window.open(entry.href, '_blank', 'noopener,noreferrer');
     } else {
+      if (entry.consoleTab) selectConsoleTab(entry.consoleTab);
       if (entry.arsenalCat) setArsenalFilter(entry.arsenalCat);
       var target = document.querySelector(entry.href);
       if (target) target.scrollIntoView({ behavior: 'auto' });
@@ -663,7 +669,7 @@
   });
 
   /* ------------------------------------------------------------------------
-     9. Copy Email Address Action
+     7. Copy Email Address Action
      ------------------------------------------------------------------------ */
   var copyEmailBtn = document.getElementById('copyEmailBtn');
   var copyEmailStatus = document.getElementById('copyEmailStatus');

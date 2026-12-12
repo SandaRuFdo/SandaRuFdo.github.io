@@ -1,15 +1,15 @@
 <!DOCTYPE html>
-<html lang="en" data-type="service" data-theme="obsidian">
+<html lang="en" data-type="service">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="page-type" content="service">
   <meta name="site-kind" content="software">
-  <meta name="theme-color" content="#0D0E0F">
+  <meta name="theme-color" content="#050709">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Sandaru Fernando — Senior SecOps, Cloud Security &amp; Detection Engineer</title>
-  <meta name="description" content="Engineering portfolio of Sandaru Fernando, Senior Security Operations, Cloud Security, Detection Engineering, AppSec, and AI Security Engineer based in Colombo, Sri Lanka. Immediate joiner open to Global Remote, international relocation, and UAE roles.">
+  <meta name="description" content="Personal engineering portfolio of Sandaru Fernando, Senior Security Operations, Cloud Security, Detection Engineering, AppSec, and AI Security Engineer based in Colombo, Sri Lanka. Immediate joiner open to Global Remote, international relocation, and UAE roles.">
   <meta name="author" content="Sandaru Fernando">
   <link rel="canonical" href="https://sandarufdo.github.io/">
   <meta property="og:type" content="profile">
@@ -22,7 +22,7 @@
   <meta property="og:image:alt" content="Sandaru Fernando, Senior SecOps and Cloud Security Engineer">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Sandaru Fernando — Senior SecOps &amp; Cloud Security Engineer">
-  <meta name="twitter:description" content="Senior Security Operations, Cloud Security, Detection, AppSec, and AI Security Engineer. Immediate joiner open to Global Remote and Relocation.">
+  <meta name="twitter:description" content="Senior Security Operations, Cloud Security, Detection, AppSec, and AI Security Engineer. Immediate joiner open to Global Remote, international relocation, and UAE roles.">
   <meta name="twitter:image" content="https://sandarufdo.github.io/profile_cyber.png">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -30,7 +30,7 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <script type="application/ld+json">
   {
@@ -99,40 +99,34 @@
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
-  <header class="site-header">
-    <div class="wrap nav-inner">
-      <a class="brand-lockup" href="#top" aria-label="Sandaru Fernando portfolio home">
-        <svg viewBox="0 0 64 64" width="32" height="32" aria-hidden="true">
+  <!-- FLOATING TRANSLUCENT GLASS NAVIGATION -->
+  <header class="nav-shell">
+    <div class="nav-bar">
+      <a class="brand" href="#top" aria-label="Sandaru Fernando portfolio home">
+        <svg class="brand__mark" viewBox="0 0 64 64" width="26" height="26" aria-hidden="true">
           <g fill="#E84A1B">
             <path d="M8 8 H32 V17 H17 V27 H32 V56 H8 V47 H23 V36 H8 Z"/>
             <path d="M36 8 H56 V17 H45 V28 H54 V37 H45 V56 H36 Z"/>
           </g>
         </svg>
-        <span class="brand-lockup__text">
-          <span class="brand-lockup__name">SANDARU FERNANDO</span>
-          <span class="brand-lockup__sub">// SECOPS · CLOUD · APPSEC · AI</span>
-        </span>
+        <span class="brand__name">Sandaru Fernando</span>
       </a>
 
       <nav class="nav-links" aria-label="Primary navigation">
-        <a href="#capabilities">Defense</a>
+        <a href="#console">Console</a>
         <a href="#experience">Experience</a>
-        <a href="#projects">Projects</a>
+        <a href="#projects">Systems</a>
         <a href="#arsenal">Arsenal</a>
-        <a href="#broadcasts">Broadcasts</a>
-        <a href="#contact">Contact</a>
+        <a href="#broadcasts">Signal</a>
       </nav>
 
       <div class="nav-actions">
-        <button type="button" class="icon-btn" id="finderOpenBtn" aria-label="Open quick command finder">
-          <span>Search</span>
-          <span class="kbd-hint">/</span>
+        <button type="button" class="nav-icon-btn" id="finderOpenBtn" aria-label="Open command index">
+          <span>Index</span>
+          <span class="kbd">/</span>
         </button>
-        <button type="button" class="icon-btn" id="themeToggle" aria-label="Switch between Obsidian dark and Swiss Bone light theme">
-          <span id="themeLabel">Bone mode</span>
-        </button>
-        <a class="btn nav-cta-desktop" href="/Sandaru_Fernando_CV.pdf" target="_blank" rel="noopener noreferrer">Download CV</a>
-        <button type="button" class="icon-btn menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Open navigation menu">
+        <a class="btn-primary nav-cta" href="/Sandaru_Fernando_CV.pdf" target="_blank" rel="noopener noreferrer">Download CV</a>
+        <button type="button" class="nav-icon-btn menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Open navigation menu">
           Menu
         </button>
       </div>
@@ -140,229 +134,238 @@
   </header>
 
   <nav class="mobile-drawer" id="mobileDrawer" data-open="false" aria-label="Mobile navigation">
-    <a href="#capabilities">Defense architecture</a>
-    <a href="#experience">Operational record</a>
-    <a href="#projects">Built and shipped</a>
-    <a href="#arsenal">Production arsenal</a>
-    <a href="#broadcasts">Broadcasts and signal</a>
-    <a href="#contact">Direct contact</a>
-    <button type="button" class="btn btn-ghost" id="mobileFinderBtn">Open command search</button>
-    <a class="btn" href="/Sandaru_Fernando_CV.pdf" target="_blank" rel="noopener noreferrer">Download CV (PDF)</a>
+    <a href="#console">Engineering Console</a>
+    <a href="#experience">Operational Record</a>
+    <a href="#projects">Built Systems</a>
+    <a href="#arsenal">Production Arsenal</a>
+    <a href="#broadcasts">Peer Signal &amp; Broadcasts</a>
+    <a href="#contact">Direct Contact</a>
+    <button type="button" class="btn-glass" id="mobileFinderBtn">Open Command Index</button>
+    <a class="btn-primary" href="/Sandaru_Fernando_CV.pdf" target="_blank" rel="noopener noreferrer">Download CV (PDF)</a>
   </nav>
 
   <main id="main-content">
-    <!-- HERO: WEBGL2 ACOUSTIC-CYBER DIPOLE FIELD + TELEMETRY LEDGER -->
-    <section id="top" class="band band--hero" data-enter>
-      <canvas id="heroFieldCanvas" class="isd-hero-canvas" aria-hidden="true"></canvas>
-      <div class="isd-grain" aria-hidden="true"></div>
-      <div class="wrap">
-        <div class="hero-grid">
-          <div class="hero-animate">
-            <span class="isd-tag"><span class="rec-dot" aria-hidden="true"></span>IMMEDIATE JOINER · COLOMBO · GLOBAL REMOTE &amp; RELOCATION</span>
-            <h1 class="hero-title">Sandaru <span class="hero-title__accent">Fernando</span></h1>
-            <p class="hero-lead">Senior Security Operations and Cloud Security Engineer defending 5,000+ enterprise endpoints across AWS, Azure, and GCP through KQL detection engineering, 24/7 incident response, manual penetration testing, and AI governance.</p>
-            <div class="hero-actions hero-animate hero-animate--d2">
-              <a class="btn" href="/Sandaru_Fernando_CV.pdf" target="_blank" rel="noopener noreferrer">Download CV</a>
-              <a class="btn btn-ghost" href="#experience">Inspect track record</a>
-            </div>
-            <div class="stats-strip hero-animate hero-animate--d3">
-              <div class="stats-cell">
-                <div class="stats-cell__num">5+ Years</div>
-                <div class="stats-cell__label">Enterprise SecOps &amp; Cloud</div>
-              </div>
-              <div class="stats-cell">
-                <div class="stats-cell__num">5,000+ Endpoints</div>
-                <div class="stats-cell__label">CrowdStrike &amp; SentinelOne</div>
-              </div>
-              <div class="stats-cell">
-                <div class="stats-cell__num">-35% MTTR</div>
-                <div class="stats-cell__label">24/7 Incident Containment</div>
-              </div>
-            </div>
+    <!-- HERO: DARKROOM EDITORIAL PORTRAIT + EXECUTIVE SIGNAL -->
+    <section id="top" class="hero">
+      <canvas id="heroFieldCanvas" class="hero__canvas" aria-hidden="true"></canvas>
+      <div class="hero__beam" aria-hidden="true"></div>
+      <div class="grain" aria-hidden="true"></div>
+
+      <div class="wrap hero__grid">
+        <div class="hero__copy">
+          <div class="eyebrow">
+            <span class="ok-dot" aria-hidden="true"></span>
+            <span>IMMEDIATE JOINER · COLOMBO · GLOBAL REMOTE &amp; UAE</span>
           </div>
 
-          <div class="hero-animate hero-animate--d2">
-            <div class="ledger isd-frame" aria-label="Interactive security telemetry ledger">
-              <div class="ledger__top">
-                <span id="ledgerHeader">SECOPS &amp; EDR // 24/7 TELEMETRY</span>
-                <span class="ledger__badge" id="ledgerStatus">-35% MTTR</span>
-              </div>
-              <div class="ledger__tabs" role="tablist" aria-label="Engineering discipline telemetry">
-                <button type="button" class="ledger__tab" role="tab" aria-selected="true" data-ledger="secops">SecOps &amp; EDR</button>
-                <button type="button" class="ledger__tab" role="tab" aria-selected="false" data-ledger="cloud">Cloud &amp; IAM</button>
-                <button type="button" class="ledger__tab" role="tab" aria-selected="false" data-ledger="appsec">AppSec &amp; AI</button>
-              </div>
-              <div class="ledger__rows" id="ledgerRows" aria-live="polite">
-                <div class="ledger__row">
-                  <span class="ledger__id">EDR-01</span>
-                  <span class="ledger__desc">CrowdStrike Falcon containment across 5,000+ endpoints</span>
-                  <span class="status-chip status-chip--pass">CONTAINED</span>
-                </div>
-                <div class="ledger__row">
-                  <span class="ledger__id">SIEM-04</span>
-                  <span class="ledger__desc">Wazuh, Elastic Stack, and TheHive correlation pipelines</span>
-                  <span class="status-chip status-chip--pass">-50% TRIAGE</span>
-                </div>
-                <div class="ledger__row">
-                  <span class="ledger__id">MAIL-09</span>
-                  <span class="ledger__desc">Mimecast DMARC and impersonation defense rules</span>
-                  <span class="status-chip status-chip--pass">-60% BEC</span>
-                </div>
-                <div class="ledger__row">
-                  <span class="ledger__id ledger__id--muted">NDR-12</span>
-                  <span class="ledger__desc">Darktrace anomaly detection across 300+ segments</span>
-                  <span class="status-chip status-chip--fp">MONITORED</span>
-                </div>
-              </div>
-              <div class="ledger__foot">
-                <span id="ledgerStd">MITRE ATT&amp;CK · KQL · TheHive</span>
-                <span id="ledgerDelivery">ISO 27001 · SOC 2</span>
-              </div>
+          <h1 class="hero__title">Sandaru Fernando.</h1>
+
+          <p class="hero__manifesto">Break systems honestly. Build clean fixes. Mentor clearly with zero ego.</p>
+
+          <p class="hero__lead">
+            Senior Security Operations and Cloud Security Engineer defending
+            <strong>5,000+ endpoints</strong> across <strong>AWS, Azure, and GCP</strong> through
+            <strong>detection engineering</strong>, <strong>manual offensive validation</strong>, and
+            <strong>AI security governance</strong>.
+          </p>
+
+          <div class="hero__actions">
+            <a class="btn-primary" href="/Sandaru_Fernando_CV.pdf" target="_blank" rel="noopener noreferrer">Download CV</a>
+            <a class="btn-glass" href="#contact">Direct Contact</a>
+          </div>
+
+          <div class="hero-stats" aria-label="Career impact summary">
+            <div class="hero-stat">
+              <span class="hero-stat__num" data-scramble="5+ Years">5+ Years</span>
+              <span class="hero-stat__label">Enterprise SecOps &amp; Cloud</span>
             </div>
-            <div class="hero-hud-controls" aria-label="Dipole field controls">
-              <button type="button" class="hud-btn" id="heroFieldToggle" aria-pressed="false">Pause field</button>
-              <button type="button" class="hud-btn" id="heroFieldPulse">Emit pulse</button>
+            <div class="hero-stat">
+              <span class="hero-stat__num" data-scramble="5,000+ Endpoints">5,000+ Endpoints</span>
+              <span class="hero-stat__label">CrowdStrike &amp; SentinelOne</span>
+            </div>
+            <div class="hero-stat">
+              <span class="hero-stat__num" data-scramble="-35% MTTR">-35% MTTR</span>
+              <span class="hero-stat__label">24/7 Incident Containment</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero__plate">
+          <figure class="portrait-plate" tabindex="0" aria-label="Portrait of Sandaru Fernando, click or hover to warm studio color">
+            <div class="portrait-plate__top">
+              <span class="plate-tag">FIG. 01 // PRINCIPAL OPERATOR</span>
+              <span class="plate-status">
+                <span class="ok-dot" aria-hidden="true"></span>
+                <span>AVAILABLE NOW</span>
+              </span>
+            </div>
+            <div class="portrait-plate__media">
+              <img src="profile.jpg" alt="Sandaru Fernando recording in studio" width="800" height="800" fetchpriority="high" decoding="async">
+              <div class="portrait-plate__beam" aria-hidden="true"></div>
+            </div>
+            <figcaption class="portrait-plate__foot">
+              <span class="plate-readout">C|EH v12 · SECOPS · CLOUD · APPSEC · AI</span>
+              <span class="plate-loc">COLOMBO, LK</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <!-- MONOCHROME ENTERPRISE PLATFORM BAR -->
+      <div class="platform-strip" aria-label="Core enterprise security platforms">
+        <div class="wrap platform-strip__inner">
+          <span class="platform-strip__label">PRODUCTION STACK</span>
+          <div class="platform-strip__grid">
+            <div class="platform-item" title="CrowdStrike Falcon">
+              <span class="platform-item__badge"><img class="platform-item__img platform-item__img--badge" src="logos/crowdstrike.svg" alt="CrowdStrike" width="60" height="20"></span>
+              <span>CrowdStrike</span>
+            </div>
+            <div class="platform-item" title="Amazon Web Services">
+              <img class="platform-item__img platform-item__img--contain" src="logos/aws.svg" alt="AWS" width="32" height="20">
+            </div>
+            <div class="platform-item" title="Microsoft Azure">
+              <img class="platform-item__img platform-item__img--contain" src="logos/azure.svg" alt="Azure" width="20" height="20">
+              <span>Azure</span>
+            </div>
+            <div class="platform-item" title="Google Cloud Platform">
+              <span class="platform-item__word">GCP</span>
+            </div>
+            <div class="platform-item" title="Qualys VMDR &amp; TotalCloud">
+              <img class="platform-item__img platform-item__img--word" src="logos/qualys.svg" alt="Qualys" width="90" height="24">
+            </div>
+            <div class="platform-item" title="Wazuh SIEM/XDR">
+              <span class="platform-item__word">Wazuh</span>
+            </div>
+            <div class="platform-item" title="Elastic Stack">
+              <span class="platform-item__word">Elastic</span>
+            </div>
+            <div class="platform-item" title="Burp Suite Pro">
+              <img class="platform-item__img platform-item__img--word platform-item__img--word-sm" src="logos/burpsuite.svg" alt="Burp Suite" width="78" height="24">
+            </div>
+            <div class="platform-item" title="Zscaler ZIA &amp; ZPA">
+              <img class="platform-item__img platform-item__img--word" src="logos/zscaler.svg" alt="Zscaler" width="90" height="24">
+            </div>
+            <div class="platform-item" title="Imperva WAF">
+              <span class="platform-item__word">Imperva</span>
+            </div>
+            <div class="platform-item" title="Mimecast Email Security">
+              <span class="platform-item__word">Mimecast</span>
+            </div>
+            <div class="platform-item" title="Darktrace NDR">
+              <img class="platform-item__img platform-item__img--word platform-item__img--word-lg" src="logos/darktrace.svg" alt="Darktrace" width="98" height="24">
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 01: DEFENSE ARCHITECTURE (5-STAGE SOC SIGNAL PIPELINE + 4 PILLARS) -->
-    <section id="capabilities" class="band">
+    <!-- SECTION 01: INTERACTIVE 4-TAB ENGINEERING PROOF CONSOLE -->
+    <section id="console" class="band band--elevated">
       <div class="wrap">
-        <div class="band-head">
-          <div class="band-head__copy">
-            <span class="isd-tag">01 // Defense Architecture</span>
-            <h2>Five-stage SOC defense pipeline and core practice pillars</h2>
-            <p>Select any stage in the defensive signal pipeline to inspect how endpoint rollups, cloud audit logs, behavioral KQL rules, and offensive simulations close detection gaps.</p>
+        <div class="section-head">
+          <div>
+            <span class="sec-index">01 // ENGINEERING PROOF CONSOLE</span>
+            <h2 class="section-title">Detection rules, cloud automation, and security controls</h2>
           </div>
-          <a class="btn btn-ghost" href="#arsenal">Inspect 25-tool arsenal</a>
+          <p class="section-lead">Sanitized queries, cross-cloud scripts, manual authorization proofs, and fail-closed RAG guardrails drawn directly from live security operations.</p>
         </div>
 
-        <div class="signal-pipeline-box">
-          <div class="signal-scroll">
-            <svg class="signal-svg" viewBox="0 0 996 146" role="group" aria-label="Interactive five-stage SOC defense signal pipeline">
-              <line class="signal-line" x1="90" y1="73" x2="906" y2="73"/>
-              <g class="signal-node" tabindex="0" role="button" aria-pressed="true" data-stage="0">
-                <rect x="10" y="24" width="176" height="98"/>
-                <text class="signal-node__idx" x="26" y="50">STAGE 01</text>
-                <text class="signal-node__title" x="26" y="76">Surface</text>
-                <text class="signal-node__meta" x="26" y="100">CLOUD · WEB · IAM</text>
-              </g>
-              <g class="signal-node" tabindex="0" role="button" aria-pressed="false" data-stage="1">
-                <rect x="210" y="24" width="176" height="98"/>
-                <text class="signal-node__idx" x="226" y="50">STAGE 02</text>
-                <text class="signal-node__title" x="226" y="76">Ingest</text>
-                <text class="signal-node__meta" x="226" y="100">EDR · SIEM · LOGS</text>
-              </g>
-              <g class="signal-node" tabindex="0" role="button" aria-pressed="false" data-stage="2">
-                <rect x="410" y="24" width="176" height="98"/>
-                <text class="signal-node__idx" x="426" y="50">STAGE 03</text>
-                <text class="signal-node__title" x="426" y="76">Correlate</text>
-                <text class="signal-node__meta" x="426" y="100">KQL · ELK · ATT&amp;CK</text>
-              </g>
-              <g class="signal-node" tabindex="0" role="button" aria-pressed="false" data-stage="3">
-                <rect x="610" y="24" width="176" height="98"/>
-                <text class="signal-node__idx" x="626" y="50">STAGE 04</text>
-                <text class="signal-node__title" x="626" y="76">Contain</text>
-                <text class="signal-node__meta" x="626" y="100">RTR · ZPA · REVOKE</text>
-              </g>
-              <g class="signal-node" tabindex="0" role="button" aria-pressed="false" data-stage="4">
-                <rect x="810" y="24" width="176" height="98"/>
-                <text class="signal-node__idx" x="826" y="50">STAGE 05</text>
-                <text class="signal-node__title" x="826" y="76">Verify</text>
-                <text class="signal-node__meta" x="826" y="100">BAS · PENTEST · SLA</text>
-              </g>
-            </svg>
+        <div class="console-window">
+          <div class="console-window__bar">
+            <div class="console-window__left">
+              <div class="window-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+              <span class="plate-tag">FIG. 02 // VERIFIED ARTIFACT</span>
+            </div>
+            <div class="console-tabs" role="tablist" aria-label="Engineering proof console tabs">
+              <button type="button" class="console-tab" role="tab" aria-selected="true" data-console="kql">KQL // Detection</button>
+              <button type="button" class="console-tab" role="tab" aria-selected="false" data-console="python">Python // Cloud Hygiene</button>
+              <button type="button" class="console-tab" role="tab" aria-selected="false" data-console="http">HTTP // Manual AppSec</button>
+              <button type="button" class="console-tab" role="tab" aria-selected="false" data-console="rag">RAG // Secora AI</button>
+            </div>
           </div>
-        </div>
 
-        <div class="signal-readout" id="defenseReadout" aria-live="polite">
-          <div class="signal-readout__stage" id="stageLabel">STAGE 01 // SURFACE</div>
-          <div class="signal-readout__text" id="stageText">Continuous inventory across 5,000+ CrowdStrike and SentinelOne endpoints, AWS, Azure, and GCP accounts, Zscaler ZIA/ZPA gateways, and external web perimeters via Qualys VMDR, CTM 360, and SecurityScorecard.</div>
-          <div class="signal-readout__artifact" id="stageArtifact">SCOPE: +40% CLOUD HYGIENE</div>
-        </div>
+          <div class="console-grid">
+            <div class="console-code-pane">
+              <div class="console-code-pane__head">
+                <span id="consoleFilename">detect_lotl_token_abuse.kql</span>
+                <div class="console-code-pane__actions">
+                  <span class="status-pill" id="consoleBadge">-50% ALERT TRIAGE</span>
+                  <button type="button" class="copy-mini-btn" id="consoleCopyBtn">Copy</button>
+                </div>
+              </div>
+              <pre class="console-pre" id="consoleCode" aria-live="polite">// CrowdStrike + Entra ID behavioral correlation (ATT&amp;CK T1059.001)
+let EncodedExec = DeviceProcessEvents
+| where Timestamp &gt; ago(2h)
+| where ProcessCommandLine has_any ("-enc", "FromBase64String")
+| where InitiatingProcessFileName in~ ("winword.exe", "wmiprvse.exe")
+| project ProcTime=Timestamp, DeviceName, AccountUpn, CommandLine;
+SigninLogs
+| where TimeGenerated &gt; ago(2h) and ResultType == "0"
+| where RiskLevelDuringSignIn in ("medium", "high")
+| join kind=inner EncodedExec
+    on $left.UserPrincipalName == $right.AccountUpn
+| where abs(datetime_diff("minute", ProcTime, TimeGenerated)) &lt;= 20
+| project ProcTime, DeviceName, AccountUpn, IPAddress, CommandLine</pre>
+            </div>
 
-        <div class="grid-2">
-          <article class="card card--pad">
-            <span class="card__num">PILLAR 01 // SOC &amp; SIEM</span>
-            <h3>SOC engineering and SIEM architecture</h3>
-            <p>Deploying and tuning 24/7 SIEM pipelines across Wazuh, Elastic Stack, TheHive, Splunk, and FortiSIEM with behavioral KQL rules mapped to MITRE ATT&amp;CK, ISO 27001, SOC 2, and GDPR.</p>
-            <ul class="spec-list">
-              <li>-50% manual alert triage via Wazuh + ELK + TheHive</li>
-              <li>Deputy SOC Lead mentoring 8+ analysts on 24/7 shifts</li>
-              <li>Custom KQL correlation filtering noise for living-off-the-land attacks</li>
-            </ul>
-          </article>
-
-          <article class="card card--pad">
-            <span class="card__num">PILLAR 02 // EDR &amp; RESPONSE</span>
-            <h3>EDR threat hunting and incident response</h3>
-            <p>Containment, memory forensics, and root-cause analysis pairing CrowdStrike Falcon and SentinelOne telemetry with Mimecast email gateways and Darktrace behavioral NDR.</p>
-            <ul class="spec-list">
-              <li>5,000+ CrowdStrike endpoints managed (-35% MTTR)</li>
-              <li>-60% phishing and BEC incidents via custom Mimecast rules</li>
-              <li>Darktrace NDR coverage across 300+ network segments</li>
-            </ul>
-          </article>
-
-          <article class="card card--pad">
-            <span class="card__num">PILLAR 03 // CLOUD &amp; ZERO TRUST</span>
-            <h3>Cloud security, zero trust, and patching</h3>
-            <p>Hardening multi-cloud workloads on AWS, Microsoft Azure, and GCP through automated asset verification, Zscaler zero-trust policies, Imperva WAF tuning, and SLA-governed vulnerability patching.</p>
-            <ul class="spec-list">
-              <li>+40% multi-cloud asset hygiene via Python + Qualys API</li>
-              <li>95%+ critical patch SLA across Qualys VMDR and Rapid7</li>
-              <li>Zscaler ZIA/ZPA policies deployed for 500+ hybrid staff</li>
-            </ul>
-          </article>
-
-          <article class="card card--pad">
-            <span class="card__num">PILLAR 04 // OFFENSIVE &amp; AI</span>
-            <h3>Adversary emulation, AppSec, and AI governance</h3>
-            <p>Validating live detections through manual Burp Suite Pro web pentesting, Cymulate Breach and Attack Simulations, MBSS baseline audits, and multi-tenant RAG AI security controls.</p>
-            <ul class="spec-list">
-              <li>25+ high-severity findings uncovered (&gt;90% closed in SLA)</li>
-              <li>15+ MITRE ATT&amp;CK Cymulate BAS campaigns executed</li>
-              <li>Secora RAG assistant hardened with Entra ID SSO and prompt guardrails</li>
-            </ul>
-          </article>
+            <aside class="console-meta" id="consoleMeta" aria-live="polite">
+              <span class="sec-index sec-index--tight" id="consoleTag">MITRE T1059.001 · T1078.004</span>
+              <h3 class="console-meta__title" id="consoleTitle">Behavioral Living-off-the-Land Correlation</h3>
+              <p class="console-meta__desc" id="consoleDesc">Correlates encoded PowerShell execution spawned from office or WMI parents against medium- or high-risk Entra ID sign-ins inside a 20-minute window to isolate real compromises from noisy admin tasks.</p>
+              <dl class="console-dl" id="consoleSpecs">
+                <div class="console-dl__row">
+                  <dt>IMPACT</dt>
+                  <dd>-50% manual SOC alert triage time</dd>
+                </div>
+                <div class="console-dl__row">
+                  <dt>TELEMETRY</dt>
+                  <dd>CrowdStrike Falcon · Wazuh · Elastic · Sentinel</dd>
+                </div>
+                <div class="console-dl__row">
+                  <dt>VALIDATION</dt>
+                  <dd>Verified across 15+ Cymulate BAS runs</dd>
+                </div>
+                <div class="console-dl__row">
+                  <dt>ALIGNMENT</dt>
+                  <dd>MITRE ATT&amp;CK · ISO 27001 · SOC 2</dd>
+                </div>
+              </dl>
+            </aside>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 02: OPERATIONAL RECORD (SWISS BONE ALT-BAND) -->
-    <section id="experience" class="band alt-band">
+    <!-- SECTION 02: OPERATIONAL RECORD & ACADEMIC APPOINTMENTS -->
+    <section id="experience" class="band">
       <div class="wrap">
-        <div class="band-head">
-          <div class="band-head__copy">
-            <span class="isd-tag">02 // Operational Record</span>
-            <h2>Five years in live enterprise SOC, telecom, and cloud defense</h2>
-            <p>Progressive security engineering across global marketing technology, tier-1 telecommunications, dedicated 24/7 MSSP operations, and independent cloud security advisory.</p>
+        <div class="section-head">
+          <div>
+            <span class="sec-index">02 // OPERATIONAL RECORD</span>
+            <h2 class="section-title">Five years in live enterprise SOC, telecom, and cloud defense</h2>
           </div>
-          <a class="btn btn-ghost" href="/Sandaru_Fernando_CV.pdf" target="_blank" rel="noopener noreferrer">Download full CV (PDF)</a>
+          <a class="btn-glass" href="/Sandaru_Fernando_CV.pdf" target="_blank" rel="noopener noreferrer">Download full CV (PDF)</a>
         </div>
 
-        <div class="timeline-list">
-          <article class="timeline-item">
-            <div class="timeline-meta">
+        <div class="timeline">
+          <article class="timeline-row">
+            <div class="timeline-row__meta">
               <div class="timeline-date">Dec 2026 – Present</div>
               <div class="timeline-loc">COLOMBO · REMOTE &amp; UAE</div>
-              <div class="timeline-metrics">
-                <span class="metric-chip">Immediate Joiner</span>
+              <div class="timeline-chips">
+                <span class="metric-chip metric-chip--ok">Immediate Joiner</span>
                 <span class="metric-chip">AWS · Azure · GCP</span>
                 <span class="metric-chip">1,000+ Taught</span>
               </div>
             </div>
-            <div class="timeline-body">
+            <div class="timeline-row__body">
               <h3>Independent Cloud &amp; Security Consultant | Cybersecurity Educator</h3>
               <div class="timeline-org">
                 InfoSec Diaries (Freelance) ·
                 <a class="inline-link" href="https://infosecdiaries.vercel.app/" target="_blank" rel="noopener noreferrer">infosecdiaries.vercel.app</a> ·
                 <a class="inline-link" href="https://www.linkedin.com/company/infosecdiaries/" target="_blank" rel="noopener noreferrer">LinkedIn Page</a>
               </div>
-              <ul class="timeline-bullets">
+              <ul class="clean-list">
                 <li>Deliver independent cloud security architecture, authorized web and API vulnerability assessments, website hardening, and AI/LLM security reviews across AWS, Azure, and GCP environments.</li>
                 <li>Build and audit full-stack RAG security systems (Secora) covering fail-closed multi-tenant isolation, prompt-injection controls, and authentication proxies while remaining immediately available for full-time engineering roles.</li>
                 <li>Built and operate the <a class="inline-link" href="https://nibmcc-academy.vercel.app/" target="_blank" rel="noopener noreferrer">NIBM CertHub ISC2 CC Academy Portal</a> (16 lessons, 55 mapped TryHackMe and Hack The Box labs, 300 exam practice questions) alongside guest lecturing across Sri Lankan universities.</li>
@@ -370,21 +373,21 @@
             </div>
           </article>
 
-          <article class="timeline-item">
-            <div class="timeline-meta">
+          <article class="timeline-row">
+            <div class="timeline-row__meta">
               <div class="timeline-date">Jul 2024 – Dec 2026</div>
               <div class="timeline-loc">CONTINUOUS SERVICE · ACQUISITIONS</div>
-              <div class="timeline-metrics">
+              <div class="timeline-chips">
                 <span class="metric-chip">5,000+ Endpoints</span>
                 <span class="metric-chip">-35% MTTR</span>
                 <span class="metric-chip">95%+ Patch SLA</span>
                 <span class="metric-chip">+40% Cloud Hygiene</span>
               </div>
             </div>
-            <div class="timeline-body">
+            <div class="timeline-row__body">
               <h3>SecOps Analyst</h3>
               <div class="timeline-org">CORA Group / Carlson Marketing Solutions (fmr. Kognitiv Corp)</div>
-              <ul class="timeline-bullets">
+              <ul class="clean-list">
                 <li>Maintained continuous 24/7 enterprise Security Operations across acquisitions from Kognitiv Corporation through Carlson Marketing Solutions to CORA Group, defending 5,000+ CrowdStrike Falcon endpoints and cutting incident response MTTR by 35%.</li>
                 <li>Automated cross-cloud CrowdStrike sensor CID validation and asset tagging across AWS, Azure, and GCP with Python, PowerShell, and Qualys CAR API (+40% multi-cloud asset hygiene; 95%+ critical patching SLA on Qualys VMDR and Rapid7).</li>
                 <li>Administered Imperva WAF rules against OWASP and zero-day traffic, enforced Zscaler ZIA/ZPA zero-trust policies for 500+ hybrid staff, tuned Mimecast email policies (-60% phishing and BEC), vaulted privileged credentials in Keeper Secrets Manager, and aligned KQL detections to ISO 27001, SOC 2, and GDPR.</li>
@@ -392,21 +395,21 @@
             </div>
           </article>
 
-          <article class="timeline-item">
-            <div class="timeline-meta">
+          <article class="timeline-row">
+            <div class="timeline-row__meta">
               <div class="timeline-date">Nov 2023 – Jun 2024</div>
               <div class="timeline-loc">COLOMBO, SRI LANKA</div>
-              <div class="timeline-metrics">
+              <div class="timeline-chips">
                 <span class="metric-chip">25+ High Vulns</span>
                 <span class="metric-chip">&gt;90% SLA Closed</span>
                 <span class="metric-chip">15+ BAS Campaigns</span>
                 <span class="metric-chip">-30% Drift</span>
               </div>
             </div>
-            <div class="timeline-body">
+            <div class="timeline-row__body">
               <h3>Senior Executive, Penetration Testing</h3>
               <div class="timeline-org">Dialog Axiata PLC</div>
-              <ul class="timeline-bullets">
+              <ul class="clean-list">
                 <li>Executed manual and automated web application penetration tests using Burp Suite Pro, Nmap, and Acunetix under MITRE ATT&amp;CK and PTES methodologies, uncovering 25+ high-severity vulnerabilities with &gt;90% closed within SLA.</li>
                 <li>Ran 15+ breach and attack simulation scenarios in Cymulate BAS to measure detection coverage and validate Blue Team playbooks.</li>
                 <li>Performed OS and network vulnerability scanning with Nessus alongside MBSS configuration baseline audits (-30% configuration drift), while monitoring external exposure in CTM 360 and SecurityScorecard.</li>
@@ -414,21 +417,21 @@
             </div>
           </article>
 
-          <article class="timeline-item">
-            <div class="timeline-meta">
+          <article class="timeline-row">
+            <div class="timeline-row__meta">
               <div class="timeline-date">Apr 2023 – Nov 2023</div>
               <div class="timeline-loc">COLOMBO, SRI LANKA</div>
-              <div class="timeline-metrics">
+              <div class="timeline-chips">
                 <span class="metric-chip">Wazuh + ELK + TheHive</span>
                 <span class="metric-chip">-50% Triage Time</span>
                 <span class="metric-chip">500+ S1 Endpoints</span>
                 <span class="metric-chip">99.5%+ Uptime</span>
               </div>
             </div>
-            <div class="timeline-body">
+            <div class="timeline-row__body">
               <h3>Associate Engineer, Network &amp; Security</h3>
               <div class="timeline-org">N-Able (Pvt) Ltd</div>
-              <ul class="timeline-bullets">
+              <ul class="clean-list">
                 <li>Led 24/7 L2 SOC investigations, escalation workflows, threat hunting, and forensic log review across enterprise client infrastructure.</li>
                 <li>Architected and deployed a production open-source SIEM stack integrating Wazuh, Elastic Stack, and TheHive, cutting manual alert triage time by 50%.</li>
                 <li>Directed SentinelOne EDR rollout across 500+ endpoints, maintained firewall and IDS/IPS uptime above 99.5%, published 15+ monthly threat intelligence advisories, and coached L1 analysts.</li>
@@ -436,21 +439,21 @@
             </div>
           </article>
 
-          <article class="timeline-item">
-            <div class="timeline-meta">
+          <article class="timeline-row">
+            <div class="timeline-row__meta">
               <div class="timeline-date">Mar 2021 – Apr 2023</div>
               <div class="timeline-loc">COLOMBO, SRI LANKA</div>
-              <div class="timeline-metrics">
+              <div class="timeline-chips">
                 <span class="metric-chip">8+ Analysts Mentored</span>
                 <span class="metric-chip">20+ SaaS Tenants</span>
                 <span class="metric-chip">300+ NDR Segments</span>
                 <span class="metric-chip">-45% Phishing Clicks</span>
               </div>
             </div>
-            <div class="timeline-body">
+            <div class="timeline-row__body">
               <h3>Associate Engineer, Information Security (Deputy SOC Lead) &amp; Trainee SOC Analyst</h3>
               <div class="timeline-org">CryptoGen (Pvt) Ltd</div>
-              <ul class="timeline-bullets">
+              <ul class="clean-list">
                 <li>Progressed from Trainee SOC Analyst (Mar 2021 – Nov 2021) to Deputy SOC Lead (Nov 2021 – Apr 2023) in a 24/7 MSSP SOC, coordinating shift operations and mentoring 8+ analysts across McAfee ESM, FortiSIEM, CrowdStrike Falcon, and ServiceNow.</li>
                 <li>Monitored and hardened cloud posture across 20+ client SaaS environments using Microsoft Azure Security, Defender for Cloud, and Microsoft Cloud App Security (MCAS).</li>
                 <li>Operated Darktrace NDR across 300+ network segments for behavioral anomaly detection and led phishing analysis and simulation campaigns that lowered user click rates by 45%.</li>
@@ -459,22 +462,25 @@
           </article>
         </div>
 
-        <div class="edu-heading">// ACADEMIC FOUNDATION &amp; LECTURING APPOINTMENTS</div>
+        <div class="subhead-row">
+          <span class="plate-tag">ACADEMIC FOUNDATION &amp; LECTURING APPOINTMENTS</span>
+        </div>
+
         <div class="grid-3">
-          <article class="card card--pad">
-            <span class="card__num">DEGREE // 2019 – 2023</span>
+          <article class="plate-card">
+            <span class="card-meta">DEGREE // 2019 – 2023</span>
             <h3>BSc (Hons) IT in Cyber Security</h3>
             <p>Sri Lanka Institute of Information Technology (SLIIT). Coursework and honours thesis focused on SOC operations, Volatility ML memory malware analysis, penetration testing, and ISO 27001.</p>
           </article>
 
-          <article class="card card--pad">
-            <span class="card__num">VISITING LECTURER // NIBM CERTHUB</span>
+          <article class="plate-card">
+            <span class="card-meta">VISITING LECTURER // NIBM CERTHUB</span>
             <h3>ISC2 CC Cyber Kickstart</h3>
             <p>Recurring visiting lecturer for NIBM CertHub ISC2 CC cohorts backed by the live <a class="inline-link" href="https://nibmcc-academy.vercel.app/" target="_blank" rel="noopener noreferrer">ISC2 CC Academy Portal</a> with 16 guided lessons and 55 mapped labs.</p>
           </article>
 
-          <article class="card card--pad">
-            <span class="card__num">GUEST LECTURER // 1,000+ STUDENTS</span>
+          <article class="plate-card">
+            <span class="card-meta">GUEST LECTURER // 1,000+ STUDENTS</span>
             <h3>University &amp; Industry Sessions</h3>
             <p>Guest lecturer at Uwa Wellassa University (UWU), Kotelawala Defence University (KDU), and Colombo Creative Academy covering SOC operations, AI privacy, and ethical hacking.</p>
           </article>
@@ -482,94 +488,171 @@
       </div>
     </section>
 
-    <!-- SECTION 03: BUILT & SHIPPED (ASYMMETRIC EDITORIAL BENTO + CHROMA RIPPLE) -->
-    <section id="projects" class="band">
+    <!-- SECTION 03: BUILT & SHIPPED SYSTEMS (ASYMMETRIC BENTO + SVG ARCHITECTURAL BLUEPRINTS) -->
+    <section id="projects" class="band band--elevated">
       <div class="wrap">
-        <div class="band-head">
-          <div class="band-head__copy">
-            <span class="isd-tag">03 // Built &amp; Shipped</span>
-            <h2>Production security systems and engineering labs</h2>
-            <p>Software platforms, cross-cloud automation pipelines, and forensic classifiers built to eliminate recurring gaps in SOC triage, sensor hygiene, and multi-tenant AI security.</p>
+        <div class="section-head">
+          <div>
+            <span class="sec-index">03 // BUILT &amp; SHIPPED</span>
+            <h2 class="section-title">Production security systems and engineering labs</h2>
           </div>
-          <a class="btn btn-ghost" href="https://github.com/SandaRuFdo" target="_blank" rel="noopener noreferrer">Open GitHub profile</a>
+          <a class="btn-glass" href="https://github.com/SandaRuFdo" target="_blank" rel="noopener noreferrer">Open GitHub profile</a>
         </div>
 
-        <div class="bento-pillars">
-          <!-- Flagship 2-Column Split Card -->
-          <article class="bento-flagship crosshair-card">
-            <span class="crosshair-mark crosshair-mark--tl" aria-hidden="true">+</span>
-            <span class="crosshair-mark crosshair-mark--tr" aria-hidden="true">+</span>
-            <div class="chroma-frame">
-              <img src="assets/images/isd-soc-console.webp" alt="Darkroom security telemetry and governance console" width="1280" height="720" loading="lazy" decoding="async">
-            </div>
-            <div class="bento-flagship__body">
-              <span class="card__num">PROJECT 01 // AI SECURITY &amp; GOVERNANCE</span>
+        <div class="bento-stack">
+          <!-- PROJECT 01: FLAGSHIP 2-COLUMN ARCHITECTURE CARD -->
+          <article class="project-flagship">
+            <div class="project-flagship__copy">
+              <span class="card-meta">PROJECT 01 // AI SECURITY &amp; GOVERNANCE</span>
               <h3>Secora: AI Policy &amp; Governance Assistant</h3>
               <p>Full-stack RAG platform built with FastAPI, Next.js 15, TypeScript, Anthropic Claude Opus SSE streaming, and ChromaDB on AWS EC2. Combines Reciprocal Rank Fusion hybrid retrieval and heading-aware chunking with Microsoft Entra ID SSO, RBAC, fail-closed multi-tenant isolation, authorization proxies, rate limiting, audit logging, CSP/HSTS headers, and prompt-injection guardrails.</p>
-              <ul class="spec-list">
+              <ul class="clean-list">
                 <li>FastAPI · Next.js 15 · ChromaDB · Claude Opus SSE</li>
-                <li>Entra ID SSO + fail-closed multi-tenant RBAC isolation</li>
-                <li>Prompt-injection guardrails, audit logging &amp; CSP/HSTS</li>
+                <li>Entra ID SSO with fail-closed multi-tenant RBAC isolation</li>
+                <li>Prompt-injection guardrails, audit logging, and CSP/HSTS</li>
               </ul>
+            </div>
+
+            <div class="blueprint-box" data-diagram="secora">
+              <div class="blueprint-box__head">
+                <span>FIG. 03 // SECORA MULTI-TENANT RAG FLOW</span>
+                <span class="status-text">FAIL-CLOSED</span>
+              </div>
+              <svg class="arch-svg" viewBox="0 0 460 224" role="img" aria-label="Secora multi-tenant RAG security architecture diagram">
+                <path class="svg-wire" d="M126 52 H166 M294 52 H334 M230 82 V124 M126 156 H166 M294 156 H334"/>
+                <path class="svg-wire svg-wire--pulse" stroke="#E84A1B" d="M126 52 H166 M294 52 H334 M230 82 V124 M294 156 H334"/>
+                <rect class="svg-node" x="12" y="22" width="114" height="60" rx="8"/>
+                <text class="svg-eyebrow" x="24" y="42">IDENTITY</text>
+                <text class="svg-title" x="24" y="59">Entra ID SSO</text>
+                <text class="svg-dim" x="24" y="73">OIDC · tid + roles</text>
+
+                <rect class="svg-node svg-node--core" x="166" y="22" width="128" height="60" rx="8"/>
+                <text class="svg-eyebrow" x="178" y="42">AUTHZ PROXY</text>
+                <text class="svg-title" x="178" y="59">FastAPI Gate</text>
+                <text class="svg-dim" x="178" y="73">RBAC · Rate Limit</text>
+
+                <rect class="svg-node" x="334" y="22" width="114" height="60" rx="8"/>
+                <text class="svg-eyebrow" x="346" y="42">GUARDRAIL</text>
+                <text class="svg-title" x="346" y="59">Prompt Filter</text>
+                <text class="svg-dim" x="346" y="73">Injection Block</text>
+
+                <rect class="svg-node" x="12" y="124" width="114" height="66" rx="8"/>
+                <text class="svg-eyebrow" x="24" y="144">TELEMETRY</text>
+                <text class="svg-title" x="24" y="162">Audit Ledger</text>
+                <text class="svg-dim" x="24" y="177">CSP · HSTS · Logs</text>
+
+                <rect class="svg-node" x="166" y="124" width="128" height="66" rx="8"/>
+                <text class="svg-eyebrow" x="178" y="144">RETRIEVAL</text>
+                <text class="svg-title" x="178" y="162">ChromaDB RRF</text>
+                <text class="svg-dim" x="178" y="177">Tenant Filter Only</text>
+
+                <rect class="svg-node svg-node--ok" x="334" y="124" width="114" height="66" rx="8"/>
+                <text class="svg-ok" x="346" y="144">VERIFIED SSE</text>
+                <text class="svg-title" x="346" y="162">Claude Opus</text>
+                <text class="svg-dim" x="346" y="177">Scoped Citations</text>
+              </svg>
             </div>
           </article>
 
-          <!-- Paired Visual Row with Chroma Ripple -->
+          <!-- PROJECTS 02 & 03: MIDDLE ARCHITECTURAL ROW -->
           <div class="grid-2">
-            <article class="card crosshair-card">
-              <span class="crosshair-mark crosshair-mark--tl" aria-hidden="true">+</span>
-              <span class="crosshair-mark crosshair-mark--tr" aria-hidden="true">+</span>
-              <div class="chroma-frame">
-                <img src="assets/images/isd-domain-cloud.webp" alt="Multi-cloud server racks with vermilion status rail" width="1280" height="720" loading="lazy" decoding="async">
+            <article class="plate-card plate-card--bento">
+              <div class="plate-card__top">
+                <span class="card-meta">PROJECT 02 // MULTI-CLOUD AUTOMATION</span>
+                <span class="status-text">+40% HYGIENE</span>
               </div>
-              <div class="card__inner">
-                <span class="card__num">PROJECT 02 // MULTI-CLOUD AUTOMATION</span>
-                <h3>Cross-Cloud CrowdStrike &amp; Qualys Hygiene Engine</h3>
-                <p>Python and Qualys VMDR/CAR API automation auditing CrowdStrike Falcon sensor CIDs across AWS, Microsoft Azure, and GCP workloads to auto-tag unmanaged or drifting instances.</p>
-                <ul class="spec-list">
-                  <li>+40% multi-cloud asset hygiene across AWS, Azure, GCP</li>
-                  <li>Python · PowerShell · Qualys API · CrowdStrike Falcon</li>
-                </ul>
+              <h3>Cross-Cloud CrowdStrike &amp; Qualys Hygiene Engine</h3>
+              <div class="mini-matrix" data-diagram="cloud-hygiene" aria-label="Cross-cloud sensor reconciliation flow">
+                <div class="mini-matrix__row">
+                  <span>AWS EC2</span>
+                  <span>Falcon CID verified via Python</span>
+                  <span class="status-text">COMPLIANT</span>
+                </div>
+                <div class="mini-matrix__row">
+                  <span>AZURE VM</span>
+                  <span>Qualys CAR API drift auto-tagged</span>
+                  <span class="status-text">REMEDIATED</span>
+                </div>
+                <div class="mini-matrix__row">
+                  <span>GCP COMPUTE</span>
+                  <span>Orphaned sensor host reconciled</span>
+                  <span class="status-text">95%+ SLA</span>
+                </div>
               </div>
+              <p>Python and Qualys VMDR/CAR API automation auditing CrowdStrike Falcon sensor CIDs across AWS, Microsoft Azure, and GCP workloads to auto-tag unmanaged or drifting instances.</p>
+              <ul class="clean-list">
+                <li>+40% multi-cloud asset hygiene across AWS, Azure, and GCP</li>
+                <li>Python · PowerShell · Qualys API · CrowdStrike Falcon</li>
+              </ul>
             </article>
 
-            <article class="card crosshair-card">
-              <span class="crosshair-mark crosshair-mark--tl" aria-hidden="true">+</span>
-              <span class="crosshair-mark crosshair-mark--tr" aria-hidden="true">+</span>
-              <div class="chroma-frame">
-                <img src="assets/images/isd-domain-governance.webp" alt="Architectural slate grid and vermilion control block" width="1280" height="720" loading="lazy" decoding="async">
+            <article class="plate-card plate-card--bento">
+              <div class="plate-card__top">
+                <span class="card-meta">PROJECT 03 // DETECTION ENGINEERING</span>
+                <span class="status-text">-50% TRIAGE</span>
               </div>
-              <div class="card__inner">
-                <span class="card__num">PROJECT 03 // DETECTION ENGINEERING</span>
-                <h3>Production Open-Source SIEM Stack</h3>
-                <p>Production SIEM pipeline linking Wazuh endpoint agents to Elastic Stack and TheHive with custom XML decoders, automated case creation, and live SOC triage dashboards.</p>
-                <ul class="spec-list">
-                  <li>-50% manual SOC alert triage time in live operations</li>
-                  <li>Wazuh SIEM/XDR · Elastic Stack · TheHive</li>
-                </ul>
+              <h3>Production Open-Source SIEM Stack</h3>
+              <div class="blueprint-box blueprint-box--compact" data-diagram="siem-pipeline">
+                <svg class="arch-svg" viewBox="0 0 420 96" role="img" aria-label="Wazuh, Elastic Stack, and TheHive SIEM pipeline diagram">
+                  <path class="svg-wire" d="M116 48 H152 M268 48 H304"/>
+                  <path class="svg-wire svg-wire--pulse" stroke="#E84A1B" d="M116 48 H152 M268 48 H304"/>
+                  <rect class="svg-node" x="6" y="16" width="110" height="64" rx="7"/>
+                  <text class="svg-eyebrow" x="18" y="36">INGEST</text>
+                  <text class="svg-title" x="18" y="54">Wazuh XDR</text>
+                  <text class="svg-dim" x="18" y="69">XML Decoders</text>
+
+                  <rect class="svg-node svg-node--core" x="152" y="16" width="116" height="64" rx="7"/>
+                  <text class="svg-eyebrow" x="164" y="36">CORRELATE</text>
+                  <text class="svg-title" x="164" y="54">Elastic Stack</text>
+                  <text class="svg-dim" x="164" y="69">KQL · ATT&amp;CK</text>
+
+                  <rect class="svg-node svg-node--ok" x="304" y="16" width="110" height="64" rx="7"/>
+                  <text class="svg-ok" x="316" y="36">CASE OPS</text>
+                  <text class="svg-title" x="316" y="54">TheHive IR</text>
+                  <text class="svg-dim" x="316" y="69">Auto-Triage</text>
+                </svg>
               </div>
+              <p>Production SIEM pipeline linking Wazuh endpoint agents to Elastic Stack and TheHive with custom XML decoders, automated case creation, and live SOC triage dashboards.</p>
+              <ul class="clean-list">
+                <li>-50% manual SOC alert triage time in live operations</li>
+                <li>Wazuh SIEM/XDR · Elastic Stack · TheHive</li>
+              </ul>
             </article>
           </div>
 
-          <!-- Paired Engineering & Research Lab Row -->
+          <!-- PROJECTS 04 & 05: RESEARCH & ADVERSARY VALIDATION ROW -->
           <div class="grid-2">
-            <article class="card card--pad">
-              <span class="card__num">PROJECT 04 // MEMORY FORENSICS RESEARCH</span>
+            <article class="plate-card plate-card--bento">
+              <div class="plate-card__top">
+                <span class="card-meta">PROJECT 04 // MEMORY FORENSICS RESEARCH</span>
+                <span class="plate-tag">SLIIT HONOURS</span>
+              </div>
               <h3>ML Memory Malware Classifier</h3>
+              <div class="mini-diff" data-diagram="volatility-flow">
+                <span class="mini-diff__line--muted">RAM.raw -&gt; Volatility (pslist · dlllist · netscan · hivelist)</span>
+                <span class="mini-diff__line--add">Feature Vector -&gt; Supervised ML -&gt; Evasive Family Classification</span>
+              </div>
               <p>SLIIT BSc Honours thesis extracting API calls, registry keys, loaded DLLs, and network sockets from Windows RAM dumps via Volatility to classify evasive malware families using supervised machine learning.</p>
-              <ul class="spec-list">
+              <ul class="clean-list">
                 <li>Volatility Framework · Python · Supervised ML</li>
                 <li>Published research pipeline on <a class="inline-link" href="https://github.com/SandaRuFdo" target="_blank" rel="noopener noreferrer">github.com/SandaRuFdo</a></li>
               </ul>
             </article>
 
-            <article class="card card--pad">
-              <span class="card__num">PROJECT 05 // ADVERSARY VALIDATION</span>
+            <article class="plate-card plate-card--bento">
+              <div class="plate-card__top">
+                <span class="card-meta">PROJECT 05 // ADVERSARY VALIDATION</span>
+                <span class="plate-tag">AUTHORIZED LAB</span>
+              </div>
               <h3>Grammarly Bug Bounty Audit &amp; CVE-2019-6447 Lab</h3>
+              <div class="mini-diff" data-diagram="appsec-lab">
+                <span class="mini-diff__line--muted">HackerOne Scope -&gt; Burp Suite Pro · Netsparker · Nessus</span>
+                <span class="mini-diff__line--add">Isolated Kali + Android 8 -&gt; ES File Explorer CVE-2019-6447 PoC</span>
+              </div>
               <p>Authorized HackerOne web security testing on Grammarly scope (XSS, CSRF, and configuration findings with Burp Suite Pro, Netsparker, and Nessus) alongside an isolated Kali and Android 8 proof-of-concept lab reproducing ES File Explorer CVE-2019-6447.</p>
-              <ul class="spec-list">
+              <ul class="clean-list">
                 <li>Burp Suite Pro · HackerOne · Netsparker · Nessus</li>
-                <li>Isolated CVE-2019-6447 exploit reproduction &amp; fix guide</li>
+                <li>Isolated CVE-2019-6447 exploit reproduction and fix guide</li>
               </ul>
             </article>
           </div>
@@ -577,31 +660,30 @@
       </div>
     </section>
 
-    <!-- SECTION 04: PRODUCTION ARSENAL & CREDENTIALS (SWISS BONE ALT-BAND) -->
-    <section id="arsenal" class="band alt-band">
+    <!-- SECTION 04: PRODUCTION ARSENAL (25 PLATFORMS) & 9 VERIFIED CERTIFICATIONS -->
+    <section id="arsenal" class="band">
       <div class="wrap">
-        <div class="band-head">
-          <div class="band-head__copy">
-            <span class="isd-tag">04 // Production Arsenal &amp; Credentials</span>
-            <h2>Twenty-five production security platforms and verified certifications</h2>
-            <p>Enterprise EDR, SIEM, cloud posture, AppSec, and identity platforms operated across live 24/7 SOC, telecom, and multi-cloud networks.</p>
+        <div class="section-head">
+          <div>
+            <span class="sec-index">04 // PRODUCTION ARSENAL &amp; CREDENTIALS</span>
+            <h2 class="section-title">Twenty-five security platforms and verified certifications</h2>
           </div>
-          <div class="filter-row" role="group" aria-label="Filter production arsenal by category">
-            <button type="button" class="filter-btn" data-arsenal-filter="all" aria-pressed="true">All (25)</button>
-            <button type="button" class="filter-btn" data-arsenal-filter="edr" aria-pressed="false">EDR &amp; Email (4)</button>
-            <button type="button" class="filter-btn" data-arsenal-filter="siem" aria-pressed="false">SIEM &amp; IR (6)</button>
-            <button type="button" class="filter-btn" data-arsenal-filter="cloud" aria-pressed="false">Cloud &amp; Zero Trust (6)</button>
-            <button type="button" class="filter-btn" data-arsenal-filter="vuln" aria-pressed="false">Vuln &amp; AppSec (6)</button>
-            <button type="button" class="filter-btn" data-arsenal-filter="identity" aria-pressed="false">Identity &amp; NDR (3)</button>
+          <div class="filter-group" role="group" aria-label="Filter production arsenal by category">
+            <button type="button" class="filter-pill" data-arsenal-filter="all" aria-pressed="true">All (25)</button>
+            <button type="button" class="filter-pill" data-arsenal-filter="edr" aria-pressed="false">EDR &amp; Email (4)</button>
+            <button type="button" class="filter-pill" data-arsenal-filter="siem" aria-pressed="false">SIEM &amp; IR (6)</button>
+            <button type="button" class="filter-pill" data-arsenal-filter="cloud" aria-pressed="false">Cloud &amp; Zero Trust (6)</button>
+            <button type="button" class="filter-pill" data-arsenal-filter="vuln" aria-pressed="false">Vuln &amp; AppSec (6)</button>
+            <button type="button" class="filter-pill" data-arsenal-filter="identity" aria-pressed="false">Identity &amp; NDR (3)</button>
           </div>
         </div>
 
         <div class="arsenal-grid" id="arsenalGrid" aria-live="polite"></div>
 
-        <div class="certs-block" id="certifications">
-          <div class="certs-block__head">
+        <div class="certs-shell" id="certifications">
+          <div class="certs-shell__head">
             <h3>Verified certifications and accreditations</h3>
-            <span class="isd-tag">// VERIFIED CREDENTIALS · EXAM BACKED</span>
+            <span class="plate-tag">EXAM BACKED · 9 CREDENTIALS</span>
           </div>
           <div class="cred-grid-3">
             <div class="cred-item">
@@ -645,28 +727,55 @@
       </div>
     </section>
 
-    <!-- SECTION 05: FIELD BROADCASTS, KEYNOTES & PEER SIGNAL -->
-    <section id="broadcasts" class="band">
+    <!-- SECTION 05: PEER SIGNAL, BROADCAST ARCHIVE & KEYNOTES -->
+    <section id="broadcasts" class="band band--elevated">
       <div class="wrap">
-        <div class="band-head">
-          <div class="band-head__copy">
-            <span class="isd-tag">05 // Field Broadcasts, Keynotes &amp; Peer Signal</span>
-            <h2>Sixteen cybersecurity broadcasts, keynotes, and peer endorsements</h2>
-            <p>More than 15 hours on air unpacking major data breaches, AI security risks, and everyday cyber defense in Sinhala and English alongside university and corporate speaking sessions.</p>
+        <div class="section-head">
+          <div>
+            <span class="sec-index">05 // PEER SIGNAL &amp; BROADCASTS</span>
+            <h2 class="section-title">Peer endorsements, broadcasts, and public keynotes</h2>
           </div>
-          <div class="filter-row" role="group" aria-label="Filter podcast episodes by topic">
-            <button type="button" class="filter-btn" data-ep-filter="all" aria-pressed="true">All 16</button>
-            <button type="button" class="filter-btn" data-ep-filter="ai" aria-pressed="false">AI Security</button>
-            <button type="button" class="filter-btn" data-ep-filter="breaches" aria-pressed="false">Breaches &amp; Fraud</button>
-            <button type="button" class="filter-btn" data-ep-filter="defense" aria-pressed="false">Defense Basics</button>
+          <p class="section-lead">Verified LinkedIn recommendations from fellow security engineers alongside more than 15 hours on air unpacking breaches, AI risks, and everyday cyber defense.</p>
+        </div>
+
+        <!-- RESEND-STYLE EDITORIAL SERIF TESTIMONIALS -->
+        <div class="quote-grid">
+          <article class="quote-card">
+            <span class="card-meta">VERIFIED LINKEDIN RECOMMENDATION</span>
+            <blockquote class="quote-card__text">"I recommend Sandaru as a well-experienced cybersecurity expert in this industry. He is very keen to share his knowledge among colleagues, and when it comes to the job, he is a responsible and innovative person who performs his tasks in a well-organized manner."</blockquote>
+            <div class="quote-card__author">
+              <span class="quote-card__name">Vishwa Liyanage</span>
+              <span class="quote-card__role">Cybersecurity Engineer</span>
+            </div>
+          </article>
+
+          <article class="quote-card">
+            <span class="card-meta">VERIFIED LINKEDIN RECOMMENDATION</span>
+            <blockquote class="quote-card__text">"Sandaru is a person with great motivation and a positive mindset. Any task assigned to him is completed flawlessly. Regardless of the tough situations we had to face as a team, Sandaru made a superb contribution towards the success of every challenge."</blockquote>
+            <div class="quote-card__author">
+              <span class="quote-card__name">Vidusara Alagiyawadu</span>
+              <span class="quote-card__role">Senior Information Security Consultant</span>
+            </div>
+          </article>
+        </div>
+
+        <div class="broadcast-head">
+          <div>
+            <h3>Archived YouTube episodes and public talks</h3>
+          </div>
+          <div class="filter-group" role="group" aria-label="Filter podcast episodes by topic">
+            <button type="button" class="filter-pill" data-ep-filter="all" aria-pressed="true">All 16</button>
+            <button type="button" class="filter-pill" data-ep-filter="ai" aria-pressed="false">AI Security</button>
+            <button type="button" class="filter-pill" data-ep-filter="breaches" aria-pressed="false">Breaches &amp; Fraud</button>
+            <button type="button" class="filter-pill" data-ep-filter="defense" aria-pressed="false">Defense Basics</button>
           </div>
         </div>
 
-        <div class="media-layout">
+        <div class="media-grid">
           <div class="episode-list" id="episodeList" aria-live="polite"></div>
 
-          <aside class="keynote-box">
-            <span class="isd-tag">// SELECTED KEYNOTES &amp; PANELS</span>
+          <aside class="keynote-panel">
+            <span class="plate-tag">SELECTED KEYNOTES &amp; PANELS</span>
             <h3>Five public talks and workshops</h3>
             <ul class="keynote-list">
               <li>
@@ -692,89 +801,55 @@
             </ul>
           </aside>
         </div>
-
-        <div class="signal-peer-wrap">
-          <span class="isd-tag">// PEER SIGNAL · VERIFIED LINKEDIN RECOMMENDATIONS</span>
-          <div class="signal-peer-grid">
-            <div class="portrait-card crosshair-card">
-              <span class="crosshair-mark crosshair-mark--tl" aria-hidden="true">+</span>
-              <span class="crosshair-mark crosshair-mark--br" aria-hidden="true">+</span>
-              <div class="chroma-frame portrait-frame">
-                <img src="profile.jpg" alt="Sandaru Fernando recording a cybersecurity podcast episode in studio" width="800" height="800" loading="lazy" decoding="async">
-              </div>
-            </div>
-
-            <div class="quote-stack">
-              <article class="quote-card">
-                <blockquote>"I recommend Sandaru as a well-experienced cybersecurity expert in this industry. He is very keen to share his knowledge among colleagues, and when it comes to the job, he is a responsible and innovative person who performs his tasks in a well-organized manner."</blockquote>
-                <div class="quote-card__author">
-                  <span class="quote-card__name">Vishwa Liyanage</span>
-                  <span class="quote-card__role">Cybersecurity Engineer</span>
-                </div>
-              </article>
-
-              <article class="quote-card">
-                <blockquote>"Sandaru is a person with great motivation and a positive mindset. Any task assigned to him is completed flawlessly. Regardless of the tough situations we had to face as a team, Sandaru made a superb contribution towards the success of every challenge."</blockquote>
-                <div class="quote-card__author">
-                  <span class="quote-card__name">Vidusara Alagiyawadu</span>
-                  <span class="quote-card__role">Senior Information Security Consultant</span>
-                </div>
-              </article>
-            </div>
-          </div>
-        </div>
       </div>
     </section>
 
-    <!-- SECTION 06: SONAR CONTACT CLIMAX + SCROLL-LIT WORDMARK + COLOMBO CLOCK -->
-    <footer id="contact" class="closing-band">
-      <div class="sonar-stage" aria-hidden="true">
-        <div class="sonar-ring"></div>
-        <div class="sonar-ring sonar-ring--2"></div>
-        <div class="sonar-ring sonar-ring--3"></div>
-      </div>
-      <div class="isd-grain" aria-hidden="true"></div>
+    <!-- SECTION 06: EXECUTIVE CONTACT DESK & UNIFIED ECOSYSTEM FOOTER -->
+    <footer id="contact" class="closing">
+      <div class="closing__glow" aria-hidden="true"></div>
+      <div class="grain" aria-hidden="true"></div>
+
       <div class="wrap">
-        <div class="scope-grid">
-          <div>
-            <span class="isd-tag"><span class="rec-dot" aria-hidden="true"></span>06 // Direct Contact</span>
-            <h2 style="font-family:var(--font-display);font-size:clamp(1.9rem,3.2vw,2.65rem);line-height:1.05;margin:10px 0 14px;">Hiring for Senior SecOps, Cloud Security, or Detection Engineering</h2>
-            <p style="color:var(--muted);font-size:0.96rem;">Immediate joiner with zero notice period, open to full-time Global Remote, international relocation, and UAE security engineering roles. Write directly or download the verified CV.</p>
+        <div class="contact-grid">
+          <div class="contact-copy">
+            <span class="sec-index">06 // DIRECT CONTACT</span>
+            <h2 class="section-title">Hiring for Senior SecOps, Cloud Security, or Detection Engineering</h2>
+            <p class="section-lead">Immediate joiner with zero notice period, open to full-time Global Remote, international relocation, and UAE security engineering roles. Write directly or download the verified CV.</p>
 
             <div class="contact-actions">
-              <a class="btn" href="mailto:hansakasandaru99@gmail.com">Send email</a>
-              <button type="button" class="btn btn-ghost" id="copyEmailBtn">Copy email address</button>
-              <a class="btn btn-ghost" href="/Sandaru_Fernando_CV.pdf" target="_blank" rel="noopener noreferrer">Download CV (PDF)</a>
+              <a class="btn-primary" href="mailto:hansakasandaru99@gmail.com">Send Email</a>
+              <button type="button" class="btn-glass" id="copyEmailBtn">Copy Email</button>
+              <a class="btn-glass" href="/Sandaru_Fernando_CV.pdf" target="_blank" rel="noopener noreferrer">Download CV (PDF)</a>
             </div>
             <div class="form-status" id="copyEmailStatus" role="status" aria-live="polite"></div>
           </div>
 
-          <div class="contact-ledger isd-frame">
-            <div class="contact-row">
-              <strong>DIRECT EMAIL</strong>
+          <div class="contact-ledger">
+            <div class="contact-ledger__row">
+              <span>DIRECT EMAIL</span>
               <a href="mailto:hansakasandaru99@gmail.com">hansakasandaru99@gmail.com</a>
             </div>
-            <div class="contact-row">
-              <strong>PROFILES</strong>
+            <div class="contact-ledger__row">
+              <span>PROFILES</span>
               <span>
                 <a href="https://www.linkedin.com/in/sandarufernando" target="_blank" rel="noopener noreferrer">linkedin.com/in/sandarufernando</a> ·
                 <a href="https://github.com/SandaRuFdo" target="_blank" rel="noopener noreferrer">github.com/SandaRuFdo</a>
               </span>
             </div>
-            <div class="contact-row">
-              <strong>CURRICULUM VITAE</strong>
+            <div class="contact-ledger__row">
+              <span>CURRICULUM VITAE</span>
               <a href="/Sandaru_Fernando_CV.pdf" target="_blank" rel="noopener noreferrer">Sandaru_Fernando_CV.pdf</a>
             </div>
-            <div class="contact-row">
-              <strong>BASE &amp; AVAILABILITY</strong>
+            <div class="contact-ledger__row">
+              <span>AVAILABILITY</span>
               <span>Colombo, Sri Lanka · Immediate Joiner · Global Remote, Relocation &amp; UAE</span>
             </div>
-            <div class="contact-row">
-              <strong>INFOSEC DIARIES ECOSYSTEM</strong>
+            <div class="contact-ledger__row">
+              <span>ECOSYSTEM</span>
               <span>
-                <a href="https://infosecdiaries.vercel.app/" target="_blank" rel="noopener noreferrer">InfoSec Diaries</a> ·
-                <a href="https://nibmcc-academy.vercel.app/" target="_blank" rel="noopener noreferrer">ISC2 CC Academy</a> ·
-                <a href="https://www.linkedin.com/company/infosecdiaries/" target="_blank" rel="noopener noreferrer">Company LinkedIn</a>
+                <a href="https://infosecdiaries.vercel.app/" target="_blank" rel="noopener noreferrer">infosecdiaries.vercel.app</a> ·
+                <a href="https://nibmcc-academy.vercel.app/" target="_blank" rel="noopener noreferrer">nibmcc-academy.vercel.app</a> ·
+                <a href="https://www.linkedin.com/company/infosecdiaries/" target="_blank" rel="noopener noreferrer">InfoSec Diaries LinkedIn</a>
               </span>
             </div>
           </div>
@@ -784,15 +859,15 @@
           <span class="wordmark-fill" id="scrollWordmark">SANDARU FERNANDO</span>
         </div>
 
-        <div class="footer-bottom">
-          <span class="footer-telemetry">
-            <span class="rec-dot" aria-hidden="true"></span>
+        <div class="footer-bar">
+          <span class="footer-clock">
+            <span class="ok-dot" aria-hidden="true"></span>
             <span id="colomboClock">UTC+05:30 · COLOMBO, LK</span>
           </span>
           <div class="footer-links">
-            <a href="#capabilities">Defense</a>
+            <a href="#console">Console</a>
             <a href="#experience">Experience</a>
-            <a href="#projects">Projects</a>
+            <a href="#projects">Systems</a>
             <a href="#arsenal">Arsenal</a>
             <a href="https://infosecdiaries.vercel.app/" target="_blank" rel="noopener noreferrer">InfoSec Diaries</a>
             <a href="https://nibmcc-academy.vercel.app/" target="_blank" rel="noopener noreferrer">Academy</a>
@@ -803,18 +878,18 @@
     </footer>
   </main>
 
-  <!-- GLOBAL '/' COMMAND-PALETTE FINDER MODAL -->
+  <!-- GLOBAL '/' COMMAND INDEX MODAL -->
   <div class="finder-modal" id="finderModal" data-open="false" role="dialog" aria-modal="true" aria-labelledby="finderInput">
-    <div class="finder-panel isd-frame">
+    <div class="finder-panel">
       <div class="finder-head">
-        <span class="isd-tag">// FIND</span>
-        <input id="finderInput" type="search" placeholder="Search roles, projects, 25 tools, certs, episodes..." autocomplete="off">
-        <button type="button" class="icon-btn" id="finderCloseBtn" aria-label="Close finder">Esc</button>
+        <span class="plate-tag">INDEX</span>
+        <input id="finderInput" type="search" placeholder="Search console, roles, systems, 25 tools, certs, episodes..." autocomplete="off">
+        <button type="button" class="nav-icon-btn" id="finderCloseBtn" aria-label="Close command index">Esc</button>
       </div>
-      <div class="finder-list" id="finderList" role="listbox" aria-label="Search results"></div>
+      <div class="finder-list" id="finderList" role="listbox" aria-label="Command index results"></div>
       <div class="finder-foot">
         <span>↑ / ↓ navigate · Enter open · Esc close</span>
-        <span>SANDARU FERNANDO COMMAND INDEX</span>
+        <span>SANDARU FERNANDO</span>
       </div>
     </div>
   </div>
