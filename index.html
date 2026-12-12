@@ -136,7 +136,7 @@
   <nav class="mobile-drawer" id="mobileDrawer" data-open="false" aria-label="Mobile navigation">
     <a href="#console">Engineering Console</a>
     <a href="#experience">Operational Record</a>
-    <a href="#projects">Built Systems</a>
+    <a href="#projects">Systems Built</a>
     <a href="#arsenal">Production Arsenal</a>
     <a href="#broadcasts">Peer Signal &amp; Broadcasts</a>
     <a href="#contact">Direct Contact</a>
@@ -145,10 +145,10 @@
   </nav>
 
   <main id="main-content">
-    <!-- HERO: DARKROOM EDITORIAL PORTRAIT + EXECUTIVE SIGNAL -->
+    <!-- HERO: VOLUMETRIC DARKROOM STAGE + MUSEUM PORTRAIT PLATE -->
     <section id="top" class="hero">
-      <canvas id="heroFieldCanvas" class="hero__canvas" aria-hidden="true"></canvas>
-      <div class="hero__beam" aria-hidden="true"></div>
+      <canvas id="heroVolumetricCanvas" class="hero__canvas" aria-hidden="true"></canvas>
+      <div class="hero__ambient-veil" aria-hidden="true"></div>
       <div class="grain" aria-hidden="true"></div>
 
       <div class="wrap hero__grid">
@@ -170,8 +170,14 @@
           </p>
 
           <div class="hero__actions">
-            <a class="btn-primary" href="/Sandaru_Fernando_CV.pdf" target="_blank" rel="noopener noreferrer">Download CV</a>
-            <a class="btn-glass" href="#contact">Direct Contact</a>
+            <a class="btn-primary" href="/Sandaru_Fernando_CV.pdf" target="_blank" rel="noopener noreferrer">
+              <span>Download CV</span>
+              <span class="btn-arrow" aria-hidden="true">&nearr;</span>
+            </a>
+            <a class="btn-glass" href="#contact">
+              <span>Direct Contact</span>
+              <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+            </a>
           </div>
 
           <div class="hero-stats" aria-label="Career impact summary">
@@ -190,8 +196,8 @@
           </div>
         </div>
 
-        <div class="hero__plate">
-          <figure class="portrait-plate" tabindex="0" aria-label="Portrait of Sandaru Fernando, click or hover to warm studio color">
+        <div class="hero__plate" data-parallax="12">
+          <figure class="portrait-plate" data-spotlight>
             <div class="portrait-plate__top">
               <span class="plate-tag">FIG. 01 // PRINCIPAL OPERATOR</span>
               <span class="plate-status">
@@ -199,10 +205,18 @@
                 <span>AVAILABLE NOW</span>
               </span>
             </div>
-            <div class="portrait-plate__media">
-              <img src="profile.jpg" alt="Sandaru Fernando recording in studio" width="800" height="800" fetchpriority="high" decoding="async">
-              <div class="portrait-plate__beam" aria-hidden="true"></div>
+
+            <div class="portrait-plate__media" data-chroma-frame data-chroma-pos="50% 22%" tabindex="0" aria-label="Darkroom studio portrait of Sandaru Fernando, hover or tap to ignite studio color">
+              <img src="profile.jpg" data-chroma-img alt="Sandaru Fernando recording in studio" width="800" height="800" fetchpriority="high" decoding="async">
+              <div class="portrait-plate__scrim" aria-hidden="true"></div>
+              <div class="portrait-plate__reticles" aria-hidden="true">
+                <span class="reticle reticle--tl"></span>
+                <span class="reticle reticle--tr"></span>
+                <span class="reticle reticle--bl"></span>
+                <span class="reticle reticle--br"></span>
+              </div>
             </div>
+
             <figcaption class="portrait-plate__foot">
               <span class="plate-readout">C|EH v12 · SECOPS · CLOUD · APPSEC · AI</span>
               <span class="plate-loc">COLOMBO, LK</span>
@@ -211,7 +225,7 @@
         </div>
       </div>
 
-      <!-- MONOCHROME ENTERPRISE PLATFORM BAR -->
+      <!-- MONOCHROME 12-PLATFORM PRODUCTION STACK BAR -->
       <div class="platform-strip" aria-label="Core enterprise security platforms">
         <div class="wrap platform-strip__inner">
           <span class="platform-strip__label">PRODUCTION STACK</span>
@@ -259,10 +273,10 @@
       </div>
     </section>
 
-    <!-- SECTION 01: INTERACTIVE 4-TAB ENGINEERING PROOF CONSOLE -->
+    <!-- SECTION 01: INTERACTIVE 4-TAB OXIDE ENGINEERING PROOF CONSOLE -->
     <section id="console" class="band band--elevated">
       <div class="wrap">
-        <div class="section-head">
+        <div class="section-head" data-reveal>
           <div>
             <span class="sec-index">01 // ENGINEERING PROOF CONSOLE</span>
             <h2 class="section-title">Detection rules, cloud automation, and security controls</h2>
@@ -270,7 +284,7 @@
           <p class="section-lead">Sanitized queries, cross-cloud scripts, manual authorization proofs, and fail-closed RAG guardrails drawn directly from live security operations.</p>
         </div>
 
-        <div class="console-window">
+        <div class="console-window" data-spotlight data-reveal>
           <div class="console-window__bar">
             <div class="console-window__left">
               <div class="window-dots" aria-hidden="true"><span></span><span></span><span></span></div>
@@ -287,7 +301,10 @@
           <div class="console-grid">
             <div class="console-code-pane">
               <div class="console-code-pane__head">
-                <span id="consoleFilename">detect_lotl_token_abuse.kql</span>
+                <span class="console-file">
+                  <span class="console-file__dot" aria-hidden="true"></span>
+                  <span id="consoleFilename">detect_lotl_token_abuse.kql</span>
+                </span>
                 <div class="console-code-pane__actions">
                   <span class="status-pill" id="consoleBadge">-50% ALERT TRIAGE</span>
                   <button type="button" class="copy-mini-btn" id="consoleCopyBtn">Copy</button>
@@ -309,9 +326,11 @@ SigninLogs
             </div>
 
             <aside class="console-meta" id="consoleMeta" aria-live="polite">
-              <span class="sec-index sec-index--tight" id="consoleTag">MITRE T1059.001 · T1078.004</span>
-              <h3 class="console-meta__title" id="consoleTitle">Behavioral Living-off-the-Land Correlation</h3>
-              <p class="console-meta__desc" id="consoleDesc">Correlates encoded PowerShell execution spawned from office or WMI parents against medium- or high-risk Entra ID sign-ins inside a 20-minute window to isolate real compromises from noisy admin tasks.</p>
+              <div>
+                <span class="sec-index sec-index--tight" id="consoleTag">MITRE T1059.001 · T1078.004</span>
+                <h3 class="console-meta__title" id="consoleTitle">Behavioral Living-off-the-Land Correlation</h3>
+                <p class="console-meta__desc" id="consoleDesc">Correlates encoded PowerShell execution spawned from office or WMI parents against medium- or high-risk Entra ID sign-ins inside a 20-minute window to isolate real compromises from noisy admin tasks.</p>
+              </div>
               <dl class="console-dl" id="consoleSpecs">
                 <div class="console-dl__row">
                   <dt>IMPACT</dt>
@@ -339,7 +358,7 @@ SigninLogs
     <!-- SECTION 02: OPERATIONAL RECORD & ACADEMIC APPOINTMENTS -->
     <section id="experience" class="band">
       <div class="wrap">
-        <div class="section-head">
+        <div class="section-head" data-reveal>
           <div>
             <span class="sec-index">02 // OPERATIONAL RECORD</span>
             <h2 class="section-title">Five years in live enterprise SOC, telecom, and cloud defense</h2>
@@ -347,8 +366,8 @@ SigninLogs
           <a class="btn-glass" href="/Sandaru_Fernando_CV.pdf" target="_blank" rel="noopener noreferrer">Download full CV (PDF)</a>
         </div>
 
-        <div class="timeline">
-          <article class="timeline-row">
+        <div class="timeline" data-reveal-group>
+          <article class="timeline-row" data-reveal>
             <div class="timeline-row__meta">
               <div class="timeline-date">Dec 2026 – Present</div>
               <div class="timeline-loc">COLOMBO · REMOTE &amp; UAE</div>
@@ -373,7 +392,7 @@ SigninLogs
             </div>
           </article>
 
-          <article class="timeline-row">
+          <article class="timeline-row" data-reveal>
             <div class="timeline-row__meta">
               <div class="timeline-date">Jul 2024 – Dec 2026</div>
               <div class="timeline-loc">CONTINUOUS SERVICE · ACQUISITIONS</div>
@@ -395,7 +414,7 @@ SigninLogs
             </div>
           </article>
 
-          <article class="timeline-row">
+          <article class="timeline-row" data-reveal>
             <div class="timeline-row__meta">
               <div class="timeline-date">Nov 2023 – Jun 2024</div>
               <div class="timeline-loc">COLOMBO, SRI LANKA</div>
@@ -417,7 +436,7 @@ SigninLogs
             </div>
           </article>
 
-          <article class="timeline-row">
+          <article class="timeline-row" data-reveal>
             <div class="timeline-row__meta">
               <div class="timeline-date">Apr 2023 – Nov 2023</div>
               <div class="timeline-loc">COLOMBO, SRI LANKA</div>
@@ -439,7 +458,7 @@ SigninLogs
             </div>
           </article>
 
-          <article class="timeline-row">
+          <article class="timeline-row" data-reveal>
             <div class="timeline-row__meta">
               <div class="timeline-date">Mar 2021 – Apr 2023</div>
               <div class="timeline-loc">COLOMBO, SRI LANKA</div>
@@ -462,24 +481,24 @@ SigninLogs
           </article>
         </div>
 
-        <div class="subhead-row">
+        <div class="subhead-row" data-reveal>
           <span class="plate-tag">ACADEMIC FOUNDATION &amp; LECTURING APPOINTMENTS</span>
         </div>
 
-        <div class="grid-3">
-          <article class="plate-card">
+        <div class="grid-3" data-reveal-group>
+          <article class="plate-card" data-spotlight data-reveal>
             <span class="card-meta">DEGREE // 2019 – 2023</span>
             <h3>BSc (Hons) IT in Cyber Security</h3>
             <p>Sri Lanka Institute of Information Technology (SLIIT). Coursework and honours thesis focused on SOC operations, Volatility ML memory malware analysis, penetration testing, and ISO 27001.</p>
           </article>
 
-          <article class="plate-card">
+          <article class="plate-card" data-spotlight data-reveal>
             <span class="card-meta">VISITING LECTURER // NIBM CERTHUB</span>
             <h3>ISC2 CC Cyber Kickstart</h3>
             <p>Recurring visiting lecturer for NIBM CertHub ISC2 CC cohorts backed by the live <a class="inline-link" href="https://nibmcc-academy.vercel.app/" target="_blank" rel="noopener noreferrer">ISC2 CC Academy Portal</a> with 16 guided lessons and 55 mapped labs.</p>
           </article>
 
-          <article class="plate-card">
+          <article class="plate-card" data-spotlight data-reveal>
             <span class="card-meta">GUEST LECTURER // 1,000+ STUDENTS</span>
             <h3>University &amp; Industry Sessions</h3>
             <p>Guest lecturer at Uwa Wellassa University (UWU), Kotelawala Defence University (KDU), and Colombo Creative Academy covering SOC operations, AI privacy, and ethical hacking.</p>
@@ -488,20 +507,20 @@ SigninLogs
       </div>
     </section>
 
-    <!-- SECTION 03: BUILT & SHIPPED SYSTEMS (ASYMMETRIC BENTO + SVG ARCHITECTURAL BLUEPRINTS) -->
+    <!-- SECTION 03: SYSTEMS BUILT & SHIPPED (BESPOKE DARKROOM 3D ART SHOWCASES) -->
     <section id="projects" class="band band--elevated">
       <div class="wrap">
-        <div class="section-head">
+        <div class="section-head" data-reveal>
           <div>
-            <span class="sec-index">03 // BUILT &amp; SHIPPED</span>
+            <span class="sec-index">03 // SYSTEMS BUILT &amp; SHIPPED</span>
             <h2 class="section-title">Production security systems and engineering labs</h2>
           </div>
           <a class="btn-glass" href="https://github.com/SandaRuFdo" target="_blank" rel="noopener noreferrer">Open GitHub profile</a>
         </div>
 
         <div class="bento-stack">
-          <!-- PROJECT 01: FLAGSHIP 2-COLUMN ARCHITECTURE CARD -->
-          <article class="project-flagship">
+          <!-- PROJECT 01: FLAGSHIP 2-COLUMN DARKROOM SHOWCASE -->
+          <article class="project-flagship" data-spotlight data-reveal>
             <div class="project-flagship__copy">
               <span class="card-meta">PROJECT 01 // AI SECURITY &amp; GOVERNANCE</span>
               <h3>Secora: AI Policy &amp; Governance Assistant</h3>
@@ -513,149 +532,136 @@ SigninLogs
               </ul>
             </div>
 
-            <div class="blueprint-box" data-diagram="secora">
-              <div class="blueprint-box__head">
-                <span>FIG. 03 // SECORA MULTI-TENANT RAG FLOW</span>
-                <span class="status-text">FAIL-CLOSED</span>
+            <div class="art-stage art-stage--flagship" data-chroma-frame data-chroma-pos="50% 50%" tabindex="0" aria-label="Secora fail-closed multi-tenant AI containment core studio artwork">
+              <img src="assets/art/secora-core.webp" data-chroma-img alt="Concentric smoked-glass and black-carbon containment plates surrounding an illuminated optical core" width="1600" height="900" loading="lazy" decoding="async">
+              <div class="art-stage__vignette" aria-hidden="true"></div>
+              <div class="art-stage__top" data-ui="art-hud">
+                <span class="art-hud__tag">FIG. 03 // SECORA CONTAINMENT CORE</span>
+                <span class="status-pill">FAIL-CLOSED</span>
               </div>
-              <svg class="arch-svg" viewBox="0 0 460 224" role="img" aria-label="Secora multi-tenant RAG security architecture diagram">
-                <path class="svg-wire" d="M126 52 H166 M294 52 H334 M230 82 V124 M126 156 H166 M294 156 H334"/>
-                <path class="svg-wire svg-wire--pulse" stroke="#E84A1B" d="M126 52 H166 M294 52 H334 M230 82 V124 M294 156 H334"/>
-                <rect class="svg-node" x="12" y="22" width="114" height="60" rx="8"/>
-                <text class="svg-eyebrow" x="24" y="42">IDENTITY</text>
-                <text class="svg-title" x="24" y="59">Entra ID SSO</text>
-                <text class="svg-dim" x="24" y="73">OIDC · tid + roles</text>
-
-                <rect class="svg-node svg-node--core" x="166" y="22" width="128" height="60" rx="8"/>
-                <text class="svg-eyebrow" x="178" y="42">AUTHZ PROXY</text>
-                <text class="svg-title" x="178" y="59">FastAPI Gate</text>
-                <text class="svg-dim" x="178" y="73">RBAC · Rate Limit</text>
-
-                <rect class="svg-node" x="334" y="22" width="114" height="60" rx="8"/>
-                <text class="svg-eyebrow" x="346" y="42">GUARDRAIL</text>
-                <text class="svg-title" x="346" y="59">Prompt Filter</text>
-                <text class="svg-dim" x="346" y="73">Injection Block</text>
-
-                <rect class="svg-node" x="12" y="124" width="114" height="66" rx="8"/>
-                <text class="svg-eyebrow" x="24" y="144">TELEMETRY</text>
-                <text class="svg-title" x="24" y="162">Audit Ledger</text>
-                <text class="svg-dim" x="24" y="177">CSP · HSTS · Logs</text>
-
-                <rect class="svg-node" x="166" y="124" width="128" height="66" rx="8"/>
-                <text class="svg-eyebrow" x="178" y="144">RETRIEVAL</text>
-                <text class="svg-title" x="178" y="162">ChromaDB RRF</text>
-                <text class="svg-dim" x="178" y="177">Tenant Filter Only</text>
-
-                <rect class="svg-node svg-node--ok" x="334" y="124" width="114" height="66" rx="8"/>
-                <text class="svg-ok" x="346" y="144">VERIFIED SSE</text>
-                <text class="svg-title" x="346" y="162">Claude Opus</text>
-                <text class="svg-dim" x="346" y="177">Scoped Citations</text>
-              </svg>
+              <div class="art-stage__dock art-stage__dock--3" data-ui="art-hud">
+                <div class="art-dock__cell">
+                  <span class="art-dock__k">IDENTITY</span>
+                  <span class="art-dock__v">Entra ID OIDC</span>
+                </div>
+                <div class="art-dock__cell">
+                  <span class="art-dock__k">RETRIEVAL</span>
+                  <span class="art-dock__v">ChromaDB RRF</span>
+                </div>
+                <div class="art-dock__cell">
+                  <span class="art-dock__k">STREAM</span>
+                  <span class="art-dock__v">Claude Opus SSE</span>
+                </div>
+              </div>
             </div>
           </article>
 
-          <!-- PROJECTS 02 & 03: MIDDLE ARCHITECTURAL ROW -->
-          <div class="grid-2">
-            <article class="plate-card plate-card--bento">
-              <div class="plate-card__top">
+          <!-- PROJECTS 02, 03 & 04: 3-COLUMN DARKROOM HARDWARE & OPTICS GALLERY -->
+          <div class="grid-3 showcase-trio" data-reveal-group>
+            <article class="showcase-card" data-spotlight data-reveal>
+              <div class="art-stage art-stage--card" data-chroma-frame data-chroma-pos="45% 42%" tabindex="0" aria-label="Cross-cloud compute blade hardware telemetry studio artwork">
+                <img class="art-img--cloud" src="assets/art/pillar-cloud.webp" data-chroma-img alt="Matte-black enterprise compute blades in dark obsidian chassis with vermilion status optics" width="1600" height="900" loading="lazy" decoding="async">
+                <div class="art-stage__vignette" aria-hidden="true"></div>
+                <div class="art-stage__top" data-ui="art-hud">
+                  <span class="art-hud__tag">FIG. 04 // CLOUD HYGIENE</span>
+                  <span class="status-text">+40% HYGIENE</span>
+                </div>
+                <div class="art-stage__dock" data-ui="art-hud">
+                  <span class="art-dock__line">AWS EC2 · AZURE VM · GCP · 95%+ PATCH SLA</span>
+                </div>
+              </div>
+              <div class="showcase-card__body">
                 <span class="card-meta">PROJECT 02 // MULTI-CLOUD AUTOMATION</span>
-                <span class="status-text">+40% HYGIENE</span>
+                <h3>Cross-Cloud CrowdStrike &amp; Qualys Hygiene Engine</h3>
+                <p>Python and Qualys VMDR/CAR API automation auditing CrowdStrike Falcon sensor CIDs across AWS, Microsoft Azure, and GCP workloads to auto-tag unmanaged or drifting instances.</p>
+                <ul class="clean-list">
+                  <li>+40% multi-cloud asset hygiene across AWS, Azure, and GCP</li>
+                  <li>Python · PowerShell · Qualys API · CrowdStrike Falcon</li>
+                </ul>
               </div>
-              <h3>Cross-Cloud CrowdStrike &amp; Qualys Hygiene Engine</h3>
-              <div class="mini-matrix" data-diagram="cloud-hygiene" aria-label="Cross-cloud sensor reconciliation flow">
-                <div class="mini-matrix__row">
-                  <span>AWS EC2</span>
-                  <span>Falcon CID verified via Python</span>
-                  <span class="status-text">COMPLIANT</span>
-                </div>
-                <div class="mini-matrix__row">
-                  <span>AZURE VM</span>
-                  <span>Qualys CAR API drift auto-tagged</span>
-                  <span class="status-text">REMEDIATED</span>
-                </div>
-                <div class="mini-matrix__row">
-                  <span>GCP COMPUTE</span>
-                  <span>Orphaned sensor host reconciled</span>
-                  <span class="status-text">95%+ SLA</span>
-                </div>
-              </div>
-              <p>Python and Qualys VMDR/CAR API automation auditing CrowdStrike Falcon sensor CIDs across AWS, Microsoft Azure, and GCP workloads to auto-tag unmanaged or drifting instances.</p>
-              <ul class="clean-list">
-                <li>+40% multi-cloud asset hygiene across AWS, Azure, and GCP</li>
-                <li>Python · PowerShell · Qualys API · CrowdStrike Falcon</li>
-              </ul>
             </article>
 
-            <article class="plate-card plate-card--bento">
-              <div class="plate-card__top">
+            <article class="showcase-card" data-spotlight data-reveal>
+              <div class="art-stage art-stage--card" data-chroma-frame data-chroma-pos="96% 50%" tabindex="0" aria-label="Production open-source SIEM blade monolith studio artwork">
+                <img class="art-img--monolith" src="assets/art/hero-monolith.webp" data-chroma-img alt="Anodized matte-black cryptographic server blade array with internal vermilion optical seam" width="1600" height="900" loading="lazy" decoding="async">
+                <div class="art-stage__vignette" aria-hidden="true"></div>
+                <div class="art-stage__top" data-ui="art-hud">
+                  <span class="art-hud__tag">FIG. 05 // SIEM PIPELINE</span>
+                  <span class="status-text">-50% TRIAGE</span>
+                </div>
+                <div class="art-stage__dock" data-ui="art-hud">
+                  <span class="art-dock__line">WAZUH XDR · ELASTIC KQL · THEHIVE IR</span>
+                </div>
+              </div>
+              <div class="showcase-card__body">
                 <span class="card-meta">PROJECT 03 // DETECTION ENGINEERING</span>
-                <span class="status-text">-50% TRIAGE</span>
+                <h3>Production Open-Source SIEM Stack</h3>
+                <p>Production SIEM pipeline linking Wazuh endpoint agents to Elastic Stack and TheHive with custom XML decoders, automated case creation, and live SOC triage dashboards.</p>
+                <ul class="clean-list">
+                  <li>-50% manual SOC alert triage time in live operations</li>
+                  <li>Wazuh SIEM/XDR · Elastic Stack · TheHive</li>
+                </ul>
               </div>
-              <h3>Production Open-Source SIEM Stack</h3>
-              <div class="blueprint-box blueprint-box--compact" data-diagram="siem-pipeline">
-                <svg class="arch-svg" viewBox="0 0 420 96" role="img" aria-label="Wazuh, Elastic Stack, and TheHive SIEM pipeline diagram">
-                  <path class="svg-wire" d="M116 48 H152 M268 48 H304"/>
-                  <path class="svg-wire svg-wire--pulse" stroke="#E84A1B" d="M116 48 H152 M268 48 H304"/>
-                  <rect class="svg-node" x="6" y="16" width="110" height="64" rx="7"/>
-                  <text class="svg-eyebrow" x="18" y="36">INGEST</text>
-                  <text class="svg-title" x="18" y="54">Wazuh XDR</text>
-                  <text class="svg-dim" x="18" y="69">XML Decoders</text>
+            </article>
 
-                  <rect class="svg-node svg-node--core" x="152" y="16" width="116" height="64" rx="7"/>
-                  <text class="svg-eyebrow" x="164" y="36">CORRELATE</text>
-                  <text class="svg-title" x="164" y="54">Elastic Stack</text>
-                  <text class="svg-dim" x="164" y="69">KQL · ATT&amp;CK</text>
-
-                  <rect class="svg-node svg-node--ok" x="304" y="16" width="110" height="64" rx="7"/>
-                  <text class="svg-ok" x="316" y="36">CASE OPS</text>
-                  <text class="svg-title" x="316" y="54">TheHive IR</text>
-                  <text class="svg-dim" x="316" y="69">Auto-Triage</text>
-                </svg>
+            <article class="showcase-card" data-spotlight data-reveal>
+              <div class="art-stage art-stage--card" data-chroma-frame data-chroma-pos="50% 50%" tabindex="0" aria-label="Precision obsidian optical prism studio artwork for adversary validation">
+                <img src="assets/art/pillar-va.webp" data-chroma-img alt="Precision-milled obsidian optical prism refracting a razor-thin vermilion laser beam" width="1600" height="900" loading="lazy" decoding="async">
+                <div class="art-stage__vignette" aria-hidden="true"></div>
+                <div class="art-stage__top" data-ui="art-hud">
+                  <span class="art-hud__tag">FIG. 06 // ADVERSARY LAB</span>
+                  <span class="art-hud__tag">AUTHORIZED LAB</span>
+                </div>
+                <div class="art-stage__dock" data-ui="art-hud">
+                  <span class="art-dock__line">HACKERONE SCOPE · KALI + ANDROID 8 POC</span>
+                </div>
               </div>
-              <p>Production SIEM pipeline linking Wazuh endpoint agents to Elastic Stack and TheHive with custom XML decoders, automated case creation, and live SOC triage dashboards.</p>
-              <ul class="clean-list">
-                <li>-50% manual SOC alert triage time in live operations</li>
-                <li>Wazuh SIEM/XDR · Elastic Stack · TheHive</li>
-              </ul>
+              <div class="showcase-card__body">
+                <span class="card-meta">PROJECT 04 // ADVERSARY VALIDATION</span>
+                <h3>Grammarly Bug Bounty Audit &amp; CVE-2019-6447 Lab</h3>
+                <p>Authorized HackerOne web security testing on Grammarly scope (XSS, CSRF, and configuration findings with Burp Suite Pro, Netsparker, and Nessus) alongside an isolated Kali and Android 8 proof-of-concept lab reproducing ES File Explorer CVE-2019-6447.</p>
+                <ul class="clean-list">
+                  <li>Burp Suite Pro · HackerOne · Netsparker · Nessus</li>
+                  <li>Isolated CVE-2019-6447 exploit reproduction and fix guide</li>
+                </ul>
+              </div>
             </article>
           </div>
 
-          <!-- PROJECTS 04 & 05: RESEARCH & ADVERSARY VALIDATION ROW -->
-          <div class="grid-2">
-            <article class="plate-card plate-card--bento">
+          <!-- PROJECT 05: HONOURS MEMORY FORENSICS RESEARCH PLATE -->
+          <article class="research-plate" data-spotlight data-reveal>
+            <div class="research-plate__copy">
               <div class="plate-card__top">
-                <span class="card-meta">PROJECT 04 // MEMORY FORENSICS RESEARCH</span>
+                <span class="card-meta">PROJECT 05 // MEMORY FORENSICS RESEARCH</span>
                 <span class="plate-tag">SLIIT HONOURS</span>
               </div>
               <h3>ML Memory Malware Classifier</h3>
-              <div class="mini-diff" data-diagram="volatility-flow">
-                <span class="mini-diff__line--muted">RAM.raw -&gt; Volatility (pslist · dlllist · netscan · hivelist)</span>
-                <span class="mini-diff__line--add">Feature Vector -&gt; Supervised ML -&gt; Evasive Family Classification</span>
-              </div>
               <p>SLIIT BSc Honours thesis extracting API calls, registry keys, loaded DLLs, and network sockets from Windows RAM dumps via Volatility to classify evasive malware families using supervised machine learning.</p>
               <ul class="clean-list">
                 <li>Volatility Framework · Python · Supervised ML</li>
                 <li>Published research pipeline on <a class="inline-link" href="https://github.com/SandaRuFdo" target="_blank" rel="noopener noreferrer">github.com/SandaRuFdo</a></li>
               </ul>
-            </article>
+            </div>
 
-            <article class="plate-card plate-card--bento">
-              <div class="plate-card__top">
-                <span class="card-meta">PROJECT 05 // ADVERSARY VALIDATION</span>
-                <span class="plate-tag">AUTHORIZED LAB</span>
+            <div class="research-ledger" data-diagram="volatility-flow">
+              <div class="research-ledger__head">
+                <span>FIG. 07 // VOLATILITY FORENSIC PIPELINE</span>
+                <span class="status-text">SUPERVISED ML</span>
               </div>
-              <h3>Grammarly Bug Bounty Audit &amp; CVE-2019-6447 Lab</h3>
-              <div class="mini-diff" data-diagram="appsec-lab">
-                <span class="mini-diff__line--muted">HackerOne Scope -&gt; Burp Suite Pro · Netsparker · Nessus</span>
-                <span class="mini-diff__line--add">Isolated Kali + Android 8 -&gt; ES File Explorer CVE-2019-6447 PoC</span>
+              <div class="research-ledger__row">
+                <span class="research-ledger__step">01 // CAPTURE</span>
+                <span class="research-ledger__val">Windows RAM.raw volatile image acquisition</span>
               </div>
-              <p>Authorized HackerOne web security testing on Grammarly scope (XSS, CSRF, and configuration findings with Burp Suite Pro, Netsparker, and Nessus) alongside an isolated Kali and Android 8 proof-of-concept lab reproducing ES File Explorer CVE-2019-6447.</p>
-              <ul class="clean-list">
-                <li>Burp Suite Pro · HackerOne · Netsparker · Nessus</li>
-                <li>Isolated CVE-2019-6447 exploit reproduction and fix guide</li>
-              </ul>
-            </article>
-          </div>
+              <div class="research-ledger__row">
+                <span class="research-ledger__step">02 // EXTRACT</span>
+                <span class="research-ledger__val">Volatility plugins: pslist · dlllist · netscan · hivelist</span>
+              </div>
+              <div class="research-ledger__row">
+                <span class="research-ledger__step">03 // CLASSIFY</span>
+                <span class="research-ledger__val research-ledger__val--ok">Feature vector scoring across evasive malware families</span>
+              </div>
+            </div>
+          </article>
         </div>
       </div>
     </section>
@@ -663,7 +669,7 @@ SigninLogs
     <!-- SECTION 04: PRODUCTION ARSENAL (25 PLATFORMS) & 9 VERIFIED CERTIFICATIONS -->
     <section id="arsenal" class="band">
       <div class="wrap">
-        <div class="section-head">
+        <div class="section-head" data-reveal>
           <div>
             <span class="sec-index">04 // PRODUCTION ARSENAL &amp; CREDENTIALS</span>
             <h2 class="section-title">Twenty-five security platforms and verified certifications</h2>
@@ -680,7 +686,7 @@ SigninLogs
 
         <div class="arsenal-grid" id="arsenalGrid" aria-live="polite"></div>
 
-        <div class="certs-shell" id="certifications">
+        <div class="certs-shell" id="certifications" data-spotlight data-reveal>
           <div class="certs-shell__head">
             <h3>Verified certifications and accreditations</h3>
             <span class="plate-tag">EXAM BACKED · 9 CREDENTIALS</span>
@@ -730,7 +736,7 @@ SigninLogs
     <!-- SECTION 05: PEER SIGNAL, BROADCAST ARCHIVE & KEYNOTES -->
     <section id="broadcasts" class="band band--elevated">
       <div class="wrap">
-        <div class="section-head">
+        <div class="section-head" data-reveal>
           <div>
             <span class="sec-index">05 // PEER SIGNAL &amp; BROADCASTS</span>
             <h2 class="section-title">Peer endorsements, broadcasts, and public keynotes</h2>
@@ -738,9 +744,9 @@ SigninLogs
           <p class="section-lead">Verified LinkedIn recommendations from fellow security engineers alongside more than 15 hours on air unpacking breaches, AI risks, and everyday cyber defense.</p>
         </div>
 
-        <!-- RESEND-STYLE EDITORIAL SERIF TESTIMONIALS -->
-        <div class="quote-grid">
-          <article class="quote-card">
+        <!-- RESEND-STYLE EDITORIAL SERIF LINKEDIN TESTIMONIALS -->
+        <div class="quote-grid" data-reveal-group>
+          <article class="quote-card" data-spotlight data-reveal>
             <span class="card-meta">VERIFIED LINKEDIN RECOMMENDATION</span>
             <blockquote class="quote-card__text">"I recommend Sandaru as a well-experienced cybersecurity expert in this industry. He is very keen to share his knowledge among colleagues, and when it comes to the job, he is a responsible and innovative person who performs his tasks in a well-organized manner."</blockquote>
             <div class="quote-card__author">
@@ -749,7 +755,7 @@ SigninLogs
             </div>
           </article>
 
-          <article class="quote-card">
+          <article class="quote-card" data-spotlight data-reveal>
             <span class="card-meta">VERIFIED LINKEDIN RECOMMENDATION</span>
             <blockquote class="quote-card__text">"Sandaru is a person with great motivation and a positive mindset. Any task assigned to him is completed flawlessly. Regardless of the tough situations we had to face as a team, Sandaru made a superb contribution towards the success of every challenge."</blockquote>
             <div class="quote-card__author">
@@ -759,7 +765,7 @@ SigninLogs
           </article>
         </div>
 
-        <div class="broadcast-head">
+        <div class="broadcast-head" data-reveal>
           <div>
             <h3>Archived YouTube episodes and public talks</h3>
           </div>
@@ -771,10 +777,10 @@ SigninLogs
           </div>
         </div>
 
-        <div class="media-grid">
+        <div class="media-grid" data-reveal>
           <div class="episode-list" id="episodeList" aria-live="polite"></div>
 
-          <aside class="keynote-panel">
+          <aside class="keynote-panel" data-spotlight>
             <span class="plate-tag">SELECTED KEYNOTES &amp; PANELS</span>
             <h3>Five public talks and workshops</h3>
             <ul class="keynote-list">
@@ -804,13 +810,13 @@ SigninLogs
       </div>
     </section>
 
-    <!-- SECTION 06: EXECUTIVE CONTACT DESK & UNIFIED ECOSYSTEM FOOTER -->
+    <!-- SECTION 06: EXECUTIVE CONTACT DESK & SCROLL-LIT FOOTER -->
     <footer id="contact" class="closing">
       <div class="closing__glow" aria-hidden="true"></div>
       <div class="grain" aria-hidden="true"></div>
 
       <div class="wrap">
-        <div class="contact-grid">
+        <div class="contact-grid" data-reveal>
           <div class="contact-copy">
             <span class="sec-index">06 // DIRECT CONTACT</span>
             <h2 class="section-title">Hiring for Senior SecOps, Cloud Security, or Detection Engineering</h2>
@@ -824,7 +830,7 @@ SigninLogs
             <div class="form-status" id="copyEmailStatus" role="status" aria-live="polite"></div>
           </div>
 
-          <div class="contact-ledger">
+          <div class="contact-ledger" data-spotlight>
             <div class="contact-ledger__row">
               <span>DIRECT EMAIL</span>
               <a href="mailto:hansakasandaru99@gmail.com">hansakasandaru99@gmail.com</a>
@@ -888,7 +894,7 @@ SigninLogs
       </div>
       <div class="finder-list" id="finderList" role="listbox" aria-label="Command index results"></div>
       <div class="finder-foot">
-        <span>↑ / ↓ navigate · Enter open · Esc close</span>
+        <span>&uarr; / &darr; navigate · Enter open · Esc close</span>
         <span>SANDARU FERNANDO</span>
       </div>
     </div>

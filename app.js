@@ -2,21 +2,7 @@
   'use strict';
 
   /* ------------------------------------------------------------------------
-     1. Mount Obsidian Authority Darkroom Visual FX
-     ------------------------------------------------------------------------ */
-  if (window.__sfFX) {
-    window.__sfFX.mountDarkroomField(
-      document.getElementById('heroFieldCanvas'),
-      document.getElementById('top')
-    );
-    window.__sfFX.mountMetricScramble();
-    window.__sfFX.mountPortraitReveal();
-    window.__sfFX.mountScrollWordmark(document.getElementById('scrollWordmark'));
-    window.__sfFX.mountColomboClock(document.getElementById('colomboClock'));
-  }
-
-  /* ------------------------------------------------------------------------
-     2. Accessible Mobile Navigation Drawer
+     1. Accessible Mobile Navigation Drawer
      ------------------------------------------------------------------------ */
   var menuToggle = document.getElementById('menuToggle');
   var mobileDrawer = document.getElementById('mobileDrawer');
@@ -42,7 +28,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     3. Interactive 4-Tab Engineering Proof Console (Oxide Centerpiece)
+     2. Interactive 4-Tab Oxide Engineering Proof Console
      ------------------------------------------------------------------------ */
   var consoleData = {
     kql: {
@@ -104,9 +90,9 @@
     http: {
       filename: 'bola_boundary_remediation.http',
       badge: '25+ HIGH VULNS · >90% SLA',
-      tag: 'BURP SUITE PRO · OWASP API1:2023',
+      tag: 'MANUAL APPSEC · OWASP API1:2023',
       title: 'Manual Authorization Verification & Fix Diff',
-      desc: 'Sanitized Burp Suite Pro verification proving cross-tenant object mutation on a billing webhook endpoint, paired with the exact tenant-scoped query diff shipped to close the bug inside SLA.',
+      desc: 'Sanitized HTTP replay proving cross-tenant object mutation on a billing webhook endpoint, paired with the exact tenant-scoped authorization diff shipped to close the boundary bug inside SLA.',
       code: [
         'PATCH /api/v2/accounts/10482/billing-webhook HTTP/1.1',
         'Host: portal.target-redacted.internal',
@@ -124,9 +110,9 @@
       ].join('\n'),
       specs: [
         { k: 'OUTCOME', v: '25+ high-severity findings (>90% SLA closed)' },
-        { k: 'TOOLING', v: 'Burp Suite Pro · Nmap · Acunetix · Nessus' },
+        { k: 'CRAFT', v: 'Manual HTTP replay, JWT role-matrix & patch diff' },
         { k: 'BASELINES', v: 'MBSS hardening (-30% configuration drift)' },
-        { k: 'METHOD', v: 'PTES · MITRE ATT&CK · OWASP Top 10' }
+        { k: 'METHOD', v: 'PTES · MITRE ATT&CK · OWASP API1:2023' }
       ]
     },
     rag: {
@@ -173,6 +159,44 @@
   var consoleCopyBtn = document.getElementById('consoleCopyBtn');
   var activeConsoleKey = 'kql';
 
+  function renderCodeLines(targetEl, rawCode) {
+    if (!targetEl) return;
+    targetEl.textContent = '';
+    var lines = rawCode.split('\n');
+    lines.forEach(function (lineText, idx) {
+      var trimmed = lineText.trim();
+      var row = document.createElement('span');
+      row.className = 'code-line';
+
+      var ln = document.createElement('span');
+      ln.className = 'code-ln';
+      ln.setAttribute('aria-hidden', 'true');
+      ln.textContent = String(idx + 1).padStart(2, '0');
+
+      var txt = document.createElement('span');
+      txt.className = 'code-txt';
+
+      if (trimmed.indexOf('//') === 0 || trimmed.indexOf('#') === 0) {
+        txt.classList.add('code-txt--comment');
+      } else if (lineText.indexOf('+ ') === 0 || lineText.indexOf('+++ ') === 0) {
+        row.classList.add('code-line--add');
+        txt.classList.add('code-txt--add');
+      } else if (lineText.indexOf('- ') === 0 || lineText.indexOf('--- ') === 0) {
+        row.classList.add('code-line--del');
+        txt.classList.add('code-txt--del');
+      } else if (/^(GET|POST|PUT|PATCH|DELETE)\s/.test(trimmed)) {
+        txt.classList.add('code-txt--http');
+      } else if (/^(let|def|if|for|return|raise|\|)\b/.test(trimmed) || trimmed.indexOf('| ') === 0) {
+        txt.classList.add('code-txt--kw');
+      }
+
+      txt.textContent = lineText || ' ';
+      row.appendChild(ln);
+      row.appendChild(txt);
+      targetEl.appendChild(row);
+    });
+  }
+
   function renderConsole(key) {
     var item = consoleData[key];
     if (!item) return;
@@ -180,7 +204,7 @@
 
     if (consoleFilename) consoleFilename.textContent = item.filename;
     if (consoleBadge) consoleBadge.textContent = item.badge;
-    if (consoleCode) consoleCode.textContent = item.code;
+    renderCodeLines(consoleCode, item.code);
     if (consoleTag) consoleTag.textContent = item.tag;
     if (consoleTitle) consoleTitle.textContent = item.title;
     if (consoleDesc) consoleDesc.textContent = item.desc;
@@ -239,8 +263,11 @@
     });
   }
 
+  renderConsole('kql');
+
   /* ------------------------------------------------------------------------
-     4. Filterable 25-Platform Production Arsenal (All real logos/ icons)
+     3. Filterable 25-Platform Production Arsenal (All real logos/ icons)
+     Mounted once so [data-spotlight] listeners stay cleanly attached.
      ------------------------------------------------------------------------ */
   var arsenalTools = [
     { name: 'CrowdStrike Falcon', cat: 'edr', catLabel: 'EDR & Email', logos: [{ src: 'logos/crowdstrike.svg', fit: 'cover', alt: 'CrowdStrike' }], desc: '5,000+ endpoint administration, RTR host isolation, and custom IOA tuning (-35% MTTR).' },
@@ -276,21 +303,18 @@
 
   var arsenalGrid = document.getElementById('arsenalGrid');
   var arsenalFilterBtns = document.querySelectorAll('[data-arsenal-filter]');
+  var arsenalCards = [];
 
-  function renderArsenal(cat) {
+  function buildArsenalDom() {
     if (!arsenalGrid) return;
-    var items = cat === 'all'
-      ? arsenalTools
-      : arsenalTools.filter(function (t) { return t.cat === cat; });
-
     arsenalGrid.textContent = '';
-    arsenalGrid.classList.remove('step-anim');
-    void arsenalGrid.offsetWidth;
-    arsenalGrid.classList.add('step-anim');
+    arsenalCards = [];
 
-    items.forEach(function (tool) {
+    arsenalTools.forEach(function (tool) {
       var card = document.createElement('article');
       card.className = 'arsenal-card';
+      card.setAttribute('data-spotlight', '');
+      card.setAttribute('data-cat', tool.cat);
 
       var top = document.createElement('div');
       top.className = 'arsenal-card__top';
@@ -344,14 +368,25 @@
       card.appendChild(title);
       card.appendChild(desc);
       arsenalGrid.appendChild(card);
+      arsenalCards.push(card);
     });
+  }
+
+  function filterArsenal(cat) {
+    if (!arsenalGrid) return;
+    arsenalCards.forEach(function (card) {
+      card.hidden = cat !== 'all' && card.getAttribute('data-cat') !== cat;
+    });
+    arsenalGrid.classList.remove('step-anim');
+    void arsenalGrid.offsetWidth;
+    arsenalGrid.classList.add('step-anim');
   }
 
   function setArsenalFilter(cat) {
     arsenalFilterBtns.forEach(function (btn) {
       btn.setAttribute('aria-pressed', btn.getAttribute('data-arsenal-filter') === cat ? 'true' : 'false');
     });
-    renderArsenal(cat);
+    filterArsenal(cat);
   }
 
   arsenalFilterBtns.forEach(function (btn) {
@@ -360,10 +395,10 @@
     });
   });
 
-  renderArsenal('all');
+  buildArsenalDom();
 
   /* ------------------------------------------------------------------------
-     5. Verified 16-Episode Broadcast Archive (Real local thumbnails/)
+     4. Verified 16-Episode Broadcast Archive (Real local thumbnails/)
      ------------------------------------------------------------------------ */
   var episodes = [
     { id: '3eRaN8HDpLw', date: 'Sep 2026', show: 'Global Watch', title: 'Are We Already Under AI Control?', topic: 'ai', url: 'https://youtu.be/3eRaN8HDpLw' },
@@ -476,13 +511,26 @@
   renderEpisodes('all', false);
 
   /* ------------------------------------------------------------------------
+     5. Boot WebGL2 Volumetric Darkroom & Tactile Motion Engine (__studioFX)
+     Mounted after arsenal DOM build so every [data-spotlight] binds once.
+     ------------------------------------------------------------------------ */
+  if (window.__studioFX) {
+    document.documentElement.classList.add('fx-ready');
+    window.__studioFX.boot({
+      heroCanvas: document.getElementById('heroVolumetricCanvas'),
+      heroContainer: document.getElementById('top'),
+      spotlightSelector: '[data-spotlight]'
+    });
+  }
+
+  /* ------------------------------------------------------------------------
      6. Global '/' Command Index Modal
      ------------------------------------------------------------------------ */
   var finderIndex = [
     { title: 'Download Curriculum Vitae (Sandaru_Fernando_CV.pdf)', cat: 'DOCUMENT', href: '/Sandaru_Fernando_CV.pdf', external: true, keys: 'cv resume pdf download' },
     { title: 'Console: KQL Behavioral Detection Query', cat: 'CONSOLE 01', href: '#console', consoleTab: 'kql', keys: 'kql detection crowdstrike siem mitre att&ck triage' },
     { title: 'Console: Python Cross-Cloud Hygiene Script', cat: 'CONSOLE 02', href: '#console', consoleTab: 'python', keys: 'python aws azure gcp qualys car cid cloud hygiene' },
-    { title: 'Console: HTTP Manual AppSec BOLA Proof', cat: 'CONSOLE 03', href: '#console', consoleTab: 'http', keys: 'burp suite http bola api appsec pentest diff' },
+    { title: 'Console: HTTP Manual AppSec BOLA Proof', cat: 'CONSOLE 03', href: '#console', consoleTab: 'http', keys: 'http bola api appsec manual authorization diff jwt' },
     { title: 'Console: Secora Fail-Closed RAG RBAC Gate', cat: 'CONSOLE 04', href: '#console', consoleTab: 'rag', keys: 'secora ai rag entra sso chromadb rbac guardrail' },
     { title: 'Independent Cloud & Security Consultant · InfoSec Diaries', cat: 'ROLE 01', href: '#experience', keys: 'freelance consultant educator infosec diaries aws azure gcp' },
     { title: 'SecOps Analyst · CORA Group / Carlson / Kognitiv', cat: 'ROLE 02', href: '#experience', keys: 'cora carlson kognitiv crowdstrike qualys zscaler imperva mimecast' },
@@ -492,8 +540,8 @@
     { title: 'Secora: AI Policy & Governance Assistant', cat: 'PROJECT 01', href: '#projects', keys: 'secora ai rag fastapi nextjs chromadb claude entra sso rbac' },
     { title: 'Cross-Cloud CrowdStrike & Qualys Hygiene Engine', cat: 'PROJECT 02', href: '#projects', keys: 'python qualys api crowdstrike cid aws azure gcp' },
     { title: 'Production Open-Source SIEM Stack (Wazuh + ELK + TheHive)', cat: 'PROJECT 03', href: '#projects', keys: 'siem wazuh elastic thehive detection rules' },
-    { title: 'ML Memory Malware Classifier (Volatility Thesis)', cat: 'PROJECT 04', href: '#projects', keys: 'volatility ram memory forensics machine learning sliit' },
-    { title: 'Grammarly Bug Bounty Audit & CVE-2019-6447 Lab', cat: 'PROJECT 05', href: '#projects', keys: 'hackerone grammarly burp cve 2019 6447 android kali' },
+    { title: 'Grammarly Bug Bounty Audit & CVE-2019-6447 Lab', cat: 'PROJECT 04', href: '#projects', keys: 'hackerone grammarly burp cve 2019 6447 android kali' },
+    { title: 'ML Memory Malware Classifier (Volatility Thesis)', cat: 'PROJECT 05', href: '#projects', keys: 'volatility ram memory forensics machine learning sliit' },
     { title: 'Verified Certifications (C|EH v12, Qualys, CyberArk, ISO 27001)', cat: 'CERTS', href: '#certifications', keys: 'ceh qualys vmdr cyberark pam iso 27001 opswat fortinet cti aff4' },
     { title: 'InfoSec Diaries Practice (infosecdiaries.vercel.app)', cat: 'ECOSYSTEM', href: 'https://infosecdiaries.vercel.app/', external: true, keys: 'infosec diaries website practice va consultation' },
     { title: 'NIBM CertHub ISC2 CC Academy Portal', cat: 'ECOSYSTEM', href: 'https://nibmcc-academy.vercel.app/', external: true, keys: 'nibm isc2 cc academy portal labs' },
