@@ -3,6 +3,12 @@
    Obsidian Authority Darkroom System (Oxide × Resend × XBOW + 5% #E84A1B)
    ========================================================================== */
 
+@property --border-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
 :root {
   color-scheme: dark;
   --bg-void: #050709;
@@ -186,6 +192,140 @@ html.fx-ready [data-reveal].is-revealed {
 }
 
 /* --------------------------------------------------------------------------
+   v4 MOTION PRIMITIVES: CONIC RIMS, LIVE BEACONS & HORIZON SWEEP
+   -------------------------------------------------------------------------- */
+@keyframes conicSpin {
+  0% { --border-angle: 0deg; }
+  100% { --border-angle: 360deg; }
+}
+
+@keyframes horizonSweep {
+  0% { transform: translate3d(-6%, 0, 0) scaleX(0.96); opacity: 0.68; }
+  50% { transform: translate3d(6%, 0, 0) scaleX(1.06); opacity: 1; }
+  100% { transform: translate3d(-6%, 0, 0) scaleX(0.96); opacity: 0.68; }
+}
+
+@keyframes heroLineRise {
+  0% { opacity: 0; transform: translate3d(0, 108%, 0); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+@keyframes heroFadeUp {
+  0% { opacity: 0; transform: translate3d(0, 14px, 0); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+@keyframes oxideDash {
+  0% { stroke-dashoffset: 132; }
+  100% { stroke-dashoffset: 0; }
+}
+
+@keyframes marqueeScroll {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
+}
+
+@keyframes caretBlink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+@keyframes beaconPulse {
+  0% { transform: scale(1); opacity: 0.72; }
+  70% { transform: scale(2.4); opacity: 0; }
+  100% { transform: scale(2.4); opacity: 0; }
+}
+
+@keyframes dotBreathe {
+  0%, 100% { opacity: 0.82; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.12); }
+}
+
+@keyframes stepPulse {
+  0%, 100% { opacity: 0.35; transform: scale(0.9); }
+  28% { opacity: 1; transform: scale(1.22); }
+  58% { opacity: 0.35; transform: scale(0.9); }
+}
+
+/* Razor-thin 1px rotating conic perimeter rim (non-conflicting with [data-spotlight]) */
+.conic-rim {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  z-index: 5;
+  background: conic-gradient(
+    from var(--border-angle),
+    rgba(255, 255, 255, 0.04) 0deg,
+    rgba(255, 255, 255, 0.04) 246deg,
+    rgba(218, 230, 246, 0.44) 290deg,
+    rgba(232, 74, 27, 0.76) 318deg,
+    rgba(255, 255, 255, 0.56) 340deg,
+    rgba(255, 255, 255, 0.04) 360deg
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  opacity: var(--conic-o, 0.62);
+  animation: conicSpin 9s linear infinite;
+  transition: opacity 280ms var(--ease);
+}
+
+.conic-rim--active { --conic-o: 0.68; }
+.conic-rim--hover { --conic-o: 0.48; }
+.conic-rim--subtle { --conic-o: 0.28; }
+
+.portrait-plate:hover > .conic-rim,
+.console-window:hover > .conic-rim,
+.project-flagship:hover > .conic-rim,
+.showcase-card:hover > .conic-rim {
+  opacity: 0.96;
+}
+
+/* Pulsing live telemetry beacon */
+.live-beacon {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+}
+
+.beacon-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ok);
+  box-shadow: 0 0 8px rgba(52, 211, 153, 0.55);
+  animation: dotBreathe 2.8s ease-in-out infinite;
+}
+
+.beacon-ring {
+  position: absolute;
+  inset: 1px;
+  border-radius: 50%;
+  border: 1px solid rgba(52, 211, 153, 0.72);
+  animation: beaconPulse 2.4s var(--ease) infinite;
+}
+
+.live-beacon--signal .beacon-dot {
+  background: var(--signal);
+  box-shadow: 0 0 8px rgba(232, 74, 27, 0.58);
+}
+
+.live-beacon--signal .beacon-ring {
+  border-color: rgba(232, 74, 27, 0.76);
+}
+
+/* --------------------------------------------------------------------------
    FLOATING TRANSLUCENT GLASS NAVBAR
    -------------------------------------------------------------------------- */
 .nav-shell {
@@ -199,6 +339,8 @@ html.fx-ready [data-reveal].is-revealed {
 }
 
 .nav-bar {
+  position: relative;
+  overflow: hidden;
   pointer-events: auto;
   max-width: 1140px;
   margin: 0 auto;
@@ -214,6 +356,20 @@ html.fx-ready [data-reveal].is-revealed {
   border: 1px solid var(--border-subtle);
   border-radius: 12px;
   box-shadow: var(--specular-top), 0 16px 40px rgba(0, 0, 0, 0.48);
+}
+
+.nav-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.24) 0%, rgba(232, 74, 27, 0.9) 76%, #ff8762 100%);
+  transform-origin: left center;
+  transform: scaleX(var(--scroll-progress, 0));
+  pointer-events: none;
+  z-index: 4;
+  will-change: transform;
 }
 
 .brand {
@@ -421,6 +577,40 @@ html.fx-ready [data-reveal].is-revealed {
   z-index: 0;
 }
 
+.hero__horizon {
+  position: absolute;
+  top: -18px;
+  left: -8%;
+  right: -8%;
+  height: 240px;
+  background:
+    radial-gradient(ellipse 62% 72% at 50% 0%, rgba(212, 226, 245, 0.095) 0%, rgba(232, 74, 27, 0.048) 38%, transparent 74%);
+  pointer-events: none;
+  z-index: 1;
+  will-change: transform, opacity;
+  animation: horizonSweep 11s ease-in-out infinite;
+}
+
+.hero__horizon-beam {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 6%,
+    rgba(255, 255, 255, 0.24) 36%,
+    rgba(232, 74, 27, 0.62) 52%,
+    rgba(255, 255, 255, 0.22) 66%,
+    transparent 94%
+  );
+  background-size: 200% 100%;
+  pointer-events: none;
+  z-index: 2;
+  animation: hairlineShimmer 8s linear infinite;
+}
+
 .hero__ambient-veil {
   position: absolute;
   inset: 0;
@@ -483,11 +673,36 @@ html.fx-ready [data-reveal].is-revealed {
   font-weight: 400;
   line-height: 1.01;
   letter-spacing: -0.042em;
+}
+
+.hero-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.06em;
+  margin-bottom: -0.06em;
+}
+
+.hero-line__inner {
+  display: block;
   background: linear-gradient(180deg, #ffffff 0%, #dce4ee 76%, #a9b6c7 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+  will-change: transform, opacity;
+  animation: heroLineRise 780ms var(--ease) both;
 }
+
+.hero-line__inner--1 { animation-delay: 40ms; }
+.hero-line__inner--2 { animation-delay: 145ms; }
+
+.hero-entrance {
+  animation: heroFadeUp 680ms var(--ease) both;
+}
+.hero-entrance--1 { animation-delay: 0ms; }
+.hero-entrance--2 { animation-delay: 220ms; }
+.hero-entrance--3 { animation-delay: 290ms; }
+.hero-entrance--4 { animation-delay: 360ms; }
+.hero-entrance--5 { animation-delay: 430ms; }
 
 .hero__manifesto {
   margin: 0 0 22px;
@@ -551,9 +766,61 @@ html.fx-ready [data-reveal].is-revealed {
 }
 
 /* Museum-Grade Editorial Darkroom Portrait Plate (FIG. 01) */
-.hero__plate { min-width: 0; }
+.hero__plate {
+  position: relative;
+  min-width: 0;
+}
+
+/* Oxide-style animated hairline elbow connector bridging left metric rail to FIG. 01 */
+.hero-connector {
+  position: absolute;
+  left: -66px;
+  bottom: 48px;
+  width: 82px;
+  height: 58px;
+  pointer-events: none;
+  z-index: 1;
+  overflow: visible;
+}
+
+.connector-base {
+  stroke: rgba(255, 255, 255, 0.14);
+  stroke-width: 1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.connector-flow {
+  stroke-width: 1.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 28 104;
+  animation: oxideDash 3.6s linear infinite;
+}
+
+.connector-flow--echo {
+  stroke: rgba(232, 74, 27, 0.36);
+  stroke-width: 1;
+  stroke-dasharray: 14 118;
+  animation: oxideDash 3.6s linear infinite;
+  animation-delay: -1.8s;
+}
+
+.connector-node {
+  fill: var(--bg-void);
+  stroke: rgba(255, 255, 255, 0.36);
+  stroke-width: 1.1;
+  animation: dotBreathe 3.2s ease-in-out infinite;
+}
+
+.connector-node--end {
+  stroke: rgba(52, 211, 153, 0.72);
+  fill: rgba(52, 211, 153, 0.2);
+  animation-delay: 1.1s;
+}
 
 .portrait-plate {
+  position: relative;
   margin: 0;
   max-width: 446px;
   margin-left: auto;
@@ -698,7 +965,7 @@ html.fx-ready [data-reveal].is-revealed {
 .plate-readout { color: var(--ink-soft); }
 .plate-loc { color: var(--ink-dim); white-space: nowrap; }
 
-/* Monochrome 12-Platform Enterprise Stack Bar */
+/* Seamless Edge-Masked Infinite Monochrome Production Stack Marquee */
 .platform-strip {
   position: relative;
   z-index: 2;
@@ -711,10 +978,13 @@ html.fx-ready [data-reveal].is-revealed {
   display: flex;
   align-items: center;
   gap: 24px;
-  padding-top: 16px;
-  padding-bottom: 16px;
+  padding-top: 15px;
+  padding-bottom: 15px;
 }
 .platform-strip__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   font-family: var(--font-mono);
   font-size: 10px;
   letter-spacing: 0.11em;
@@ -722,13 +992,38 @@ html.fx-ready [data-reveal].is-revealed {
   white-space: nowrap;
   flex-shrink: 0;
 }
-.platform-strip__grid {
+.platform-strip__dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--signal);
+  box-shadow: 0 0 8px rgba(232, 74, 27, 0.52);
+  animation: dotBreathe 2.8s ease-in-out infinite;
+}
+.platform-marquee {
   flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+}
+.platform-marquee__track {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: 10px 18px;
+  width: max-content;
+  will-change: transform;
+  animation: marqueeScroll 36s linear infinite;
+}
+.platform-marquee:hover .platform-marquee__track,
+.platform-marquee:focus-within .platform-marquee__track {
+  animation-play-state: paused;
+}
+.platform-marquee__group {
+  display: flex;
+  align-items: center;
+  gap: 38px;
+  padding-right: 38px;
+  flex-shrink: 0;
 }
 .platform-item {
   display: inline-flex;
@@ -736,12 +1031,14 @@ html.fx-ready [data-reveal].is-revealed {
   gap: 6px;
   height: 26px;
   color: var(--ink-muted);
-  opacity: 0.74;
-  transition: opacity 180ms var(--ease), color 180ms var(--ease);
+  opacity: 0.68;
+  flex-shrink: 0;
+  transition: opacity 220ms var(--ease), color 220ms var(--ease), transform 220ms var(--ease);
 }
 .platform-item:hover {
   opacity: 1;
-  color: var(--ink);
+  color: #ffffff;
+  transform: translateY(-1px);
 }
 .platform-item span {
   font-size: 12px;
@@ -754,14 +1051,18 @@ html.fx-ready [data-reveal].is-revealed {
   font-weight: 600;
   letter-spacing: -0.01em;
   color: var(--ink-soft);
+  transition: color 220ms var(--ease);
+}
+.platform-item:hover .platform-item__word {
+  color: #ffffff;
 }
 .platform-item__img {
   filter: brightness(0) invert(0.84);
-  transition: filter 180ms var(--ease);
+  transition: filter 240ms var(--ease);
   flex-shrink: 0;
 }
 .platform-item:hover .platform-item__img {
-  filter: brightness(0) invert(1);
+  filter: brightness(1.18) saturate(1.14);
 }
 .platform-item__img--contain {
   height: 18px;
@@ -911,6 +1212,7 @@ html.fx-ready [data-reveal].is-revealed {
    01 // INTERACTIVE 4-TAB OXIDE ENGINEERING PROOF CONSOLE
    -------------------------------------------------------------------------- */
 .console-window {
+  position: relative;
   background: linear-gradient(180deg, var(--bg-card-top), var(--bg-card-bot));
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-lg);
@@ -951,7 +1253,23 @@ html.fx-ready [data-reveal].is-revealed {
 .console-window__left {
   display: inline-flex;
   align-items: center;
-  gap: 14px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.console-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--ok-line);
+  background: var(--ok-soft);
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.08em;
+  color: var(--ok);
+  white-space: nowrap;
 }
 
 .window-dots { display: flex; gap: 6px; }
@@ -963,6 +1281,7 @@ html.fx-ready [data-reveal].is-revealed {
 }
 
 .console-tabs {
+  position: relative;
   display: inline-flex;
   flex-wrap: wrap;
   gap: 4px;
@@ -972,7 +1291,35 @@ html.fx-ready [data-reveal].is-revealed {
   border: 1px solid var(--border-subtle);
 }
 
+.console-tabs__pill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--pill-w, 0px);
+  height: var(--pill-h, 0px);
+  border-radius: 6px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0.055));
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 4px 16px rgba(0, 0, 0, 0.34);
+  transform: translate3d(var(--pill-x, 0px), var(--pill-y, 0px), 0);
+  opacity: var(--pill-o, 0);
+  pointer-events: none;
+  z-index: 0;
+  will-change: transform, width, height;
+  transition:
+    transform 280ms var(--ease),
+    width 280ms var(--ease),
+    height 280ms var(--ease),
+    opacity 180ms var(--ease);
+}
+
+.console-tabs__pill.is-instant {
+  transition: none;
+}
+
 .console-tab {
+  position: relative;
+  z-index: 1;
   border: none;
   background: transparent;
   padding: 6px 12px;
@@ -982,13 +1329,18 @@ html.fx-ready [data-reveal].is-revealed {
   color: var(--ink-muted);
   cursor: pointer;
   white-space: nowrap;
-  transition: background 150ms var(--ease), color 150ms var(--ease);
+  transition: background 150ms var(--ease), color 180ms var(--ease);
 }
 .console-tab:hover { color: var(--ink); }
 .console-tab[aria-selected="true"] {
   background: rgba(255, 255, 255, 0.11);
   color: var(--ink);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+.console-tabs.has-pill .console-tab[aria-selected="true"] {
+  background: transparent;
+  box-shadow: none;
+  color: #ffffff;
 }
 
 .console-grid {
@@ -1029,13 +1381,15 @@ html.fx-ready [data-reveal].is-revealed {
   height: 6px;
   border-radius: 50%;
   background: var(--signal);
-  opacity: 0.85;
+  box-shadow: 0 0 8px rgba(232, 74, 27, 0.55);
+  opacity: 0.9;
+  animation: dotBreathe 2.6s ease-in-out infinite;
 }
 
 .console-code-pane__actions {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
 }
 
 .status-pill {
@@ -1050,6 +1404,22 @@ html.fx-ready [data-reveal].is-revealed {
   white-space: nowrap;
 }
 
+.status-pill--live {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.status-text--live {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.status-text--signal {
+  color: #ff8c69;
+}
+
 .copy-mini-btn {
   border: 1px solid var(--border-subtle);
   background: rgba(255, 255, 255, 0.03);
@@ -1059,15 +1429,17 @@ html.fx-ready [data-reveal].is-revealed {
   font-family: var(--font-mono);
   font-size: 10.5px;
   cursor: pointer;
-  transition: border-color 150ms var(--ease), color 150ms var(--ease);
+  transition: border-color 150ms var(--ease), color 150ms var(--ease), background 150ms var(--ease);
 }
 .copy-mini-btn:hover {
   color: var(--ink);
   border-color: var(--border-strong);
+  background: rgba(255, 255, 255, 0.06);
 }
 
 .console-pre {
   margin: 0;
+  min-height: 350px;
   padding: 18px 0 20px;
   font-family: var(--font-mono);
   font-size: 12px;
@@ -1075,6 +1447,18 @@ html.fx-ready [data-reveal].is-revealed {
   color: var(--ink-soft);
   overflow-x: auto;
   white-space: pre;
+}
+
+.console-caret {
+  display: inline-block;
+  width: 7px;
+  height: 1.12em;
+  margin-left: 2px;
+  vertical-align: -0.18em;
+  border-radius: 1px;
+  background: var(--signal);
+  box-shadow: 0 0 10px rgba(232, 74, 27, 0.65);
+  animation: caretBlink 0.95s step-end infinite;
 }
 
 .code-line {
@@ -1280,6 +1664,7 @@ html.fx-ready [data-reveal].is-revealed {
 }
 
 .project-flagship {
+  position: relative;
   display: grid;
   grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
   gap: 32px;
@@ -1439,6 +1824,7 @@ html.fx-ready [data-reveal].is-revealed {
 
 /* 3-Column Darkroom Showcase Cards */
 .showcase-card {
+  position: relative;
   display: flex;
   flex-direction: column;
   background: linear-gradient(180deg, var(--bg-card-top), var(--bg-card-bot));
@@ -1531,7 +1917,25 @@ html.fx-ready [data-reveal].is-revealed {
   line-height: 1.48;
 }
 .research-ledger__row:last-child { border-bottom: none; }
-.research-ledger__step { color: var(--signal); letter-spacing: 0.06em; }
+.research-ledger__step {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--signal);
+  letter-spacing: 0.06em;
+}
+.step-pulse {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--signal);
+  box-shadow: 0 0 8px rgba(232, 74, 27, 0.65);
+  flex-shrink: 0;
+  animation: stepPulse 3.6s ease-in-out infinite;
+}
+.step-pulse--1 { animation-delay: 0s; }
+.step-pulse--2 { animation-delay: 1.2s; }
+.step-pulse--3 { animation-delay: 2.4s; background: var(--ok); box-shadow: 0 0 8px rgba(52, 211, 153, 0.65); }
 .research-ledger__val { color: var(--ink-soft); }
 .research-ledger__val--ok { color: var(--ok); }
 
@@ -2132,6 +2536,9 @@ html.fx-ready [data-reveal].is-revealed {
     grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
     gap: 36px;
   }
+  .hero-connector {
+    display: none;
+  }
   .hero-stat__num {
     font-size: 15px;
   }
@@ -2197,9 +2604,12 @@ html.fx-ready [data-reveal].is-revealed {
     align-items: flex-start;
     gap: 12px;
   }
-  .platform-strip__grid {
-    justify-content: flex-start;
-    gap: 10px 16px;
+  .platform-marquee {
+    width: 100%;
+  }
+  .platform-marquee__group {
+    gap: 28px;
+    padding-right: 28px;
   }
   .timeline-row {
     grid-template-columns: minmax(0, 1fr);
@@ -2247,6 +2657,7 @@ html.fx-ready [data-reveal].is-revealed {
     border-left: none;
     border-top: 1px solid rgba(255, 255, 255, 0.08);
   }
+  .console-pre { min-height: 290px; }
   .console-meta { padding: 20px; }
   .console-dl__row,
   .contact-ledger__row,
@@ -2277,6 +2688,30 @@ html.fx-ready [data-reveal].is-revealed {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+  .platform-marquee {
+    -webkit-mask-image: none;
+    mask-image: none;
+    overflow: visible;
+  }
+  .platform-marquee__track {
+    width: auto;
+    animation: none;
+  }
+  .platform-marquee__group {
+    flex-wrap: wrap;
+    gap: 12px 20px;
+    padding-right: 0;
+  }
+  .platform-marquee__group--clone {
+    display: none;
+  }
+  .console-caret {
+    animation: none;
+    opacity: 0.7;
+  }
+  .beacon-ring {
+    display: none;
   }
   html.fx-ready [data-reveal] {
     opacity: 1;

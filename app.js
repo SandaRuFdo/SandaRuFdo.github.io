@@ -29,7 +29,14 @@
 
   /* ------------------------------------------------------------------------
      2. Interactive 4-Tab Oxide Engineering Proof Console
+        - Resend-style smooth sliding glass pill indicator
+        - Oxide live character/line-by-line typing playback + blinking caret
+        - Replay & Copy actions + prefers-reduced-motion instant fallback
      ------------------------------------------------------------------------ */
+  var prefersReducedMotion = Boolean(
+    window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  );
+
   var consoleData = {
     kql: {
       filename: 'detect_lotl_token_abuse.kql',
@@ -42,7 +49,7 @@
         'let EncodedExec = DeviceProcessEvents',
         '| where Timestamp > ago(2h)',
         '| where ProcessCommandLine has_any ("-enc", "FromBase64String")',
-        '| where InitiatingProcessFileName in~ ("winword.exe", "wmiprvse.exe")',
+        '| where InitiatingProcessFileName in~ ("winword.exe","wmiprvse.exe")',
         '| project ProcTime=Timestamp, DeviceName, AccountUpn, CommandLine;',
         'SigninLogs',
         '| where TimeGenerated > ago(2h) and ResultType == "0"',
@@ -147,6 +154,9 @@
     }
   };
 
+  var consoleWindow = document.getElementById('consoleWindow');
+  var consoleTabsWrap = document.getElementById('consoleTabs');
+  var consoleTabPill = document.getElementById('consoleTabPill');
   var consoleTabs = document.querySelectorAll('.console-tab');
   var consoleFilename = document.getElementById('consoleFilename');
   var consoleBadge = document.getElementById('consoleBadge');
@@ -157,54 +167,200 @@
   var consoleSpecs = document.getElementById('consoleSpecs');
   var consoleMeta = document.getElementById('consoleMeta');
   var consoleCopyBtn = document.getElementById('consoleCopyBtn');
+  var consoleReplayBtn = document.getElementById('consoleReplayBtn');
   var activeConsoleKey = 'kql';
+  var typingSeq = 0;
+  var typingTimer = 0;
+  var hasAutoPlayedConsole = false;
 
-  function renderCodeLines(targetEl, rawCode) {
-    if (!targetEl) return;
-    targetEl.textContent = '';
-    var lines = rawCode.split('\n');
-    lines.forEach(function (lineText, idx) {
-      var trimmed = lineText.trim();
-      var row = document.createElement('span');
-      row.className = 'code-line';
-
-      var ln = document.createElement('span');
-      ln.className = 'code-ln';
-      ln.setAttribute('aria-hidden', 'true');
-      ln.textContent = String(idx + 1).padStart(2, '0');
-
-      var txt = document.createElement('span');
-      txt.className = 'code-txt';
-
-      if (trimmed.indexOf('//') === 0 || trimmed.indexOf('#') === 0) {
-        txt.classList.add('code-txt--comment');
-      } else if (lineText.indexOf('+ ') === 0 || lineText.indexOf('+++ ') === 0) {
-        row.classList.add('code-line--add');
-        txt.classList.add('code-txt--add');
-      } else if (lineText.indexOf('- ') === 0 || lineText.indexOf('--- ') === 0) {
-        row.classList.add('code-line--del');
-        txt.classList.add('code-txt--del');
-      } else if (/^(GET|POST|PUT|PATCH|DELETE)\s/.test(trimmed)) {
-        txt.classList.add('code-txt--http');
-      } else if (/^(let|def|if|for|return|raise|\|)\b/.test(trimmed) || trimmed.indexOf('| ') === 0) {
-        txt.classList.add('code-txt--kw');
-      }
-
-      txt.textContent = lineText || ' ';
-      row.appendChild(ln);
-      row.appendChild(txt);
-      targetEl.appendChild(row);
-    });
+  function classifyCodeRow(row, txt, lineText) {
+    var trimmed = lineText.trim();
+    if (trimmed.indexOf('//') === 0 || trimmed.indexOf('#') === 0) {
+      txt.classList.add('code-txt--comment');
+    } else if (lineText.indexOf('+ ') === 0 || lineText.indexOf('+++ ') === 0) {
+      row.classList.add('code-line--add');
+      txt.classList.add('code-txt--add');
+    } else if (lineText.indexOf('- ') === 0 || lineText.indexOf('--- ') === 0) {
+      row.classList.add('code-line--del');
+      txt.classList.add('code-txt--del');
+    } else if (/^(GET|POST|PUT|PATCH|DELETE)\s/.test(trimmed)) {
+      txt.classList.add('code-txt--http');
+    } else if (/^(let|def|if|for|return|raise|\|)\b/.test(trimmed) || trimmed.indexOf('| ') === 0) {
+      txt.classList.add('code-txt--kw');
+    }
   }
 
-  function renderConsole(key) {
+  function createCodeRow(idx, fullLineText, initialText) {
+    var row = document.createElement('span');
+    row.className = 'code-line';
+
+    var ln = document.createElement('span');
+    ln.className = 'code-ln';
+    ln.setAttribute('aria-hidden', 'true');
+    ln.textContent = String(idx + 1).padStart(2, '0');
+
+    var txt = document.createElement('span');
+    txt.className = 'code-txt';
+    classifyCodeRow(row, txt, fullLineText);
+
+    var textNode = document.createTextNode(initialText);
+    txt.appendChild(textNode);
+    row.appendChild(ln);
+    row.appendChild(txt);
+    return { row: row, txt: txt, textNode: textNode };
+  }
+
+  function createCaret() {
+    var caret = document.createElement('span');
+    caret.className = 'console-caret';
+    caret.setAttribute('aria-hidden', 'true');
+    return caret;
+  }
+
+  function renderCodeInstant(targetEl, rawCode) {
+    if (!targetEl) return;
+    if (typingTimer) {
+      clearTimeout(typingTimer);
+      typingTimer = 0;
+    }
+    typingSeq += 1;
+    targetEl.textContent = '';
+    var lines = rawCode.split('\n');
+    var lastTxt = null;
+    lines.forEach(function (lineText, idx) {
+      var built = createCodeRow(idx, lineText, lineText || ' ');
+      targetEl.appendChild(built.row);
+      lastTxt = built.txt;
+    });
+    if (lastTxt) {
+      lastTxt.appendChild(createCaret());
+    }
+    targetEl.setAttribute('data-typing', 'done');
+    targetEl.setAttribute('data-typed-chars', String(rawCode.length));
+  }
+
+  function typeCodeLines(targetEl, rawCode) {
+    if (!targetEl) return;
+    if (prefersReducedMotion) {
+      renderCodeInstant(targetEl, rawCode);
+      return;
+    }
+
+    if (typingTimer) {
+      clearTimeout(typingTimer);
+      typingTimer = 0;
+    }
+    typingSeq += 1;
+    var seq = typingSeq;
+
+    var lines = rawCode.split('\n');
+    var caret = createCaret();
+    targetEl.textContent = '';
+    targetEl.setAttribute('data-typing', 'active');
+    targetEl.setAttribute('data-typed-chars', '0');
+
+    var lineIdx = 0;
+    var charIdx = 0;
+    var totalTyped = 0;
+    var activeBuilt = null;
+
+    function mountNextLine() {
+      var fullLine = lines[lineIdx] || '';
+      activeBuilt = createCodeRow(lineIdx, fullLine, '');
+      activeBuilt.txt.appendChild(caret);
+      targetEl.appendChild(activeBuilt.row);
+    }
+
+    mountNextLine();
+
+    function step() {
+      if (seq !== typingSeq) return;
+      var fullLine = lines[lineIdx] || '';
+
+      if (fullLine.length === 0) {
+        activeBuilt.textNode.nodeValue = ' ';
+        totalTyped += 1;
+        targetEl.setAttribute('data-typed-chars', String(totalTyped));
+        lineIdx += 1;
+        if (lineIdx < lines.length) {
+          charIdx = 0;
+          mountNextLine();
+          typingTimer = setTimeout(step, 46);
+        } else {
+          targetEl.setAttribute('data-typing', 'done');
+        }
+        return;
+      }
+
+      var chunk = fullLine.length > 52 ? 3 : 2;
+      charIdx = Math.min(fullLine.length, charIdx + chunk);
+      activeBuilt.textNode.nodeValue = fullLine.slice(0, charIdx);
+      totalTyped += Math.min(chunk, fullLine.length);
+      targetEl.setAttribute('data-typed-chars', String(Math.min(rawCode.length, totalTyped)));
+
+      if (charIdx < fullLine.length) {
+        typingTimer = setTimeout(step, 16);
+      } else {
+        lineIdx += 1;
+        if (lineIdx < lines.length) {
+          charIdx = 0;
+          mountNextLine();
+          typingTimer = setTimeout(step, 44);
+        } else {
+          targetEl.setAttribute('data-typing', 'done');
+          targetEl.setAttribute('data-typed-chars', String(rawCode.length));
+        }
+      }
+    }
+
+    typingTimer = setTimeout(step, 36);
+  }
+
+  function positionConsolePill(activeBtn, immediate) {
+    if (!consoleTabPill || !consoleTabsWrap || !activeBtn) return;
+    var x = activeBtn.offsetLeft;
+    var y = activeBtn.offsetTop;
+    var w = activeBtn.offsetWidth;
+    var h = activeBtn.offsetHeight;
+    if (!w || !h) return;
+
+    if (immediate) {
+      consoleTabPill.classList.add('is-instant');
+    }
+    consoleTabsWrap.classList.add('has-pill');
+    consoleTabPill.style.setProperty('--pill-x', x + 'px');
+    consoleTabPill.style.setProperty('--pill-y', y + 'px');
+    consoleTabPill.style.setProperty('--pill-w', w + 'px');
+    consoleTabPill.style.setProperty('--pill-h', h + 'px');
+    consoleTabPill.style.setProperty('--pill-o', '1');
+    if (immediate) {
+      void consoleTabPill.offsetWidth;
+      consoleTabPill.classList.remove('is-instant');
+    }
+  }
+
+  function getActiveConsoleButton() {
+    for (var i = 0; i < consoleTabs.length; i++) {
+      if (consoleTabs[i].getAttribute('data-console') === activeConsoleKey) {
+        return consoleTabs[i];
+      }
+    }
+    return consoleTabs[0] || null;
+  }
+
+  function renderConsole(key, opts) {
     var item = consoleData[key];
     if (!item) return;
+    var shouldAnimateTyping = Boolean(opts && opts.animateTyping);
     activeConsoleKey = key;
 
     if (consoleFilename) consoleFilename.textContent = item.filename;
     if (consoleBadge) consoleBadge.textContent = item.badge;
-    renderCodeLines(consoleCode, item.code);
+    if (shouldAnimateTyping) {
+      typeCodeLines(consoleCode, item.code);
+    } else {
+      renderCodeInstant(consoleCode, item.code);
+    }
     if (consoleTag) consoleTag.textContent = item.tag;
     if (consoleTitle) consoleTitle.textContent = item.title;
     if (consoleDesc) consoleDesc.textContent = item.desc;
@@ -235,18 +391,32 @@
     if (consoleCopyBtn) consoleCopyBtn.textContent = 'Copy';
   }
 
-  function selectConsoleTab(key) {
+  function selectConsoleTab(key, opts) {
+    var activeBtn = null;
     consoleTabs.forEach(function (t) {
-      t.setAttribute('aria-selected', t.getAttribute('data-console') === key ? 'true' : 'false');
+      var isMatch = t.getAttribute('data-console') === key;
+      t.setAttribute('aria-selected', isMatch ? 'true' : 'false');
+      if (isMatch) activeBtn = t;
     });
-    renderConsole(key);
+    hasAutoPlayedConsole = true;
+    positionConsolePill(activeBtn, Boolean(opts && opts.immediatePill));
+    renderConsole(key, { animateTyping: opts && opts.animateTyping === false ? false : true });
   }
 
   consoleTabs.forEach(function (tab) {
     tab.addEventListener('click', function () {
-      selectConsoleTab(tab.getAttribute('data-console'));
+      selectConsoleTab(tab.getAttribute('data-console'), { animateTyping: true });
     });
   });
+
+  if (consoleReplayBtn) {
+    consoleReplayBtn.addEventListener('click', function () {
+      var item = consoleData[activeConsoleKey];
+      if (!item) return;
+      hasAutoPlayedConsole = true;
+      typeCodeLines(consoleCode, item.code);
+    });
+  }
 
   if (consoleCopyBtn) {
     consoleCopyBtn.addEventListener('click', function () {
@@ -263,7 +433,38 @@
     });
   }
 
-  renderConsole('kql');
+  renderConsole('kql', { animateTyping: false });
+  positionConsolePill(getActiveConsoleButton(), true);
+
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(function () {
+      positionConsolePill(getActiveConsoleButton(), true);
+    });
+  }
+
+  var pillResizeRaf = 0;
+  window.addEventListener('resize', function () {
+    if (pillResizeRaf) return;
+    pillResizeRaf = requestAnimationFrame(function () {
+      pillResizeRaf = 0;
+      positionConsolePill(getActiveConsoleButton(), true);
+    });
+  }, { passive: true });
+
+  if (consoleWindow && !prefersReducedMotion && 'IntersectionObserver' in window) {
+    var consoleIO = new IntersectionObserver(function (entries) {
+      for (var i = 0; i < entries.length; i++) {
+        if (entries[i].isIntersecting && !hasAutoPlayedConsole) {
+          hasAutoPlayedConsole = true;
+          consoleIO.unobserve(consoleWindow);
+          positionConsolePill(getActiveConsoleButton(), true);
+          var currentItem = consoleData[activeConsoleKey];
+          if (currentItem) typeCodeLines(consoleCode, currentItem.code);
+        }
+      }
+    }, { threshold: 0.2 });
+    consoleIO.observe(consoleWindow);
+  }
 
   /* ------------------------------------------------------------------------
      3. Filterable 25-Platform Production Arsenal (All real logos/ icons)

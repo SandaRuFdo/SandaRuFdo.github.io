@@ -1302,15 +1302,24 @@
 
     // 4c. Subtle GPU-only vertical parallax ([data-parallax], clamped <= 24px)
     //     + Scroll-lit footer wordmark (#scrollWordmark / [data-scroll-wordmark])
+    //     + Razor-thin 1px navbar scroll-progress beam (#navProgress)
     var parallaxNodes = Array.prototype.slice.call(scope.querySelectorAll('[data-parallax]'));
     var wordmarkNodes = Array.prototype.slice.call(
       scope.querySelectorAll('#scrollWordmark, [data-scroll-wordmark]')
     );
+    var navProgressEl = document.getElementById('navProgress');
     var scrollRaf = 0;
 
     function updateScrollFX() {
       scrollRaf = 0;
       var vh = window.innerHeight || 900;
+
+      if (navProgressEl) {
+        var scrollTop = window.scrollY || window.pageYOffset || 0;
+        var docH = Math.max(1, document.documentElement.scrollHeight - vh);
+        var ratio = Math.max(0, Math.min(1, scrollTop / docH));
+        navProgressEl.style.setProperty('--scroll-progress', ratio.toFixed(4));
+      }
 
       // Safety sweep: ensure no reveal node scrolled past/into viewport stays hidden
       for (var i = unrevealed.length - 1; i >= 0; i--) {
@@ -1363,7 +1372,7 @@
       if (!scrollRaf) scrollRaf = requestAnimationFrame(updateScrollFX);
     }
 
-    if (parallaxNodes.length || wordmarkNodes.length || unrevealed.length) {
+    if (parallaxNodes.length || wordmarkNodes.length || unrevealed.length || navProgressEl) {
       window.addEventListener('scroll', scheduleScrollUpdate, { passive: true });
       window.addEventListener('resize', scheduleScrollUpdate, { passive: true });
       updateScrollFX();

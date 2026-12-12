@@ -130,6 +130,7 @@
           Menu
         </button>
       </div>
+      <div class="nav-progress" id="navProgress" aria-hidden="true"></div>
     </div>
   </header>
 
@@ -148,28 +149,33 @@
     <!-- HERO: VOLUMETRIC DARKROOM STAGE + MUSEUM PORTRAIT PLATE -->
     <section id="top" class="hero">
       <canvas id="heroVolumetricCanvas" class="hero__canvas" aria-hidden="true"></canvas>
+      <div class="hero__horizon" aria-hidden="true"></div>
+      <div class="hero__horizon-beam" aria-hidden="true"></div>
       <div class="hero__ambient-veil" aria-hidden="true"></div>
       <div class="grain" aria-hidden="true"></div>
 
       <div class="wrap hero__grid">
         <div class="hero__copy">
-          <div class="eyebrow">
-            <span class="ok-dot" aria-hidden="true"></span>
+          <div class="eyebrow hero-entrance hero-entrance--1">
+            <span class="live-beacon" aria-hidden="true"><span class="beacon-ring"></span><span class="beacon-dot"></span></span>
             <span>IMMEDIATE JOINER · COLOMBO · GLOBAL REMOTE &amp; UAE</span>
           </div>
 
-          <h1 class="hero__title">Sandaru Fernando.</h1>
+          <h1 class="hero__title">
+            <span class="hero-line"><span class="hero-line__inner hero-line__inner--1">Sandaru</span></span>
+            <span class="hero-line"><span class="hero-line__inner hero-line__inner--2">Fernando.</span></span>
+          </h1>
 
-          <p class="hero__manifesto">Break systems honestly. Build clean fixes. Mentor clearly with zero ego.</p>
+          <p class="hero__manifesto hero-entrance hero-entrance--2">Break systems honestly. Build clean fixes. Mentor clearly with zero ego.</p>
 
-          <p class="hero__lead">
+          <p class="hero__lead hero-entrance hero-entrance--3">
             Senior Security Operations and Cloud Security Engineer defending
             <strong>5,000+ endpoints</strong> across <strong>AWS, Azure, and GCP</strong> through
             <strong>detection engineering</strong>, <strong>manual offensive validation</strong>, and
             <strong>AI security governance</strong>.
           </p>
 
-          <div class="hero__actions">
+          <div class="hero__actions hero-entrance hero-entrance--4">
             <a class="btn-primary" href="/Sandaru_Fernando_CV.pdf" target="_blank" rel="noopener noreferrer">
               <span>Download CV</span>
               <span class="btn-arrow" aria-hidden="true">&nearr;</span>
@@ -180,7 +186,7 @@
             </a>
           </div>
 
-          <div class="hero-stats" aria-label="Career impact summary">
+          <div class="hero-stats hero-entrance hero-entrance--5" aria-label="Career impact summary">
             <div class="hero-stat">
               <span class="hero-stat__num" data-scramble="5+ Years">5+ Years</span>
               <span class="hero-stat__label">Enterprise SecOps &amp; Cloud</span>
@@ -197,11 +203,29 @@
         </div>
 
         <div class="hero__plate" data-parallax="12">
+          <!-- OXIDE-STYLE ANIMATED HAIRLINE ELBOW CONNECTOR (DESKTOP >= 1141px) -->
+          <svg class="hero-connector" viewBox="0 0 82 58" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="oxideTraceGrad" x1="0" y1="46" x2="80" y2="18" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#f3f6fa" stop-opacity="0"/>
+                <stop offset="48%" stop-color="#f3f6fa" stop-opacity="0.88"/>
+                <stop offset="78%" stop-color="#e84a1b" stop-opacity="0.95"/>
+                <stop offset="100%" stop-color="#34d399" stop-opacity="0.72"/>
+              </linearGradient>
+            </defs>
+            <path class="connector-base" d="M 3 46 H 26 L 54 18 H 79"/>
+            <path class="connector-flow" d="M 3 46 H 26 L 54 18 H 79" stroke="url(#oxideTraceGrad)"/>
+            <path class="connector-flow connector-flow--echo" d="M 3 46 H 26 L 54 18 H 79"/>
+            <circle class="connector-node connector-node--start" cx="3" cy="46" r="2.2"/>
+            <circle class="connector-node connector-node--end" cx="79" cy="18" r="2.2"/>
+          </svg>
+
           <figure class="portrait-plate" data-spotlight>
+            <span class="conic-rim conic-rim--active" aria-hidden="true"></span>
             <div class="portrait-plate__top">
               <span class="plate-tag">FIG. 01 // PRINCIPAL OPERATOR</span>
               <span class="plate-status">
-                <span class="ok-dot" aria-hidden="true"></span>
+                <span class="live-beacon" aria-hidden="true"><span class="beacon-ring"></span><span class="beacon-dot"></span></span>
                 <span>AVAILABLE NOW</span>
               </span>
             </div>
@@ -225,48 +249,96 @@
         </div>
       </div>
 
-      <!-- MONOCHROME 12-PLATFORM PRODUCTION STACK BAR -->
+      <!-- SEAMLESS EDGE-MASKED INFINITE MONOCHROME PRODUCTION STACK MARQUEE -->
       <div class="platform-strip" aria-label="Core enterprise security platforms">
         <div class="wrap platform-strip__inner">
-          <span class="platform-strip__label">PRODUCTION STACK</span>
-          <div class="platform-strip__grid">
-            <div class="platform-item" title="CrowdStrike Falcon">
-              <span class="platform-item__badge"><img class="platform-item__img platform-item__img--badge" src="logos/crowdstrike.svg" alt="CrowdStrike" width="60" height="20"></span>
-              <span>CrowdStrike</span>
-            </div>
-            <div class="platform-item" title="Amazon Web Services">
-              <img class="platform-item__img platform-item__img--contain" src="logos/aws.svg" alt="AWS" width="32" height="20">
-            </div>
-            <div class="platform-item" title="Microsoft Azure">
-              <img class="platform-item__img platform-item__img--contain" src="logos/azure.svg" alt="Azure" width="20" height="20">
-              <span>Azure</span>
-            </div>
-            <div class="platform-item" title="Google Cloud Platform">
-              <span class="platform-item__word">GCP</span>
-            </div>
-            <div class="platform-item" title="Qualys VMDR &amp; TotalCloud">
-              <img class="platform-item__img platform-item__img--word" src="logos/qualys.svg" alt="Qualys" width="90" height="24">
-            </div>
-            <div class="platform-item" title="Wazuh SIEM/XDR">
-              <span class="platform-item__word">Wazuh</span>
-            </div>
-            <div class="platform-item" title="Elastic Stack">
-              <span class="platform-item__word">Elastic</span>
-            </div>
-            <div class="platform-item" title="Burp Suite Pro">
-              <img class="platform-item__img platform-item__img--word platform-item__img--word-sm" src="logos/burpsuite.svg" alt="Burp Suite" width="78" height="24">
-            </div>
-            <div class="platform-item" title="Zscaler ZIA &amp; ZPA">
-              <img class="platform-item__img platform-item__img--word" src="logos/zscaler.svg" alt="Zscaler" width="90" height="24">
-            </div>
-            <div class="platform-item" title="Imperva WAF">
-              <span class="platform-item__word">Imperva</span>
-            </div>
-            <div class="platform-item" title="Mimecast Email Security">
-              <span class="platform-item__word">Mimecast</span>
-            </div>
-            <div class="platform-item" title="Darktrace NDR">
-              <img class="platform-item__img platform-item__img--word platform-item__img--word-lg" src="logos/darktrace.svg" alt="Darktrace" width="98" height="24">
+          <span class="platform-strip__label">
+            <span class="platform-strip__dot" aria-hidden="true"></span>
+            <span>PRODUCTION STACK</span>
+          </span>
+          <div class="platform-marquee">
+            <div class="platform-marquee__track">
+              <div class="platform-marquee__group">
+                <div class="platform-item" title="CrowdStrike Falcon">
+                  <span class="platform-item__badge"><img class="platform-item__img platform-item__img--badge" src="logos/crowdstrike.svg" alt="CrowdStrike" width="60" height="20"></span>
+                  <span>CrowdStrike</span>
+                </div>
+                <div class="platform-item" title="Amazon Web Services">
+                  <img class="platform-item__img platform-item__img--contain" src="logos/aws.svg" alt="AWS" width="32" height="20">
+                </div>
+                <div class="platform-item" title="Microsoft Azure">
+                  <img class="platform-item__img platform-item__img--contain" src="logos/azure.svg" alt="Azure" width="20" height="20">
+                  <span>Azure</span>
+                </div>
+                <div class="platform-item" title="Google Cloud Platform">
+                  <span class="platform-item__word">GCP</span>
+                </div>
+                <div class="platform-item" title="Qualys VMDR &amp; TotalCloud">
+                  <img class="platform-item__img platform-item__img--word" src="logos/qualys.svg" alt="Qualys" width="90" height="24">
+                </div>
+                <div class="platform-item" title="Wazuh SIEM/XDR">
+                  <span class="platform-item__word">Wazuh</span>
+                </div>
+                <div class="platform-item" title="Elastic Stack">
+                  <span class="platform-item__word">Elastic</span>
+                </div>
+                <div class="platform-item" title="Burp Suite Pro">
+                  <img class="platform-item__img platform-item__img--word platform-item__img--word-sm" src="logos/burpsuite.svg" alt="Burp Suite" width="78" height="24">
+                </div>
+                <div class="platform-item" title="Zscaler ZIA &amp; ZPA">
+                  <img class="platform-item__img platform-item__img--word" src="logos/zscaler.svg" alt="Zscaler" width="90" height="24">
+                </div>
+                <div class="platform-item" title="Imperva WAF">
+                  <span class="platform-item__word">Imperva</span>
+                </div>
+                <div class="platform-item" title="Mimecast Email Security">
+                  <span class="platform-item__word">Mimecast</span>
+                </div>
+                <div class="platform-item" title="Darktrace NDR">
+                  <img class="platform-item__img platform-item__img--word platform-item__img--word-lg" src="logos/darktrace.svg" alt="Darktrace" width="98" height="24">
+                </div>
+              </div>
+
+              <div class="platform-marquee__group platform-marquee__group--clone" aria-hidden="true">
+                <div class="platform-item" title="CrowdStrike Falcon">
+                  <span class="platform-item__badge"><img class="platform-item__img platform-item__img--badge" src="logos/crowdstrike.svg" alt="" width="60" height="20"></span>
+                  <span>CrowdStrike</span>
+                </div>
+                <div class="platform-item" title="Amazon Web Services">
+                  <img class="platform-item__img platform-item__img--contain" src="logos/aws.svg" alt="" width="32" height="20">
+                </div>
+                <div class="platform-item" title="Microsoft Azure">
+                  <img class="platform-item__img platform-item__img--contain" src="logos/azure.svg" alt="" width="20" height="20">
+                  <span>Azure</span>
+                </div>
+                <div class="platform-item" title="Google Cloud Platform">
+                  <span class="platform-item__word">GCP</span>
+                </div>
+                <div class="platform-item" title="Qualys VMDR &amp; TotalCloud">
+                  <img class="platform-item__img platform-item__img--word" src="logos/qualys.svg" alt="" width="90" height="24">
+                </div>
+                <div class="platform-item" title="Wazuh SIEM/XDR">
+                  <span class="platform-item__word">Wazuh</span>
+                </div>
+                <div class="platform-item" title="Elastic Stack">
+                  <span class="platform-item__word">Elastic</span>
+                </div>
+                <div class="platform-item" title="Burp Suite Pro">
+                  <img class="platform-item__img platform-item__img--word platform-item__img--word-sm" src="logos/burpsuite.svg" alt="" width="78" height="24">
+                </div>
+                <div class="platform-item" title="Zscaler ZIA &amp; ZPA">
+                  <img class="platform-item__img platform-item__img--word" src="logos/zscaler.svg" alt="" width="90" height="24">
+                </div>
+                <div class="platform-item" title="Imperva WAF">
+                  <span class="platform-item__word">Imperva</span>
+                </div>
+                <div class="platform-item" title="Mimecast Email Security">
+                  <span class="platform-item__word">Mimecast</span>
+                </div>
+                <div class="platform-item" title="Darktrace NDR">
+                  <img class="platform-item__img platform-item__img--word platform-item__img--word-lg" src="logos/darktrace.svg" alt="" width="98" height="24">
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -284,13 +356,19 @@
           <p class="section-lead">Sanitized queries, cross-cloud scripts, manual authorization proofs, and fail-closed RAG guardrails drawn directly from live security operations.</p>
         </div>
 
-        <div class="console-window" data-spotlight data-reveal>
+        <div class="console-window" id="consoleWindow" data-spotlight data-reveal>
+          <span class="conic-rim conic-rim--active" aria-hidden="true"></span>
           <div class="console-window__bar">
             <div class="console-window__left">
               <div class="window-dots" aria-hidden="true"><span></span><span></span><span></span></div>
               <span class="plate-tag">FIG. 02 // VERIFIED ARTIFACT</span>
+              <span class="console-live" aria-label="Console telemetry active">
+                <span class="live-beacon" aria-hidden="true"><span class="beacon-ring"></span><span class="beacon-dot"></span></span>
+                <span>ACTIVE</span>
+              </span>
             </div>
-            <div class="console-tabs" role="tablist" aria-label="Engineering proof console tabs">
+            <div class="console-tabs" id="consoleTabs" role="tablist" aria-label="Engineering proof console tabs">
+              <span class="console-tabs__pill" id="consoleTabPill" aria-hidden="true"></span>
               <button type="button" class="console-tab" role="tab" aria-selected="true" data-console="kql">KQL // Detection</button>
               <button type="button" class="console-tab" role="tab" aria-selected="false" data-console="python">Python // Cloud Hygiene</button>
               <button type="button" class="console-tab" role="tab" aria-selected="false" data-console="http">HTTP // Manual AppSec</button>
@@ -307,6 +385,7 @@
                 </span>
                 <div class="console-code-pane__actions">
                   <span class="status-pill" id="consoleBadge">-50% ALERT TRIAGE</span>
+                  <button type="button" class="copy-mini-btn" id="consoleReplayBtn">Replay</button>
                   <button type="button" class="copy-mini-btn" id="consoleCopyBtn">Copy</button>
                 </div>
               </div>
@@ -314,7 +393,7 @@
 let EncodedExec = DeviceProcessEvents
 | where Timestamp &gt; ago(2h)
 | where ProcessCommandLine has_any ("-enc", "FromBase64String")
-| where InitiatingProcessFileName in~ ("winword.exe", "wmiprvse.exe")
+| where InitiatingProcessFileName in~ ("winword.exe","wmiprvse.exe")
 | project ProcTime=Timestamp, DeviceName, AccountUpn, CommandLine;
 SigninLogs
 | where TimeGenerated &gt; ago(2h) and ResultType == "0"
@@ -521,6 +600,7 @@ SigninLogs
         <div class="bento-stack">
           <!-- PROJECT 01: FLAGSHIP 2-COLUMN DARKROOM SHOWCASE -->
           <article class="project-flagship" data-spotlight data-reveal>
+            <span class="conic-rim conic-rim--hover" aria-hidden="true"></span>
             <div class="project-flagship__copy">
               <span class="card-meta">PROJECT 01 // AI SECURITY &amp; GOVERNANCE</span>
               <h3>Secora: AI Policy &amp; Governance Assistant</h3>
@@ -537,7 +617,10 @@ SigninLogs
               <div class="art-stage__vignette" aria-hidden="true"></div>
               <div class="art-stage__top" data-ui="art-hud">
                 <span class="art-hud__tag">FIG. 03 // SECORA CONTAINMENT CORE</span>
-                <span class="status-pill">FAIL-CLOSED</span>
+                <span class="status-pill status-pill--live">
+                  <span class="live-beacon" aria-hidden="true"><span class="beacon-ring"></span><span class="beacon-dot"></span></span>
+                  <span>FAIL-CLOSED</span>
+                </span>
               </div>
               <div class="art-stage__dock art-stage__dock--3" data-ui="art-hud">
                 <div class="art-dock__cell">
@@ -559,12 +642,16 @@ SigninLogs
           <!-- PROJECTS 02, 03 & 04: 3-COLUMN DARKROOM HARDWARE & OPTICS GALLERY -->
           <div class="grid-3 showcase-trio" data-reveal-group>
             <article class="showcase-card" data-spotlight data-reveal>
+              <span class="conic-rim conic-rim--subtle" aria-hidden="true"></span>
               <div class="art-stage art-stage--card" data-chroma-frame data-chroma-pos="45% 42%" tabindex="0" aria-label="Cross-cloud compute blade hardware telemetry studio artwork">
                 <img class="art-img--cloud" src="assets/art/pillar-cloud.webp" data-chroma-img alt="Matte-black enterprise compute blades in dark obsidian chassis with vermilion status optics" width="1600" height="900" loading="lazy" decoding="async">
                 <div class="art-stage__vignette" aria-hidden="true"></div>
                 <div class="art-stage__top" data-ui="art-hud">
                   <span class="art-hud__tag">FIG. 04 // CLOUD HYGIENE</span>
-                  <span class="status-text">+40% HYGIENE</span>
+                  <span class="status-text status-text--live">
+                    <span class="live-beacon" aria-hidden="true"><span class="beacon-ring"></span><span class="beacon-dot"></span></span>
+                    <span>ENFORCED</span>
+                  </span>
                 </div>
                 <div class="art-stage__dock" data-ui="art-hud">
                   <span class="art-dock__line">AWS EC2 · AZURE VM · GCP · 95%+ PATCH SLA</span>
@@ -582,12 +669,16 @@ SigninLogs
             </article>
 
             <article class="showcase-card" data-spotlight data-reveal>
+              <span class="conic-rim conic-rim--subtle" aria-hidden="true"></span>
               <div class="art-stage art-stage--card" data-chroma-frame data-chroma-pos="96% 50%" tabindex="0" aria-label="Production open-source SIEM blade monolith studio artwork">
                 <img class="art-img--monolith" src="assets/art/hero-monolith.webp" data-chroma-img alt="Anodized matte-black cryptographic server blade array with internal vermilion optical seam" width="1600" height="900" loading="lazy" decoding="async">
                 <div class="art-stage__vignette" aria-hidden="true"></div>
                 <div class="art-stage__top" data-ui="art-hud">
                   <span class="art-hud__tag">FIG. 05 // SIEM PIPELINE</span>
-                  <span class="status-text">-50% TRIAGE</span>
+                  <span class="status-text status-text--live">
+                    <span class="live-beacon" aria-hidden="true"><span class="beacon-ring"></span><span class="beacon-dot"></span></span>
+                    <span>-50% TRIAGE</span>
+                  </span>
                 </div>
                 <div class="art-stage__dock" data-ui="art-hud">
                   <span class="art-dock__line">WAZUH XDR · ELASTIC KQL · THEHIVE IR</span>
@@ -605,12 +696,16 @@ SigninLogs
             </article>
 
             <article class="showcase-card" data-spotlight data-reveal>
+              <span class="conic-rim conic-rim--subtle" aria-hidden="true"></span>
               <div class="art-stage art-stage--card" data-chroma-frame data-chroma-pos="50% 50%" tabindex="0" aria-label="Precision obsidian optical prism studio artwork for adversary validation">
                 <img src="assets/art/pillar-va.webp" data-chroma-img alt="Precision-milled obsidian optical prism refracting a razor-thin vermilion laser beam" width="1600" height="900" loading="lazy" decoding="async">
                 <div class="art-stage__vignette" aria-hidden="true"></div>
                 <div class="art-stage__top" data-ui="art-hud">
                   <span class="art-hud__tag">FIG. 06 // ADVERSARY LAB</span>
-                  <span class="art-hud__tag">AUTHORIZED LAB</span>
+                  <span class="status-text status-text--live status-text--signal">
+                    <span class="live-beacon live-beacon--signal" aria-hidden="true"><span class="beacon-ring"></span><span class="beacon-dot"></span></span>
+                    <span>VERIFIED POC</span>
+                  </span>
                 </div>
                 <div class="art-stage__dock" data-ui="art-hud">
                   <span class="art-dock__line">HACKERONE SCOPE · KALI + ANDROID 8 POC</span>
@@ -646,18 +741,21 @@ SigninLogs
             <div class="research-ledger" data-diagram="volatility-flow">
               <div class="research-ledger__head">
                 <span>FIG. 07 // VOLATILITY FORENSIC PIPELINE</span>
-                <span class="status-text">SUPERVISED ML</span>
+                <span class="status-text status-text--live">
+                  <span class="live-beacon" aria-hidden="true"><span class="beacon-ring"></span><span class="beacon-dot"></span></span>
+                  <span>SUPERVISED ML</span>
+                </span>
               </div>
               <div class="research-ledger__row">
-                <span class="research-ledger__step">01 // CAPTURE</span>
+                <span class="research-ledger__step"><span class="step-pulse step-pulse--1" aria-hidden="true"></span>01 // CAPTURE</span>
                 <span class="research-ledger__val">Windows RAM.raw volatile image acquisition</span>
               </div>
               <div class="research-ledger__row">
-                <span class="research-ledger__step">02 // EXTRACT</span>
+                <span class="research-ledger__step"><span class="step-pulse step-pulse--2" aria-hidden="true"></span>02 // EXTRACT</span>
                 <span class="research-ledger__val">Volatility plugins: pslist · dlllist · netscan · hivelist</span>
               </div>
               <div class="research-ledger__row">
-                <span class="research-ledger__step">03 // CLASSIFY</span>
+                <span class="research-ledger__step"><span class="step-pulse step-pulse--3" aria-hidden="true"></span>03 // CLASSIFY</span>
                 <span class="research-ledger__val research-ledger__val--ok">Feature vector scoring across evasive malware families</span>
               </div>
             </div>
@@ -867,7 +965,7 @@ SigninLogs
 
         <div class="footer-bar">
           <span class="footer-clock">
-            <span class="ok-dot" aria-hidden="true"></span>
+            <span class="live-beacon" aria-hidden="true"><span class="beacon-ring"></span><span class="beacon-dot"></span></span>
             <span id="colomboClock">UTC+05:30 · COLOMBO, LK</span>
           </span>
           <div class="footer-links">
