@@ -6,11 +6,13 @@
   );
 
   var HERO_DEFAULTS = {
-    variant: 'executive',
-    focusX: 0.68,
-    focusY: 0.60,
-    beamAngle: -0.48,
-    emberBoost: 0.92
+    variant: 'executive-v5',
+    centerXDesktop: 0.67,
+    centerYDesktop: 0.54,
+    centerXPortrait: 0.50,
+    centerYPortrait: 0.70,
+    linesDesktop: 12.5,
+    linesPortrait: 10.0
   };
 
   /* ==========================================================================
@@ -82,12 +84,16 @@
     '}\n';
 
   /* ==========================================================================
-     1. Volumetric Darkroom Hero Engine (WebGL2 #version 300 es + Canvas 2D)
-     Liquid-obsidian studio light beams, smoked-glass caustics, restrained
-     #E84A1B vermilion filament + brushed-titanium edge glow, parallax &
-     multi-shockwave ripples on desktop clicks & mobile pointerdown taps.
+     1. Garjana WebGL2 Scroll-Straightening Dipole Telemetry Wave
+        - Polynomial smooth-minimum dipole field smin(d1, d2, 0.28)
+        - Dual sine turbulence + mouse deflection + low harmonic oscillation
+        - Multi-slot click/tap shockwave expansion
+        - Resolution-independent fwidth(v) anti-aliased contours
+        - Smooth straightening into horizontal telemetry lines via uStraighten
+        - Calm textMask behind hero typography
+        - Metallic silver (#c0c4cc) -> surgical InfoSec Vermilion (#E84A1B)
      ========================================================================== */
-  var VOLUMETRIC_HERO_FS =
+  var GARJANA_DIPOLE_FS =
     '#version 300 es\n' +
     'precision highp float;\n' +
     '\n' +
@@ -95,151 +101,82 @@
     'uniform float uTime;\n' +
     'uniform vec3  uMouse;\n' +
     'uniform vec4  uShocks[3];\n' +
+    'uniform float uStraighten;\n' +
+    'uniform float uLines;\n' +
     'uniform float uIntro;\n' +
-    'uniform vec2  uFocus;\n' +
-    'uniform float uBeamAngle;\n' +
-    'uniform float uEmber;\n' +
+    'uniform vec2  uCenter;\n' +
     '\n' +
     'out vec4 outColor;\n' +
     '\n' +
-    'float hash21(vec2 p) {\n' +
-    '  p = fract(p * vec2(123.34, 456.21));\n' +
-    '  p += dot(p, p + 45.32);\n' +
-    '  return fract(p.x * p.y);\n' +
-    '}\n' +
-    '\n' +
-    'float vnoise(vec2 p) {\n' +
-    '  vec2 i = floor(p);\n' +
-    '  vec2 f = fract(p);\n' +
-    '  vec2 u = f * f * (3.0 - 2.0 * f);\n' +
-    '  float a = hash21(i);\n' +
-    '  float b = hash21(i + vec2(1.0, 0.0));\n' +
-    '  float c = hash21(i + vec2(0.0, 1.0));\n' +
-    '  float d = hash21(i + vec2(1.0, 1.0));\n' +
-    '  return mix(mix(a, b, u.x), mix(c, d, u.x), u.y);\n' +
-    '}\n' +
-    '\n' +
-    'float fbm(vec2 p) {\n' +
-    '  float v = 0.0;\n' +
-    '  float amp = 0.5;\n' +
-    '  mat2 rot = mat2(0.80, -0.60, 0.60, 0.80);\n' +
-    '  for (int i = 0; i < 3; i++) {\n' +
-    '    v += amp * vnoise(p);\n' +
-    '    p = rot * p * 2.02 + vec2(13.7, 29.1);\n' +
-    '    amp *= 0.5;\n' +
-    '  }\n' +
-    '  return v;\n' +
+    'float smin(float a, float b, float k) {\n' +
+    '  float h = clamp(0.5 + 0.5 * (b - a) / k, 0.0, 1.0);\n' +
+    '  return mix(b, a, h) - k * h * (1.0 - h);\n' +
     '}\n' +
     '\n' +
     'void main() {\n' +
-    '  vec2 uv = gl_FragCoord.xy / max(uRes, vec2(1.0));\n' +
-    '  float aspect = uRes.x / max(uRes.y, 1.0);\n' +
-    '  vec2 asp = vec2(aspect, 1.0);\n' +
+    '  vec2 safeRes = max(uRes, vec2(1.0));\n' +
+    '  vec2 uv = gl_FragCoord.xy / safeRes;\n' +
+    '  float aspect = safeRes.x / safeRes.y;\n' +
     '  float isPortrait = smoothstep(0.95, 0.70, aspect);\n' +
+    '  vec2 p = (gl_FragCoord.xy - uCenter * safeRes) / (0.5 * min(safeRes.x, safeRes.y));\n' +
     '\n' +
     '  float t = uTime;\n' +
-    '  vec2 mouseOffset = (uMouse.xy - vec2(0.5)) * uMouse.z;\n' +
-    '  vec2 focus = mix(uFocus, vec2(0.56, 0.68), isPortrait) + mouseOffset * vec2(0.11, 0.08);\n' +
+    '  vec2 w = p;\n' +
+    '  w += 0.035 * vec2(sin(p.y * 2.3 + t * 0.21), sin(p.x * 1.9 - t * 0.17));\n' +
+    '  w += 0.012 * vec2(sin(p.y * 6.1 - t * 0.5), sin(p.x * 5.3 + t * 0.4));\n' +
     '\n' +
-    '  // Radial smoked-glass shockwaves on click / tap (razor-crisp optical wavefront)\n' +
-    '  vec2 shockWarp = vec2(0.0);\n' +
-    '  float shockTitanium = 0.0;\n' +
-    '  float shockVermilion = 0.0;\n' +
+    '  float d1 = length(w - vec2(-0.17,  0.02));\n' +
+    '  float d2 = length(w - vec2( 0.17, -0.02));\n' +
+    '  float f = smin(d1, d2, 0.28);\n' +
+    '\n' +
+    '  vec2 dm = p - uMouse.xy;\n' +
+    '  f += uMouse.z * 0.055 * exp(-dot(dm, dm) / 0.042);\n' +
+    '  f += 0.0045 * sin(f * 34.0 - t * 1.6);\n' +
+    '\n' +
+    '  float shockBand = 0.0;\n' +
     '  for (int i = 0; i < 3; i++) {\n' +
     '    vec4 sh = uShocks[i];\n' +
     '    if (sh.z >= 0.0) {\n' +
-    '      float age = sh.z;\n' +
-    '      float life = clamp(1.0 - age / 1.55, 0.0, 1.0);\n' +
-    '      float easeLife = life * life;\n' +
-    '      vec2 d = (uv - sh.xy) * asp;\n' +
-    '      float r = length(d);\n' +
-    '      vec2 dir = r > 1e-4 ? d / r : vec2(0.0);\n' +
-    '      float front = age * 0.82;\n' +
-    '      float crest = exp(-pow((r - front) * 74.0, 2.0)) * easeLife * sh.w;\n' +
-    '      float trail = exp(-pow((r - (front - 0.016)) * 64.0, 2.0)) * easeLife * sh.w;\n' +
-    '      float wake  = exp(-pow((r - (front - 0.044)) * 34.0, 2.0)) * easeLife * 0.22 * sh.w;\n' +
-    '      shockWarp += dir * (crest - trail * 0.5) * 0.016;\n' +
-    '      shockTitanium += crest * 0.42 + wake * 0.16;\n' +
-    '      shockVermilion += trail * 0.40;\n' +
+    '      float r = length(p - sh.xy);\n' +
+    '      float front = sh.z * 1.25;\n' +
+    '      float life = clamp(1.0 - sh.z / 1.8, 0.0, 1.0);\n' +
+    '      float sb = exp(-pow((r - front) * 9.0, 2.0)) * life * sh.w;\n' +
+    '      shockBand = max(shockBand, sb);\n' +
+    '      f += sb * 0.03;\n' +
     '    }\n' +
     '  }\n' +
     '\n' +
-    '  vec2 wuv = uv + shockWarp;\n' +
-    '  vec2 centered = (wuv - focus) * asp;\n' +
+    '  float straighten = smoothstep(0.0, 1.0, clamp(uStraighten, 0.0, 1.0));\n' +
+    '  float flat_ = -p.y * 0.55 + 0.5;\n' +
+    '  float field = mix(f, flat_, straighten);\n' +
+    '  float v = field * uLines - t * 0.35 * (1.0 - straighten);\n' +
     '\n' +
-    '  // Diagonal architectural studio light beams (sleek, deep obsidian chiaroscuro)\n' +
-    '  float ang = uBeamAngle + mouseOffset.x * 0.065;\n' +
-    '  float ca = cos(ang);\n' +
-    '  float sa = sin(ang);\n' +
-    '  vec2 bCoord = mat2(ca, -sa, sa, ca) * centered;\n' +
+    '  float g = abs(fract(v - 0.5) - 0.5) / max(fwidth(v), 1e-4);\n' +
+    '  float line = 1.0 - clamp(g - 0.15, 0.0, 1.0);\n' +
     '\n' +
-    '  float silkA = fbm(vec2(bCoord.x * 2.5 + t * 0.048, bCoord.y * 0.65 - t * 0.025));\n' +
-    '  float silkB = fbm(vec2(bCoord.x * 4.4 - t * 0.036, bCoord.y * 1.15 + silkA * 0.65 + t * 0.022));\n' +
+    '  float centre = smoothstep(2.0, 0.16, f);\n' +
+    '  float alpha = line * mix(0.10, 0.44, centre);\n' +
+    '  alpha *= smoothstep(0.15, 0.30, f + straighten);\n' +
     '\n' +
-    '  float beamKey  = exp(-pow((bCoord.x - 0.02 + (silkA - 0.5) * 0.16) * 3.45, 2.0));\n' +
-    '  float beamRim  = exp(-pow((bCoord.x + 0.34 + (silkB - 0.5) * 0.12) * 6.20, 2.0)) * 0.54;\n' +
-    '  float beamSlit = exp(-pow((bCoord.x - 0.19 + (silkA - 0.5) * 0.06) * 16.5, 2.0)) * 0.40;\n' +
-    '  float axialFade = smoothstep(-1.15, 0.14, bCoord.y) * smoothstep(1.32, -0.08, bCoord.y);\n' +
-    '  float volumetric = (beamKey * (0.64 + 0.46 * silkB) + beamRim * (0.58 + 0.52 * silkA) + beamSlit) * axialFade;\n' +
+    '  // Calm mask behind hero typography so white/silver display type stays sharp on #000000\n' +
+    '  float desktopTextMask = smoothstep(0.66, 0.14, uv.x) * smoothstep(0.04, 0.22, uv.y) * smoothstep(0.96, 0.76, uv.y);\n' +
+    '  float portraitTextMask = smoothstep(0.24, 0.72, uv.y);\n' +
+    '  float textMask = mix(desktopTextMask, portraitTextMask, isPortrait);\n' +
+    '  alpha *= 1.0 - 0.74 * textMask;\n' +
     '\n' +
-    '  // Refractive smoked dark-glass caustic ribbons (jewel-sharp optical ridges)\n' +
-    '  vec2 cUv = centered * 2.45;\n' +
-    '  vec2 q = vec2(\n' +
-    '    fbm(cUv + vec2(t * 0.040, -t * 0.028)),\n' +
-    '    fbm(cUv + vec2(4.2 - t * 0.032, 1.8 + t * 0.035))\n' +
-    '  );\n' +
-    '  float ribbon = fbm(cUv + 1.55 * q + vec2(t * 0.022, t * 0.015));\n' +
-    '  float causticRidge = pow(clamp(1.0 - abs(ribbon * 2.0 - 1.0), 0.0, 1.0), 5.2);\n' +
-    '  float causticSoft  = smoothstep(0.38, 0.88, ribbon);\n' +
-    '  float focusWindow  = exp(-dot(centered * vec2(0.92, 1.08), centered * vec2(0.92, 1.08)) * 1.65);\n' +
-    '  float caustics = (causticRidge * 0.54 + causticSoft * 0.14) * focusWindow;\n' +
+    '  // Edge and bottom vignette melting seamlessly into #000000\n' +
+    '  alpha *= smoothstep(1.12, 0.32, length((uv - vec2(0.54, 0.50)) * vec2(1.0, 1.16)));\n' +
+    '  alpha *= smoothstep(0.0, 0.14, uv.y);\n' +
     '\n' +
-    '  // Subtle brushed-titanium top architectural rim glow\n' +
-    '  float upperGlow = exp(-pow((uv.y - 0.94) * 4.2, 2.0)) * smoothstep(0.18, 0.84, uv.x) * 0.18;\n' +
+    '  // Metallic silver (#c0c4cc) -> surgical InfoSec Vermilion (#E84A1B) at core/shockwave\n' +
+    '  vec3 silver = vec3(0.753, 0.769, 0.800);\n' +
+    '  vec3 vermilion = vec3(0.910, 0.290, 0.106);\n' +
+    '  float inner = smoothstep(0.42, 0.20, f) * (1.0 - straighten);\n' +
+    '  float ember = clamp(inner * 0.82 + shockBand * 1.40, 0.0, 1.0);\n' +
+    '  vec3 col = mix(silver, vermilion, ember);\n' +
     '\n' +
-    '  // Ultra-restrained surgical vermilion (#E84A1B) internal optical filament\n' +
-    '  vec2 emberDelta = (wuv - (focus + vec2(0.05, -0.06))) * asp;\n' +
-    '  float emberHalo = exp(-dot(emberDelta, emberDelta) * 6.8);\n' +
-    '  float emberFilament = pow(clamp(1.0 - abs((ribbon + silkB * 0.45) - 0.78) * 4.4, 0.0, 1.0), 4.8) * emberHalo;\n' +
-    '\n' +
-    '  // Fluid mouse specular sheen\n' +
-    '  vec2 mDelta = (wuv - uMouse.xy) * asp;\n' +
-    '  float mouseSheen = exp(-dot(mDelta, mDelta) * 8.5) * uMouse.z * 0.11;\n' +
-    '\n' +
-    '  // Keep left typography column deep #050709 obsidian & crystal clear\n' +
-    '  float leftProtect = mix(\n' +
-    '    smoothstep(0.14, 0.60, uv.x),\n' +
-    '    smoothstep(0.06, 0.52, 1.0 - uv.y * 0.52),\n' +
-    '    isPortrait\n' +
-    '  );\n' +
-    '  float typoCalm = mix(0.14, 1.0, leftProtect);\n' +
-    '  float bottomMelt = smoothstep(0.0, 0.18, uv.y);\n' +
-    '  float edgeVignette = smoothstep(1.36, 0.18, length((uv - vec2(0.58, 0.52)) * vec2(1.06, 1.16)));\n' +
-    '\n' +
-    '  vec3 slateMist = vec3(0.092, 0.124, 0.172);\n' +
-    '  vec3 titanium  = vec3(0.755, 0.812, 0.888);\n' +
-    '  vec3 vermilion = vec3(0.910, 0.255, 0.082);\n' +
-    '\n' +
-    '  vec3 light = vec3(0.0);\n' +
-    '  light += slateMist * (volumetric * 0.44 + caustics * 0.42 + upperGlow * 0.36);\n' +
-    '  light += titanium  * (volumetric * 0.135 + caustics * 0.14 + upperGlow * 0.17 + mouseSheen * 0.45);\n' +
-    '  light += vermilion * (emberHalo * 0.06 + emberFilament * 0.28 + causticRidge * emberHalo * 0.16) * uEmber;\n' +
-    '\n' +
-    '  light *= typoCalm * edgeVignette;\n' +
-    '\n' +
-    '  // Razor-crisp optical shockwaves cut cleanly across the darkroom glass\n' +
-    '  light += titanium  * shockTitanium  * 0.36;\n' +
-    '  light += vermilion * shockVermilion * 0.42;\n' +
-    '\n' +
-    '  light *= bottomMelt * uIntro;\n' +
-    '\n' +
-    '  // Anti-banding dither in lit regions\n' +
-    '  float peak = max(light.r, max(light.g, light.b));\n' +
-    '  float dither = peak > 0.003 ? (hash21(gl_FragCoord.xy + fract(t * 17.3)) - 0.5) / 255.0 : 0.0;\n' +
-    '  light = max(vec3(0.0), light + dither);\n' +
-    '  float alpha = clamp(max(light.r, max(light.g, light.b)) * 1.55, 0.0, 0.92);\n' +
-    '  vec3 premul = min(light, vec3(alpha));\n' +
-    '  outColor = vec4(premul, alpha);\n' +
+    '  alpha *= uIntro;\n' +
+    '  outColor = vec4(col * alpha, alpha);\n' +
     '}\n';
 
   function mountVolumetricHero(canvas, container, opts) {
@@ -253,10 +190,12 @@
     if (!targetContainer) return null;
 
     var cfg = {
-      focusX: opts && typeof opts.focusX === 'number' ? opts.focusX : HERO_DEFAULTS.focusX,
-      focusY: opts && typeof opts.focusY === 'number' ? opts.focusY : HERO_DEFAULTS.focusY,
-      beamAngle: opts && typeof opts.beamAngle === 'number' ? opts.beamAngle : HERO_DEFAULTS.beamAngle,
-      emberBoost: opts && typeof opts.emberBoost === 'number' ? opts.emberBoost : HERO_DEFAULTS.emberBoost
+      centerXDesktop: opts && typeof opts.centerXDesktop === 'number' ? opts.centerXDesktop : HERO_DEFAULTS.centerXDesktop,
+      centerYDesktop: opts && typeof opts.centerYDesktop === 'number' ? opts.centerYDesktop : HERO_DEFAULTS.centerYDesktop,
+      centerXPortrait: opts && typeof opts.centerXPortrait === 'number' ? opts.centerXPortrait : HERO_DEFAULTS.centerXPortrait,
+      centerYPortrait: opts && typeof opts.centerYPortrait === 'number' ? opts.centerYPortrait : HERO_DEFAULTS.centerYPortrait,
+      linesDesktop: opts && typeof opts.linesDesktop === 'number' ? opts.linesDesktop : HERO_DEFAULTS.linesDesktop,
+      linesPortrait: opts && typeof opts.linesPortrait === 'number' ? opts.linesPortrait : HERO_DEFAULTS.linesPortrait
     };
 
     var width = 1;
@@ -269,25 +208,28 @@
     var lastFrame = 0;
     var t0 = performance.now();
 
+    var straighten = 0;
+    var targetStraighten = 0;
+
     var pointer = {
-      x: cfg.focusX,
-      y: cfg.focusY,
-      tx: cfg.focusX,
-      ty: cfg.focusY,
+      nx: cfg.centerXDesktop,
+      ny: 1 - cfg.centerYDesktop,
+      tx: cfg.centerXDesktop,
+      ty: 1 - cfg.centerYDesktop,
       strength: 0,
       targetStrength: 0
     };
 
-    // Ring buffer of 3 simultaneous radial shockwaves
+    // Ring buffer of 3 simultaneous shockwaves
     var shocks = [
-      { x: 0.5, y: 0.5, start: -1, power: 0 },
-      { x: 0.5, y: 0.5, start: -1, power: 0 },
-      { x: 0.5, y: 0.5, start: -1, power: 0 }
+      { nx: 0.5, ny: 0.5, start: -1, power: 0 },
+      { nx: 0.5, ny: 0.5, start: -1, power: 0 },
+      { nx: 0.5, ny: 0.5, start: -1, power: 0 }
     ];
     var shockIdx = 0;
     var shockUniformData = new Float32Array(12);
 
-    // Attempt WebGL2 first; fall back cleanly to volumetric Canvas 2D
+    // Attempt WebGL2 first; fall back cleanly to Canvas 2D dipole wave
     var gl = null;
     var program = null;
     var quad = null;
@@ -310,7 +252,7 @@
     }
 
     if (gl) {
-      program = createProgram(gl, FULLSCREEN_VS, VOLUMETRIC_HERO_FS);
+      program = createProgram(gl, FULLSCREEN_VS, GARJANA_DIPOLE_FS);
       quad = program ? createFullscreenQuad(gl) : null;
       if (program && quad) {
         engine = 'webgl2';
@@ -319,10 +261,10 @@
           uTime: gl.getUniformLocation(program, 'uTime'),
           uMouse: gl.getUniformLocation(program, 'uMouse'),
           uShocks: gl.getUniformLocation(program, 'uShocks[0]'),
+          uStraighten: gl.getUniformLocation(program, 'uStraighten'),
+          uLines: gl.getUniformLocation(program, 'uLines'),
           uIntro: gl.getUniformLocation(program, 'uIntro'),
-          uFocus: gl.getUniformLocation(program, 'uFocus'),
-          uBeamAngle: gl.getUniformLocation(program, 'uBeamAngle'),
-          uEmber: gl.getUniformLocation(program, 'uEmber')
+          uCenter: gl.getUniformLocation(program, 'uCenter')
         };
       } else {
         var loseExt = gl.getExtension('WEBGL_lose_context');
@@ -339,12 +281,40 @@
 
     targetCanvas.dataset.fxEngine = engine;
 
+    function getDipoleLayout() {
+      var isPortrait = width < height * 0.92;
+      var cx = isPortrait ? cfg.centerXPortrait : cfg.centerXDesktop;
+      var cy = isPortrait ? cfg.centerYPortrait : cfg.centerYDesktop;
+      var lines = isPortrait ? cfg.linesPortrait : cfg.linesDesktop;
+      return { cx: cx, cy: cy, lines: lines, isPortrait: isPortrait };
+    }
+
+    function domNormToDipole(nx, ny, cx, cy, pxW, pxH) {
+      var denom = 0.5 * Math.min(pxW, pxH);
+      if (denom < 1) return [0, 0];
+      var fx = nx * pxW;
+      var fy = (1 - ny) * pxH;
+      return [
+        (fx - cx * pxW) / denom,
+        (fy - cy * pxH) / denom
+      ];
+    }
+
+    function computeScrollStraighten() {
+      var scrollTop = window.scrollY || window.pageYOffset || 0;
+      var span = Math.max(360, height * 0.82);
+      targetStraighten = Math.max(0, Math.min(1, scrollTop / span));
+      if (prefersReduced) {
+        straighten = targetStraighten;
+      }
+    }
+
     function triggerShock(nx, ny, power) {
       if (prefersReduced || destroyed) return;
       var slot = shocks[shockIdx];
       shockIdx = (shockIdx + 1) % shocks.length;
-      slot.x = Math.max(0, Math.min(1, nx));
-      slot.y = Math.max(0, Math.min(1, ny));
+      slot.nx = Math.max(0, Math.min(1, nx));
+      slot.ny = Math.max(0, Math.min(1, ny));
       slot.start = performance.now();
       slot.power = typeof power === 'number' ? power : 1.0;
     }
@@ -367,6 +337,7 @@
       } else if (ctx2d) {
         ctx2d.setTransform(dpr, 0, 0, dpr, 0, 0);
       }
+      computeScrollStraighten();
       if (prefersReduced) {
         renderFrame(performance.now(), true);
       }
@@ -375,45 +346,53 @@
     function renderWebGL2(now, isStatic) {
       if (!gl || gl.isContextLost()) return;
       var elapsed = isStatic ? 2.4 : (now - t0) * 0.001;
-      var intro = isStatic ? 1.0 : Math.min(1.0, 0.78 + 0.22 * (1 - Math.pow(1 - Math.min(1, elapsed / 0.85), 3)));
+      var intro = isStatic
+        ? 1.0
+        : Math.min(1.0, 0.78 + 0.22 * (1 - Math.pow(1 - Math.min(1, elapsed / 0.85), 3)));
+
+      var layout = getDipoleLayout();
+      var pxW = targetCanvas.width;
+      var pxH = targetCanvas.height;
+      var mDipole = domNormToDipole(pointer.nx, pointer.ny, layout.cx, layout.cy, pxW, pxH);
 
       for (var i = 0; i < shocks.length; i++) {
         var s = shocks[i];
         var base = i * 4;
         if (!isStatic && s.start >= 0) {
           var age = (now - s.start) * 0.001;
-          if (age > 1.75) {
+          if (age > 1.85) {
             s.start = -1;
             shockUniformData[base + 2] = -1.0;
             shockUniformData[base + 3] = 0.0;
           } else {
-            shockUniformData[base] = s.x;
-            shockUniformData[base + 1] = 1.0 - s.y; // GL bottom-up
+            var sd = domNormToDipole(s.nx, s.ny, layout.cx, layout.cy, pxW, pxH);
+            shockUniformData[base] = sd[0];
+            shockUniformData[base + 1] = sd[1];
             shockUniformData[base + 2] = age;
             shockUniformData[base + 3] = s.power;
           }
         } else {
-          shockUniformData[base] = 0.5;
-          shockUniformData[base + 1] = 0.5;
+          shockUniformData[base] = 0.0;
+          shockUniformData[base + 1] = 0.0;
           shockUniformData[base + 2] = -1.0;
           shockUniformData[base + 3] = 0.0;
         }
       }
 
-      gl.viewport(0, 0, targetCanvas.width, targetCanvas.height);
+      gl.viewport(0, 0, pxW, pxH);
       gl.clearColor(0, 0, 0, 0);
       gl.clear(gl.COLOR_BUFFER_BIT);
       gl.useProgram(program);
       gl.bindVertexArray(quad.vao);
 
-      gl.uniform2f(uniforms.uRes, targetCanvas.width, targetCanvas.height);
+      gl.uniform2f(uniforms.uRes, pxW, pxH);
       gl.uniform1f(uniforms.uTime, elapsed);
-      gl.uniform3f(uniforms.uMouse, pointer.x, 1.0 - pointer.y, isStatic ? 0.0 : pointer.strength);
+      gl.uniform3f(uniforms.uMouse, mDipole[0], mDipole[1], isStatic ? 0.0 : pointer.strength);
       gl.uniform4fv(uniforms.uShocks, shockUniformData);
+      gl.uniform1f(uniforms.uStraighten, isStatic ? targetStraighten : straighten);
+      gl.uniform1f(uniforms.uLines, layout.lines);
       gl.uniform1f(uniforms.uIntro, intro);
-      gl.uniform2f(uniforms.uFocus, cfg.focusX, cfg.focusY);
-      gl.uniform1f(uniforms.uBeamAngle, cfg.beamAngle);
-      gl.uniform1f(uniforms.uEmber, cfg.emberBoost);
+      gl.uniform2f(uniforms.uCenter, layout.cx, layout.cy);
 
       gl.drawArrays(gl.TRIANGLES, 0, 3);
       gl.bindVertexArray(null);
@@ -421,82 +400,74 @@
 
     function renderCanvas2D(now, isStatic) {
       if (!ctx2d) return;
-      var elapsed = isStatic ? 1.8 : (now - t0) * 0.00045;
+      var elapsed = isStatic ? 1.8 : (now - t0) * 0.00055;
+      var st = isStatic ? targetStraighten : straighten;
+      var layout = getDipoleLayout();
       ctx2d.clearRect(0, 0, width, height);
 
-      var fx = width * (cfg.focusX + (isStatic ? 0 : Math.sin(elapsed) * 0.03 + (pointer.x - 0.5) * 0.09 * pointer.strength));
-      var fy = height * (1 - cfg.focusY + (isStatic ? 0 : Math.cos(elapsed * 0.8) * 0.025 + (pointer.y - 0.5) * 0.06 * pointer.strength));
+      var cx = width * layout.cx;
+      var cy = height * (1 - layout.cy);
+      var minDim = Math.min(width, height);
+      var ringCount = 14;
 
-      // Diagonal darkroom architectural light shafts (no cheap dots)
       ctx2d.save();
-      ctx2d.translate(fx, fy);
-      ctx2d.rotate(cfg.beamAngle);
-      var shaftW = Math.max(width, height) * 0.42;
-      var shaftH = Math.max(width, height) * 1.45;
-      var shaftGrad = ctx2d.createLinearGradient(-shaftW, 0, shaftW, 0);
-      shaftGrad.addColorStop(0, 'rgba(5, 7, 9, 0)');
-      shaftGrad.addColorStop(0.32, 'rgba(130, 152, 180, 0.055)');
-      shaftGrad.addColorStop(0.50, 'rgba(202, 214, 230, 0.13)');
-      shaftGrad.addColorStop(0.68, 'rgba(130, 152, 180, 0.045)');
-      shaftGrad.addColorStop(1, 'rgba(5, 7, 9, 0)');
-      ctx2d.fillStyle = shaftGrad;
-      ctx2d.fillRect(-shaftW, -shaftH * 0.5, shaftW * 2, shaftH);
-      ctx2d.restore();
+      for (var i = 1; i <= ringCount; i++) {
+        var norm = i / ringCount;
+        var phase = ((norm + (isStatic ? 0 : elapsed * 0.08 * (1 - st))) % 1);
+        var radius = phase * minDim * 0.92;
+        var alpha = (1 - Math.abs(phase - 0.35)) * 0.24;
+        if (alpha <= 0.01) continue;
 
-      // Focal dark-glass titanium caustic bloom + restrained vermilion filament
-      var radius = Math.max(width, height) * 0.48;
-      var coolGrad = ctx2d.createRadialGradient(fx, fy, 0, fx, fy, radius);
-      coolGrad.addColorStop(0, 'rgba(186, 200, 218, 0.145)');
-      coolGrad.addColorStop(0.45, 'rgba(66, 86, 112, 0.075)');
-      coolGrad.addColorStop(1, 'rgba(5, 7, 9, 0)');
-      ctx2d.fillStyle = coolGrad;
-      ctx2d.fillRect(0, 0, width, height);
+        var isCore = phase < 0.26 && st < 0.5;
+        ctx2d.strokeStyle = isCore
+          ? 'rgba(232, 74, 27, ' + (alpha * 1.15).toFixed(3) + ')'
+          : 'rgba(192, 196, 204, ' + alpha.toFixed(3) + ')';
+        ctx2d.lineWidth = 1;
 
-      var emberGrad = ctx2d.createRadialGradient(
-        fx + width * 0.05,
-        fy + height * 0.05,
-        0,
-        fx + width * 0.05,
-        fy + height * 0.05,
-        radius * 0.56
-      );
-      emberGrad.addColorStop(0, 'rgba(232, 74, 27, ' + (0.13 * cfg.emberBoost).toFixed(3) + ')');
-      emberGrad.addColorStop(0.5, 'rgba(232, 74, 27, 0.032)');
-      emberGrad.addColorStop(1, 'rgba(5, 7, 9, 0)');
-      ctx2d.fillStyle = emberGrad;
-      ctx2d.fillRect(0, 0, width, height);
+        ctx2d.beginPath();
+        if (st > 0.72) {
+          var yLine = (i / (ringCount + 1)) * height;
+          ctx2d.moveTo(0, yLine);
+          ctx2d.lineTo(width, yLine);
+        } else {
+          var rx = radius * (1.16 + st * 0.9);
+          var ry = Math.max(12, radius * (0.86 * (1 - st * 0.65)));
+          ctx2d.ellipse(cx, cy, rx, ry, -0.08 * (1 - st), 0, Math.PI * 2);
+        }
+        ctx2d.stroke();
+      }
 
-      // Tactile shockwave rings
+      // Calm left typography veil so hero text keeps maximum legibility
+      var maskGrad = ctx2d.createLinearGradient(0, 0, width * 0.65, 0);
+      maskGrad.addColorStop(0, 'rgba(0, 0, 0, 0.76)');
+      maskGrad.addColorStop(0.75, 'rgba(0, 0, 0, 0.34)');
+      maskGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+      ctx2d.fillStyle = maskGrad;
+      ctx2d.fillRect(0, 0, width * 0.65, height);
+
+      // Click / tap shockwave rings
       if (!isStatic) {
-        for (var i = 0; i < shocks.length; i++) {
-          var s = shocks[i];
+        for (var sIdx = 0; sIdx < shocks.length; sIdx++) {
+          var s = shocks[sIdx];
           if (s.start < 0) continue;
           var age = (now - s.start) * 0.001;
-          if (age > 1.65) {
+          if (age > 1.8) {
             s.start = -1;
             continue;
           }
-          var life = 1 - age / 1.65;
-          var ease = life * life;
-          var r = age * Math.max(width, height) * 0.58;
-          var sx = s.x * width;
-          var sy = s.y * height;
+          var life = 1 - age / 1.8;
+          var r = age * minDim * 0.62;
+          var sx = s.nx * width;
+          var sy = s.ny * height;
 
           ctx2d.beginPath();
           ctx2d.arc(sx, sy, Math.max(2, r), 0, Math.PI * 2);
-          ctx2d.strokeStyle = 'rgba(205, 216, 232, ' + (ease * 0.42 * s.power).toFixed(3) + ')';
-          ctx2d.lineWidth = 1.4;
+          ctx2d.strokeStyle = 'rgba(232, 74, 27, ' + (life * life * 0.52 * s.power).toFixed(3) + ')';
+          ctx2d.lineWidth = 1.25;
           ctx2d.stroke();
-
-          if (r > 12) {
-            ctx2d.beginPath();
-            ctx2d.arc(sx, sy, r - 8, 0, Math.PI * 2);
-            ctx2d.strokeStyle = 'rgba(232, 74, 27, ' + (ease * 0.36 * s.power).toFixed(3) + ')';
-            ctx2d.lineWidth = 1.1;
-            ctx2d.stroke();
-          }
         }
       }
+      ctx2d.restore();
     }
 
     function renderFrame(now, isStatic) {
@@ -518,9 +489,10 @@
       }
       lastFrame = now;
 
-      pointer.x += (pointer.tx - pointer.x) * 0.055;
-      pointer.y += (pointer.ty - pointer.y) * 0.055;
-      pointer.strength += (pointer.targetStrength - pointer.strength) * 0.05;
+      pointer.nx += (pointer.tx - pointer.nx) * 0.06;
+      pointer.ny += (pointer.ty - pointer.ny) * 0.06;
+      pointer.strength += (pointer.targetStrength - pointer.strength) * 0.055;
+      straighten += (targetStraighten - straighten) * 0.09;
 
       renderFrame(now, false);
       rafId = requestAnimationFrame(loop);
@@ -529,6 +501,13 @@
     function ensureRunning() {
       if (!destroyed && active && visible && !prefersReduced && !rafId) {
         rafId = requestAnimationFrame(loop);
+      }
+    }
+
+    function onScroll() {
+      computeScrollStraighten();
+      if (prefersReduced && active) {
+        renderFrame(performance.now(), true);
       }
     }
 
@@ -552,7 +531,7 @@
       var nx = (e.clientX - rect.left) / rect.width;
       var ny = (e.clientY - rect.top) / rect.height;
       if (nx < 0 || nx > 1 || ny < 0 || ny > 1) return;
-      triggerShock(nx, ny, e.pointerType === 'touch' ? 1.05 : 0.92);
+      triggerShock(nx, ny, e.pointerType === 'touch' ? 1.05 : 0.94);
     }
 
     function onVisibility() {
@@ -570,7 +549,7 @@
 
     function onContextRestored() {
       if (destroyed) return;
-      program = createProgram(gl, FULLSCREEN_VS, VOLUMETRIC_HERO_FS);
+      program = createProgram(gl, FULLSCREEN_VS, GARJANA_DIPOLE_FS);
       quad = program ? createFullscreenQuad(gl) : null;
       if (program && quad) {
         uniforms = {
@@ -578,10 +557,10 @@
           uTime: gl.getUniformLocation(program, 'uTime'),
           uMouse: gl.getUniformLocation(program, 'uMouse'),
           uShocks: gl.getUniformLocation(program, 'uShocks[0]'),
+          uStraighten: gl.getUniformLocation(program, 'uStraighten'),
+          uLines: gl.getUniformLocation(program, 'uLines'),
           uIntro: gl.getUniformLocation(program, 'uIntro'),
-          uFocus: gl.getUniformLocation(program, 'uFocus'),
-          uBeamAngle: gl.getUniformLocation(program, 'uBeamAngle'),
-          uEmber: gl.getUniformLocation(program, 'uEmber')
+          uCenter: gl.getUniformLocation(program, 'uCenter')
         };
         resize();
         ensureRunning();
@@ -611,6 +590,7 @@
     targetContainer.addEventListener('pointermove', onPointerMove, { passive: true });
     targetContainer.addEventListener('pointerleave', onPointerLeave, { passive: true });
     targetContainer.addEventListener('pointerdown', onPointerDown, { passive: true });
+    window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', resize, { passive: true });
     document.addEventListener('visibilitychange', onVisibility, { passive: true });
     if (engine === 'webgl2') {
@@ -622,7 +602,6 @@
     if (prefersReduced) {
       renderFrame(performance.now(), true);
     } else {
-      // Render immediate first frame so fast captures always see full darkroom depth
       renderFrame(performance.now(), false);
       ensureRunning();
     }
@@ -639,6 +618,7 @@
       targetContainer.removeEventListener('pointermove', onPointerMove);
       targetContainer.removeEventListener('pointerleave', onPointerLeave);
       targetContainer.removeEventListener('pointerdown', onPointerDown);
+      window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', resize);
       document.removeEventListener('visibilitychange', onVisibility);
       if (gl) {
@@ -664,9 +644,9 @@
   }
 
   /* ==========================================================================
-     2. Interactive Monochrome -> Studio-Chroma WebGL2 Ripple Reveal Frames
-     Strictly <= 1 transient WebGL2 context active at any instant with
-     immediate WEBGL_lose_context disposal after settle (total GPU <= 2).
+     2. Interactive Monochrome -> Studio-Chroma WebGL2 Ripple Reveal (Headshot)
+        Strictly <= 1 transient WebGL2 context active at any instant with
+        immediate WEBGL_lose_context disposal after settle (total GPU <= 2).
      ========================================================================== */
   var CHROMA_RIPPLE_FS =
     '#version 300 es\n' +
@@ -701,30 +681,29 @@
     '  float front = uProg * maxDist;\n' +
     '  float decay = 1.0 - smoothstep(0.62, 1.0, uProg);\n' +
     '\n' +
-    '  float ring = exp(-pow((r - front) * 14.0, 2.0)) * 0.026 * decay;\n' +
-    '  float micro = sin(r * 36.0 - uTime * 7.2) * 0.0026 * exp(-r * 3.0) * sin(uProg * 3.14159265);\n' +
+    '  float ring = exp(-pow((r - front) * 14.0, 2.0)) * 0.024 * decay;\n' +
+    '  float micro = sin(r * 36.0 - uTime * 7.2) * 0.0024 * exp(-r * 3.0) * sin(uProg * 3.14159265);\n' +
     '  vec2 displaced = clamp(uv - (dirTD * (ring + micro) / asp) * s, vec2(0.001), vec2(0.999));\n' +
     '\n' +
-    '  // Subtle optical chromatic dispersion right along the wavefront\n' +
-    '  vec2 caShift = dirTD * (ring * 0.42) / asp * s;\n' +
+    '  vec2 caShift = dirTD * (ring * 0.36) / asp * s;\n' +
     '  float cr = texture(uTex, clamp(displaced + caShift, vec2(0.001), vec2(0.999))).r;\n' +
     '  float cg = texture(uTex, displaced).g;\n' +
     '  float cb = texture(uTex, clamp(displaced - caShift, vec2(0.001), vec2(0.999))).b;\n' +
     '  vec3 chroma = vec3(cr, cg, cb);\n' +
     '\n' +
-    '  // Silver-obsidian darkroom print matching resting CSS monochrome filter\n' +
+    '  // Silver-darkroom monochrome print matching resting CSS portrait filter\n' +
     '  float luma = dot(chroma, vec3(0.299, 0.587, 0.114));\n' +
-    '  vec3 mono = mix(vec3(luma), chroma, 0.12) * vec3(0.91, 0.93, 0.96);\n' +
+    '  vec3 mono = mix(vec3(luma), chroma, 0.14) * vec3(0.92, 0.93, 0.95);\n' +
     '  mono = (mono - 0.5) * 1.06 + 0.5;\n' +
-    '  mono *= 0.90;\n' +
+    '  mono *= 0.92;\n' +
     '\n' +
     '  float inside = smoothstep(front + 0.04, front - 0.18, r);\n' +
     '  vec3 col = mix(mono, chroma, inside);\n' +
     '\n' +
-    '  // Brushed-titanium specular crest + surgical vermilion (#E84A1B) rim glint\n' +
-    '  float crest = exp(-pow((r - front) * 24.0, 2.0)) * 0.24 * decay;\n' +
-    '  float glint = exp(-pow((r - (front - 0.024)) * 28.0, 2.0)) * 0.28 * decay;\n' +
-    '  col += vec3(0.84, 0.88, 0.94) * crest;\n' +
+    '  // Metallic silver crest + surgical InfoSec Vermilion (#E84A1B) wavefront glint\n' +
+    '  float crest = exp(-pow((r - front) * 24.0, 2.0)) * 0.22 * decay;\n' +
+    '  float glint = exp(-pow((r - (front - 0.022)) * 28.0, 2.0)) * 0.26 * decay;\n' +
+    '  col += vec3(0.753, 0.769, 0.800) * crest;\n' +
     '  col += vec3(0.910, 0.290, 0.106) * glint;\n' +
     '\n' +
     '  outColor = vec4(col, 1.0);\n' +
@@ -789,7 +768,6 @@
       return;
     }
 
-    // Enforce <= 1 active chroma WebGL2 context globally
     disposeChromaSession();
 
     var imgRect = img.getBoundingClientRect();
@@ -811,12 +789,6 @@
     canvas.style.zIndex = '1';
     canvas.style.transition = 'opacity 140ms ease';
     canvas.style.opacity = '1';
-    if (window.getComputedStyle) {
-      var imgRadius = window.getComputedStyle(img).borderRadius;
-      if (imgRadius && imgRadius !== '0px') {
-        canvas.style.borderRadius = imgRadius;
-      }
-    }
 
     var dpr = Math.min(window.devicePixelRatio || 1, window.innerWidth < 768 ? 1.25 : 1.5);
     canvas.width = Math.max(2, Math.floor(imgRect.width * dpr));
@@ -860,7 +832,6 @@
     try {
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
     } catch (_) {
-      // Cross-origin or tainted image fallback -> clean CSS chroma reveal
       gl.deleteTexture(texture);
       gl.deleteBuffer(quad.vbo);
       gl.deleteVertexArray(quad.vao);
@@ -871,7 +842,6 @@
       return;
     }
 
-    // Place directly after img so glass overlays & badges remain above the shader
     img.insertAdjacentElement('afterend', canvas);
 
     var uTex = gl.getUniformLocation(program, 'uTex');
@@ -884,7 +854,7 @@
 
     var objPos = parseObjectPosition(img, frame);
     var ox = Math.max(0, Math.min(1, originX));
-    var oy = Math.max(0, Math.min(1, 1 - originY)); // GL bottom-up
+    var oy = Math.max(0, Math.min(1, 1 - originY));
     var startTime = performance.now();
     var duration = 840;
 
@@ -904,7 +874,6 @@
       if (activeChromaSession !== session) return;
       var elapsed = now - startTime;
       var linear = Math.min(1, elapsed / duration);
-      // Cubic ease-out wavefront expansion
       var prog = 1 - Math.pow(1 - linear, 3);
 
       gl.viewport(0, 0, canvas.width, canvas.height);
@@ -924,7 +893,6 @@
       gl.drawArrays(gl.TRIANGLES, 0, 3);
       gl.bindVertexArray(null);
 
-      // Reveal underlying CSS chroma seamlessly before disposing canvas
       if (linear >= 0.72) {
         setFrameLit(frame, true);
       }
@@ -967,13 +935,13 @@
             var img = el.querySelector('img[data-chroma-img]') || el.querySelector('img');
             if (!img) continue;
             if (img.complete && img.naturalWidth > 0) {
-              runChromaRipple(el, img, 0.5, 0.48);
+              runChromaRipple(el, img, 0.5, 0.45);
             } else {
               (function (targetFrame, targetImg) {
                 targetImg.addEventListener(
                   'load',
                   function () {
-                    runChromaRipple(targetFrame, targetImg, 0.5, 0.48);
+                    runChromaRipple(targetFrame, targetImg, 0.5, 0.45);
                   },
                   { once: true }
                 );
@@ -1049,8 +1017,6 @@
 
   /* ==========================================================================
      3. Pointer-Tracking Specular Spotlight Cards ([data-spotlight])
-     Throttled single rAF pass, cached rects (zero forced layout per move),
-     brief mobile tap sheen, strict reduced-motion respect.
      ========================================================================== */
   function mountSpotlightCards(selector, root) {
     var sel = selector || '[data-spotlight]';
@@ -1226,7 +1192,6 @@
   function mountScrollChoreography(opts) {
     var scope = (opts && opts.root) || document;
 
-    // 4a. Staggered reveal choreography ([data-reveal])
     var revealNodes = Array.prototype.slice.call(scope.querySelectorAll('[data-reveal]'));
     var groupCounters = typeof WeakMap === 'function' ? new WeakMap() : null;
     var unrevealed = [];
@@ -1279,7 +1244,6 @@
       }
     }
 
-    // 4b. Kinetic metric digit scramble ([data-scramble])
     var scrambleNodes = Array.prototype.slice.call(scope.querySelectorAll('[data-scramble]'));
     if (scrambleNodes.length) {
       if (prefersReduced || !('IntersectionObserver' in window)) {
@@ -1300,9 +1264,6 @@
       }
     }
 
-    // 4c. Subtle GPU-only vertical parallax ([data-parallax], clamped <= 24px)
-    //     + Scroll-lit footer wordmark (#scrollWordmark / [data-scroll-wordmark])
-    //     + Razor-thin 1px navbar scroll-progress beam (#navProgress)
     var parallaxNodes = Array.prototype.slice.call(scope.querySelectorAll('[data-parallax]'));
     var wordmarkNodes = Array.prototype.slice.call(
       scope.querySelectorAll('#scrollWordmark, [data-scroll-wordmark]')
@@ -1321,7 +1282,6 @@
         navProgressEl.style.setProperty('--scroll-progress', ratio.toFixed(4));
       }
 
-      // Safety sweep: ensure no reveal node scrolled past/into viewport stays hidden
       for (var i = unrevealed.length - 1; i >= 0; i--) {
         var node = unrevealed[i];
         if (node.classList.contains('is-revealed')) {
@@ -1378,7 +1338,6 @@
       updateScrollFX();
     }
 
-    // 4d. Live Colombo UTC+05:30 telemetry clock
     var clockHandle = mountColomboClock(opts && opts.clockEl ? opts.clockEl : null);
 
     return {

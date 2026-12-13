@@ -1,0 +1,52 @@
+# Sandaru Fernando — Executive Technical Portfolio
+
+> Senior Security Operations, Cloud Security, Detection Engineering, AppSec, and AI Transformation Engineer based in Colombo, Sri Lanka. Immediate joiner open to Global Remote, international relocation, and UAE roles.
+
+## Identity & Ecosystem
+- **Name:** Sandaru Fernando (Hansaka Sandaru Fernando)
+- **Role:** Principal Security & AI Transformation Consultant | Senior SecOps & Cloud Security Engineer
+- **Availability:** Immediate joiner (zero notice period) — Global Remote, International Relocation, and UAE
+- **Direct Email:** hansakasandaru99@gmail.com
+- **Executive Portfolio:** https://sandarufdo.github.io/
+- **Verified CV (PDF):** https://sandarufdo.github.io/Sandaru_Fernando_CV.pdf
+- **Independent Practice & Brand Portfolio (InfoSec Diaries):** https://infosecdiaries.vercel.app/
+- **Academy Portal (NIBM CertHub ISC2 CC):** https://nibmcc-academy.vercel.app/
+- **LinkedIn (Personal):** https://www.linkedin.com/in/sandarufernando
+- **LinkedIn (InfoSec Diaries):** https://www.linkedin.com/company/infosecdiaries/
+- **GitHub:** https://github.com/SandaRuFdo
+
+## Core Capabilities & Proven Impact
+- **Enterprise SecOps & EDR:** 5+ years operating 24/7 SOCs defending 5,000+ CrowdStrike Falcon and 500+ SentinelOne endpoints (-35% incident response MTTR).
+- **Multi-Cloud Security & Hygiene:** Cross-cloud CrowdStrike CID compliance and Qualys VMDR/CAR API automation across AWS, Microsoft Azure, and GCP (+40% multi-cloud asset hygiene; 95%+ critical patching SLA).
+- **Detection Engineering & SIEM:** Behavioral KQL correlation rules (MITRE ATT&CK aligned), production open-source SIEM pipeline (Wazuh, Elastic Stack, TheHive cutting alert triage time by 50%), Splunk, Microsoft Sentinel, McAfee ESM, and FortiSIEM.
+- **Manual AppSec & Adversary Validation:** Manual web and API penetration testing (25+ high-severity findings, >90% closed within SLA), 15+ Cymulate BAS campaigns, MBSS baseline hardening (-30% configuration drift), and external attack surface monitoring (CTM 360, SecurityScorecard).
+- **AI Security Governance & Transformation:** Full-stack fail-closed multi-tenant RAG architecture (Secora), prompt-injection defense, Entra ID SSO + RBAC isolation, CSP/HSTS hardening, and corporate AI safety training.
+
+## Operational Record (2021 – Present)
+1. **Independent Cloud & Security Consultant | Cybersecurity Educator** — InfoSec Diaries (Freelance), Dec 2026 – Present
+   - Cloud security architecture across AWS, Azure, and GCP, authorized web/API vulnerability assessments, AI/LLM security reviews, Secora RAG engineering, and ISC2 CC lecturing (1,000+ students taught).
+2. **SecOps Analyst** — CORA Group / Carlson Marketing Solutions (fmr. Kognitiv Corp), Jul 2024 – Dec 2026
+   - Defended 5,000+ CrowdStrike endpoints (-35% MTTR), automated cross-cloud hygiene (+40%), maintained 95%+ critical patching SLA, administered Imperva WAF, Zscaler ZIA/ZPA (500+ staff), Mimecast (-60% phishing/BEC), and Keeper Secrets Manager.
+3. **Senior Executive, Penetration Testing** — Dialog Axiata PLC, Nov 2023 – Jun 2024
+   - Uncovered 25+ high-severity vulnerabilities (>90% closed in SLA), executed 15+ Cymulate BAS campaigns, and reduced MBSS configuration drift by 30%.
+4. **Associate Engineer, Network & Security** — N-Able (Pvt) Ltd, Apr 2023 – Nov 2023
+   - Led 24/7 L2 SOC operations, deployed production Wazuh + Elastic + TheHive SIEM (-50% triage time), rolled out SentinelOne across 500+ endpoints, and maintained 99.5%+ security control uptime.
+5. **Associate Engineer, Information Security (Deputy SOC Lead) & Trainee SOC Analyst** — CryptoGen (Pvt) Ltd, Mar 2021 – Apr 2023
+   - Mentored 8+ MSSP SOC analysts, hardened 20+ client Azure/Defender/MCAS SaaS tenants, operated Darktrace NDR across 300+ network segments, and cut phishing click rates by 45%.
+
+## Flagship Shipped Systems & Research
+- **Secora: AI Policy & Governance Assistant:** FastAPI, Next.js 15, TypeScript, Anthropic Claude Opus SSE streaming, ChromaDB Reciprocal Rank Fusion hybrid retrieval on AWS EC2, Microsoft Entra ID SSO, RBAC, fail-closed multi-tenant isolation, prompt-injection guardrails, audit logging, and CSP/HSTS headers.
+- **Cross-Cloud CrowdStrike & Qualys Hygiene Engine:** Python and Qualys CAR API automation reconciling CrowdStrike Falcon CIDs across AWS, Azure, and GCP (+40% asset hygiene).
+- **Production Open-Source SIEM Stack:** Wazuh XDR, Elastic Stack, and TheHive integration with custom XML decoders (-50% SOC alert triage time).
+- **Grammarly Bug Bounty Audit & CVE-2019-6447 Lab:** Authorized HackerOne web security testing and isolated Kali/Android 8 ES File Explorer CVE-2019-6447 reproduction lab.
+- **ML Memory Malware Classifier (SLIIT BSc Honours Thesis):** Windows RAM forensics via Volatility paired with supervised machine learning for evasive malware classification.
+
+## Education & Verified Certifications (9 Exam-Backed Credentials)
+- **BSc (Hons) IT in Cyber Security** — Sri Lanka Institute of Information Technology (SLIIT), 2019 – 2023
+- **Visiting Lecturer** — NIBM CertHub ISC2 CC Cyber Kickstart (https://nibmcc-academy.vercel.app/)
+- **Guest Lecturer** — Uwa Wellassa University (UWU), Kotelawala Defence University (KDU), Colombo Creative Academy
+- **Certifications:** EC-Council Certified Ethical Hacker (C|EH v12, ECC2061794853), Qualys VMDR/CAR/TotalCloud, CyberArk PAM & Level 1 Trustee, ISO/IEC 27001 & 20000/27000 ITSM, OPSWAT NSA & ECA, Fortinet NSE 1/2 & AI Driven SecOps (SIEM r2), ArcX CTI 101, Cybrary AFF4 Forensics, Red Hat RHCSA & TCM PEH Lab Tracks.
+
+## Public Broadcasts & Keynotes
+- **16 Verified YouTube Broadcasts (2024 – 2026):** AI security & governance (Global Watch, Baiscope Zone, Sky Watch, Sci Pod, Next Watch), major breach dissections (Central Bank, Pensions Dept, supply-chain fraud), and everyday cyber defense (15+ hours on air).
+- **5 Public Keynotes & Corporate Workshops:** AI privacy protection, Digital Age readiness, Digital Shield online panel, Flickool media security launch, and Xeynergy corporate awareness training.
