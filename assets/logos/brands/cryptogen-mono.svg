@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="212" height="52" viewBox="0 0 212 52" fill="none">
+  <g stroke="#EEF2F7" stroke-width="1.8" stroke-linecap="round">
+    <circle cx="26" cy="26" r="17" stroke-opacity="0.88"/>
+    <circle cx="26" cy="26" r="10.5" stroke-opacity="0.95"/>
+    <line x1="26" y1="3" x2="26" y2="11"/>
+    <line x1="26" y1="41" x2="26" y2="49"/>
+    <line x1="3" y1="26" x2="11" y2="26"/>
+    <line x1="41" y1="26" x2="49" y2="26"/>
+  </g>
+  <circle cx="26" cy="26" r="3.4" fill="#EEF2F7"/>
+  <text x="60" y="33.5" fill="#EEF2F7" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="25" font-weight="500" letter-spacing="-0.45">CryptoGen</text>
+</svg>

@@ -91,7 +91,7 @@
         - Resolution-independent fwidth(v) anti-aliased contours
         - Smooth straightening into horizontal telemetry lines via uStraighten
         - Calm textMask behind hero typography
-        - Metallic silver (#c0c4cc) -> surgical InfoSec Vermilion (#E84A1B)
+        - Metallic silver to surgical InfoSec Vermilion glow at core and shockwave
      ========================================================================== */
   var GARJANA_DIPOLE_FS =
     '#version 300 es\n' +
@@ -158,17 +158,17 @@
     '  float alpha = line * mix(0.10, 0.44, centre);\n' +
     '  alpha *= smoothstep(0.15, 0.30, f + straighten);\n' +
     '\n' +
-    '  // Calm mask behind hero typography so white/silver display type stays sharp on #000000\n' +
+    '  // Calm mask behind hero typography so display ink stays crisp on obsidian\n' +
     '  float desktopTextMask = smoothstep(0.66, 0.14, uv.x) * smoothstep(0.04, 0.22, uv.y) * smoothstep(0.96, 0.76, uv.y);\n' +
     '  float portraitTextMask = smoothstep(0.24, 0.72, uv.y);\n' +
     '  float textMask = mix(desktopTextMask, portraitTextMask, isPortrait);\n' +
     '  alpha *= 1.0 - 0.74 * textMask;\n' +
     '\n' +
-    '  // Edge and bottom vignette melting seamlessly into #000000\n' +
+    '  // Edge and bottom vignette melting seamlessly into darkroom obsidian\n' +
     '  alpha *= smoothstep(1.12, 0.32, length((uv - vec2(0.54, 0.50)) * vec2(1.0, 1.16)));\n' +
     '  alpha *= smoothstep(0.0, 0.14, uv.y);\n' +
     '\n' +
-    '  // Metallic silver (#c0c4cc) -> surgical InfoSec Vermilion (#E84A1B) at core/shockwave\n' +
+    '  // Metallic silver to surgical InfoSec Vermilion at core/shockwave\n' +
     '  vec3 silver = vec3(0.753, 0.769, 0.800);\n' +
     '  vec3 vermilion = vec3(0.910, 0.290, 0.106);\n' +
     '  float inner = smoothstep(0.42, 0.20, f) * (1.0 - straighten);\n' +
@@ -700,7 +700,7 @@
     '  float inside = smoothstep(front + 0.04, front - 0.18, r);\n' +
     '  vec3 col = mix(mono, chroma, inside);\n' +
     '\n' +
-    '  // Metallic silver crest + surgical InfoSec Vermilion (#E84A1B) wavefront glint\n' +
+    '  // Metallic silver crest + surgical InfoSec Vermilion wavefront glint\n' +
     '  float crest = exp(-pow((r - front) * 24.0, 2.0)) * 0.22 * decay;\n' +
     '  float glint = exp(-pow((r - (front - 0.022)) * 28.0, 2.0)) * 0.26 * decay;\n' +
     '  col += vec3(0.753, 0.769, 0.800) * crest;\n' +
@@ -779,16 +779,6 @@
     var canvas = document.createElement('canvas');
     canvas.className = 'chroma-fx-canvas';
     canvas.setAttribute('aria-hidden', 'true');
-    canvas.style.position = 'absolute';
-    canvas.style.left = img.offsetLeft + 'px';
-    canvas.style.top = img.offsetTop + 'px';
-    canvas.style.width = imgRect.width + 'px';
-    canvas.style.height = imgRect.height + 'px';
-    canvas.style.pointerEvents = 'none';
-    canvas.style.display = 'block';
-    canvas.style.zIndex = '1';
-    canvas.style.transition = 'opacity 140ms ease';
-    canvas.style.opacity = '1';
 
     var dpr = Math.min(window.devicePixelRatio || 1, window.innerWidth < 768 ? 1.25 : 1.5);
     canvas.width = Math.max(2, Math.floor(imgRect.width * dpr));
@@ -901,7 +891,7 @@
         session.rafId = requestAnimationFrame(tick);
       } else {
         setFrameLit(frame, true);
-        canvas.style.opacity = '0';
+        canvas.classList.add('is-fading');
         session.settleTimer = setTimeout(function () {
           if (activeChromaSession === session) {
             disposeChromaSession();
@@ -1168,8 +1158,8 @@
 
     function tick() {
       var text = formatter
-        ? 'UTC+05:30 · COLOMBO, LK · ' + formatter.format(new Date())
-        : 'UTC+05:30 · COLOMBO, LK';
+        ? 'UTC+05:30 / Colombo, LK / ' + formatter.format(new Date())
+        : 'UTC+05:30 / Colombo, LK';
       for (var i = 0; i < nodes.length; i++) {
         nodes[i].textContent = text;
       }
@@ -1274,28 +1264,24 @@
     function updateScrollFX() {
       scrollRaf = 0;
       var vh = window.innerHeight || 900;
+      var scrollTop = window.scrollY || window.pageYOffset || 0;
+      var docH = Math.max(1, document.documentElement.scrollHeight - vh);
+      var navRatio = Math.max(0, Math.min(1, scrollTop / docH));
 
-      if (navProgressEl) {
-        var scrollTop = window.scrollY || window.pageYOffset || 0;
-        var docH = Math.max(1, document.documentElement.scrollHeight - vh);
-        var ratio = Math.max(0, Math.min(1, scrollTop / docH));
-        navProgressEl.style.setProperty('--scroll-progress', ratio.toFixed(4));
-      }
-
+      /* Batch all layout reads before DOM style writes */
+      var toReveal = [];
       for (var i = unrevealed.length - 1; i >= 0; i--) {
         var node = unrevealed[i];
         if (node.classList.contains('is-revealed')) {
           unrevealed.splice(i, 1);
           continue;
         }
-        var nr = node.getBoundingClientRect();
-        if (nr.top < vh * 0.98) {
-          node.classList.add('is-revealed');
-          if (revealIO) revealIO.unobserve(node);
-          unrevealed.splice(i, 1);
+        if (node.getBoundingClientRect().top < vh * 0.98) {
+          toReveal.push({ node: node, index: i });
         }
       }
 
+      var parallaxUpdates = [];
       if (!prefersReduced) {
         for (var p = 0; p < parallaxNodes.length; p++) {
           var pel = parallaxNodes[p];
@@ -1303,28 +1289,42 @@
           if (prect.bottom < -120 || prect.top > vh + 120) continue;
           var rawAmp = parseFloat(pel.getAttribute('data-parallax'));
           var amp = isNaN(rawAmp) ? 14 : Math.max(-24, Math.min(24, rawAmp));
-          var norm = ((prect.top + prect.height * 0.5) / vh - 0.5) * 2;
-          norm = Math.max(-1, Math.min(1, norm));
-          var y = Math.max(-24, Math.min(24, norm * amp));
-          var yStr = y.toFixed(2) + 'px';
-          pel.style.setProperty('--parallax-y', yStr);
-          if ('translate' in pel.style) {
-            pel.style.translate = '0px ' + yStr;
-          }
+          var norm = Math.max(-1, Math.min(1, ((prect.top + prect.height * 0.5) / vh - 0.5) * 2));
+          parallaxUpdates.push({ el: pel, yStr: Math.max(-24, Math.min(24, norm * amp)).toFixed(2) + 'px' });
         }
       }
 
+      var wordmarkUpdates = [];
+      var nearBottom = scrollTop >= docH - 64;
       for (var w = 0; w < wordmarkNodes.length; w++) {
         var wel = wordmarkNodes[w];
-        if (prefersReduced) {
-          wel.style.setProperty('--fill-pos', '0%');
-          wel.style.setProperty('--scroll-p', '1');
-          continue;
+        if (prefersReduced || nearBottom) {
+          wordmarkUpdates.push({ el: wel, prog: 1 });
+        } else {
+          var wrect = wel.getBoundingClientRect();
+          var prog = Math.max(0.24, Math.min(1, (vh - wrect.top) / (vh * 0.34 + wrect.height)));
+          wordmarkUpdates.push({ el: wel, prog: prog });
         }
-        var wrect = wel.getBoundingClientRect();
-        var prog = Math.max(0, Math.min(1, (vh - wrect.top) / (vh * 0.85 + wrect.height)));
-        wel.style.setProperty('--fill-pos', (100 - prog * 100).toFixed(1) + '%');
-        wel.style.setProperty('--scroll-p', prog.toFixed(3));
+      }
+
+      /* Apply batched style writes */
+      if (navProgressEl) {
+        navProgressEl.style.setProperty('--scroll-progress', navRatio.toFixed(4));
+      }
+      for (var r = 0; r < toReveal.length; r++) {
+        var item = toReveal[r];
+        item.node.classList.add('is-revealed');
+        if (revealIO) revealIO.unobserve(item.node);
+        unrevealed.splice(item.index, 1);
+      }
+      for (var pu = 0; pu < parallaxUpdates.length; pu++) {
+        var pItem = parallaxUpdates[pu];
+        pItem.el.style.setProperty('--parallax-y', pItem.yStr);
+        if ('translate' in pItem.el.style) pItem.el.style.translate = '0px ' + pItem.yStr;
+      }
+      for (var wu = 0; wu < wordmarkUpdates.length; wu++) {
+        var wItem = wordmarkUpdates[wu];
+        wItem.el.style.setProperty('--scroll-p', wItem.prog.toFixed(3));
       }
     }
 

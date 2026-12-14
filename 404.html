@@ -3,17 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#000000">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' mailto:; upgrade-insecure-requests">
+  <meta name="theme-color" content="oklch(0.065 0.005 248)">
   <meta name="robots" content="noindex">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <title>404 — Route Not Found | Sandaru Fernando</title>
+  <title>404 Route Not Found | Sandaru Fernando</title>
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@200;300;400;500;600&family=Geist+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="preload" href="/assets/fonts/AspektaVF.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
@@ -23,8 +22,10 @@
     <div class="grain" aria-hidden="true"></div>
     <div class="wrap">
       <div class="notfound-card">
-        <span class="sec-index">HTTP 404 // UNMAPPED ROUTE</span>
-        <h1 class="section-title notfound-title">Route not found</h1>
+        <div class="section-title-wrap">
+          <span class="sec-num" aria-hidden="true">404</span>
+          <h1 class="section-title notfound-title">Route not found</h1>
+        </div>
         <p class="section-lead notfound-lead">The requested path does not match any published page on sandarufdo.github.io. Return to the main portfolio, open the CV, or visit InfoSec Diaries.</p>
         <div class="contact-actions">
           <a class="btn-primary" href="/">Return to portfolio</a>
