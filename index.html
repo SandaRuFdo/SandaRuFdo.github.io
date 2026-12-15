@@ -6,7 +6,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' mailto:; upgrade-insecure-requests">
   <meta name="page-type" content="service">
   <meta name="site-kind" content="software">
-  <meta name="theme-color" content="oklch(0.065 0.005 248)">
+  <meta name="theme-color" content="#040406">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Sandaru Fernando | Senior SecOps, Cloud Security &amp; AI Governance Engineer</title>
@@ -208,7 +208,7 @@
         <div class="hero__copy">
           <div class="availability-line hero-entrance hero-entrance--1">
             <span class="status-pip" aria-hidden="true"></span>
-            <span>Immediate joiner in Colombo, open to Global Remote, relocation, and UAE</span>
+            <span>Immediate joiner: Colombo / Global Remote / UAE</span>
           </div>
 
           <h1 class="hero__title">
@@ -216,12 +216,10 @@
             <span class="hero-line"><span class="hero-line__inner hero-line__inner--2">Fernando.</span></span>
           </h1>
 
-          <p class="hero__manifesto hero-entrance hero-entrance--2">I run 24/7 enterprise defense, test web APIs by hand, and build fail-closed AI systems that hold up under real incidents.</p>
+          <p class="hero__manifesto hero-entrance hero-entrance--2">I run 24/7 enterprise defense, test web APIs by hand, and build fail-closed AI systems.</p>
 
           <p class="hero__lead hero-entrance hero-entrance--3">
-            Across <strong>five years and eight months</strong> with Sri Lankan and global security teams, I have defended
-            <strong>5,000+ CrowdStrike Falcon</strong> and <strong>500+ SentinelOne</strong> endpoints across
-            <strong>AWS, Microsoft Azure, and Google Cloud</strong>.
+            <strong>Five years and eight months</strong> securing <strong>5,000+ CrowdStrike</strong> and <strong>500+ SentinelOne</strong> endpoints across <strong>AWS, Azure, and GCP</strong>.
           </p>
 
           <div class="hero__actions hero-entrance hero-entrance--4">
@@ -233,8 +231,8 @@
               <span>Direct Contact</span>
               <span class="btn-arrow" aria-hidden="true">&rarr;</span>
             </a>
-            <a class="hero__eco-link" href="https://infosecdiaries.vercel.app/" target="_blank" rel="noopener noreferrer">
-              <span>InfoSec Diaries Practice</span>
+            <a class="hero__eco-link" href="https://infosecdiaries.dev/" target="_blank" rel="noopener noreferrer">
+              <span>infosecdiaries.dev</span>
               <span class="btn-arrow" aria-hidden="true">&nearr;</span>
             </a>
           </div>
@@ -250,7 +248,7 @@
             </div>
             <div class="hero-stat">
               <span class="hero-stat__num" data-scramble="-35% MTTR">-35% MTTR</span>
-              <span class="hero-stat__label">24/7 Incident Containment</span>
+              <span class="hero-stat__label">Incident Containment</span>
             </div>
           </div>
         </div>
@@ -320,12 +318,15 @@
     <!-- SECTION 01: INTERACTIVE 4-TAB OXIDE ENGINEERING PROOF CONSOLE -->
     <section id="console" class="band band--raised">
       <div class="wrap">
+        <div class="chapter-rail" aria-hidden="true">
+          <span class="chapter-rail__id"><span class="chapter-rail__num">01</span> // ENGINEERING CONSOLE</span>
+          <span class="chapter-rail__rule"></span>
+          <span class="chapter-rail__meta">SANITIZED PRODUCTION ARTIFACTS</span>
+        </div>
+
         <div class="section-head" data-reveal>
-          <div class="section-title-wrap">
-            <span class="sec-num" aria-hidden="true">01</span>
-            <h2 class="section-title">Detection rules, cloud automation, and security controls</h2>
-          </div>
-          <p class="section-lead">Four sanitized production artifacts: KQL detections, cloud Python automation, HTTP authorization diffs, and RAG access gates.</p>
+          <h2 class="section-title">Detection rules, cloud automation, and security controls</h2>
+          <p class="section-lead">Four sanitized artifacts from live production work: KQL detection, cross-cloud Python, HTTP authorization diffs, and RAG access gates.</p>
         </div>
 
         <div class="console-window" id="consoleWindow" data-spotlight data-reveal>
@@ -366,7 +367,7 @@
                     <button type="button" class="copy-mini-btn" id="consoleCopyBtn">Copy</button>
                   </div>
                 </div>
-                <pre class="console-pre" id="consoleCode" aria-live="polite">// CrowdStrike + Entra ID behavioral correlation (ATT&amp;CK T1059.001)
+                <pre class="console-pre" id="consoleCode" tabindex="0" aria-label="Sanitized production code artifact" aria-live="polite">// CrowdStrike + Entra ID behavioral correlation (ATT&amp;CK T1059.001)
 let EncodedExec = DeviceProcessEvents
 | where Timestamp &gt; ago(2h)
 | where ProcessCommandLine has_any ("-enc", "FromBase64String")
@@ -385,7 +386,7 @@ SigninLogs
                 <div>
                   <span class="card-meta" id="consoleTag">MITRE T1059.001 / T1078.004</span>
                   <h3 class="console-meta__title" id="consoleTitle">Behavioral Living-off-the-Land Correlation</h3>
-                  <p class="console-meta__desc" id="consoleDesc">This KQL rule correlates encoded PowerShell launched from Office or WMI parent processes against medium-risk or high-risk Entra ID sign-ins inside a 20-minute window. Separating anomalous process trees from routine admin scripts cut false-positive noise in 24/7 enterprise queues and supported a 35% drop in incident containment MTTR.</p>
+                  <p class="console-meta__desc" id="consoleDesc">Correlates encoded PowerShell from Office or WMI parents against risky Entra ID sign-ins inside 20 minutes, cutting queue noise and supporting a 35% drop in containment MTTR.</p>
                 </div>
                 <dl class="console-dl" id="consoleSpecs">
                   <div class="console-dl__row">
@@ -415,11 +416,14 @@ SigninLogs
     <!-- SECTION 02: OPERATIONAL RECORD & ACADEMIC ROOTS -->
     <section id="experience" class="band">
       <div class="wrap">
+        <div class="chapter-rail" aria-hidden="true">
+          <span class="chapter-rail__id"><span class="chapter-rail__num">02</span> // OPERATIONAL RECORD</span>
+          <span class="chapter-rail__rule"></span>
+          <span class="chapter-rail__meta">MAR 2021 TO PRESENT / 5 YRS 8 MOS</span>
+        </div>
+
         <div class="section-head" data-reveal>
-          <div class="section-title-wrap">
-            <span class="sec-num" aria-hidden="true">02</span>
-            <h2 class="section-title">Five years and eight months in live enterprise SOC, telecom, and cloud defense</h2>
-          </div>
+          <h2 class="section-title">Five years and eight months in live enterprise SOC, telecom, and cloud defense</h2>
           <a class="btn-glass" href="/Sandaru_Fernando_CV.pdf" target="_blank" rel="noopener noreferrer">Download full CV (PDF)</a>
         </div>
 
@@ -439,16 +443,17 @@ SigninLogs
                 <div>
                   <h3>Independent Cloud &amp; Security Consultant, Cybersecurity Educator</h3>
                   <div class="timeline-org">
-                    InfoSec Diaries (Independent Practice) /
-                    <a class="inline-link" href="https://infosecdiaries.vercel.app/" target="_blank" rel="noopener noreferrer">infosecdiaries.vercel.app</a> /
-                    <a class="inline-link" href="https://www.linkedin.com/company/infosecdiaries/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                    <span>InfoSec Diaries (Independent Practice) /</span>
+                    <a class="inline-link inline-link--tap" href="https://infosecdiaries.dev/" target="_blank" rel="noopener noreferrer">infosecdiaries.dev</a>
+                    <span>/</span>
+                    <a class="inline-link inline-link--tap" href="https://www.linkedin.com/company/infosecdiaries/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
                   </div>
                 </div>
               </div>
               <ul class="clean-list">
-                <li>Under InfoSec Diaries, I run manual web and API authorization testing, website hardening, multi-cloud posture reviews, and fail-closed AI guardrail audits across AWS, Microsoft Azure, and Google Cloud while staying immediately available for full-time engineering roles.</li>
-                <li>Engineer multi-tenant AI security agents enforcing role-based access control, prompt-injection defense, and authorization proxies.</li>
-                <li>Built and operate the <a class="inline-link" href="https://nibmcc-academy.vercel.app/" target="_blank" rel="noopener noreferrer">NIBM CertHub ISC2 CC Academy Portal</a> (16 guided lessons, 55 mapped TryHackMe and Hack The Box labs, and 300 practice questions) and teach guest sessions across Sri Lankan universities, reaching 1,000+ learners.</li>
+                <li>Lead manual web/API authorization testing, website hardening, multi-cloud posture reviews (AWS, Azure, GCP), and AI guardrail audits while staying immediately available for full-time engineering roles.</li>
+                <li>Architect multi-tenant AI security agents with Entra ID RBAC, prompt-injection defense, and authorization proxies.</li>
+                <li>Operate the <a class="inline-link" href="https://nibmcc-academy.vercel.app/" target="_blank" rel="noopener noreferrer">NIBM CertHub ISC2 CC Academy Portal</a> (16 lessons, 55 mapped labs, 300 questions) and lecture across Sri Lankan universities (1,000+ learners).</li>
               </ul>
             </div>
           </article>
@@ -476,9 +481,9 @@ SigninLogs
                 </div>
               </div>
               <ul class="clean-list">
-                <li>Maintained continuous 24/7 enterprise Security Operations across acquisitions from Kognitiv Corporation through Carlson Marketing Solutions to CORA Group, defending 5,000+ CrowdStrike Falcon endpoints and cutting incident response MTTR by 35%.</li>
-                <li>Automated cross-cloud CrowdStrike CID checks and asset tagging across AWS, Azure, and GCP using Python, PowerShell, and the Qualys CAR API (+40% multi-cloud hygiene; 95%+ critical patching SLA on Qualys VMDR and Rapid7).</li>
-                <li>Tuned Imperva WAF rules against OWASP and zero-day traffic, enforced Zscaler ZIA/ZPA zero-trust policies for 500+ hybrid staff, hardened Mimecast email controls (-60% phishing and BEC), vaulted secrets in Keeper Secrets Manager, and aligned KQL detections to ISO 27001, SOC 2, and GDPR.</li>
+                <li>Ran continuous 24/7 enterprise SOC operations across Kognitiv, Carlson Marketing, and CORA Group, defending 5,000+ CrowdStrike endpoints and cutting containment MTTR by 35%.</li>
+                <li>Automated AWS, Azure, and GCP CrowdStrike CID checks with Python, PowerShell, and Qualys CAR API (+40% cloud hygiene; 95%+ critical patching SLA on VMDR and Rapid7).</li>
+                <li>Tuned Imperva WAF rules, Zscaler ZIA/ZPA policies (500+ staff), Mimecast controls (-60% phishing/BEC), Keeper vaults, and KQL detections aligned to ISO 27001, SOC 2, and GDPR.</li>
               </ul>
             </div>
           </article>
@@ -505,9 +510,9 @@ SigninLogs
                 </div>
               </div>
               <ul class="clean-list">
-                <li>Ran manual and automated web application penetration tests with Burp Suite Pro, Nmap, and Acunetix under MITRE ATT&amp;CK and PTES, uncovering 25+ high-severity vulnerabilities with &gt;90% closed within SLA.</li>
-                <li>Executed 15+ Cymulate BAS campaigns against live Blue Team playbooks to verify real detection coverage instead of paper checklists.</li>
-                <li>Performed Nessus infrastructure scans and MBSS baseline audits (-30% configuration drift) while tracking external exposure in CTM 360 and SecurityScorecard.</li>
+                <li>Executed manual and automated web/API penetration tests (Burp Suite Pro, Nmap, Acunetix) under MITRE ATT&amp;CK and PTES, reporting 25+ high-severity flaws with &gt;90% closed in SLA.</li>
+                <li>Ran 15+ Cymulate BAS campaigns against live Blue Team detections to validate real alert coverage.</li>
+                <li>Delivered Nessus infrastructure scans, MBSS hardening audits (-30% config drift), and external attack surface tracking in CTM 360 and SecurityScorecard.</li>
               </ul>
             </div>
           </article>
@@ -534,9 +539,9 @@ SigninLogs
                 </div>
               </div>
               <ul class="clean-list">
-                <li>Ran 24/7 L2 SOC investigations, escalation workflows, threat hunting, and forensic log review across enterprise client environments while coaching L1 analysts and publishing threat intelligence advisories.</li>
-                <li>Deployed a production open-source SIEM linking Wazuh, Elastic Stack, and TheHive from the ground up, cutting manual alert triage time by 50%.</li>
-                <li>Directed SentinelOne EDR rollout across 500+ endpoints and held firewall and IDS/IPS uptime above 99.5%+.</li>
+                <li>Led 24/7 L2 SOC investigations, threat hunting, forensic log analysis, L1 coaching, and threat intelligence advisories across enterprise clients.</li>
+                <li>Built a production Wazuh, Elastic Stack, and TheHive SIEM pipeline from scratch, cutting manual alert triage time by 50%.</li>
+                <li>Directed SentinelOne EDR rollout across 500+ endpoints and maintained firewall and IDS/IPS uptime above 99.5%+.</li>
               </ul>
             </div>
           </article>
@@ -563,9 +568,9 @@ SigninLogs
                 </div>
               </div>
               <ul class="clean-list">
-                <li>Advanced from Trainee SOC Analyst (Mar 2021 to Nov 2021) to Deputy SOC Lead (Nov 2021 to Apr 2023) inside a 24/7 MSSP SOC, coordinating shift operations and mentoring 8+ analysts on McAfee ESM, FortiSIEM, CrowdStrike Falcon, and ServiceNow.</li>
-                <li>Hardened cloud posture across 20+ client SaaS environments using Microsoft Azure Security, Defender for Cloud, and Microsoft Cloud App Security (MCAS).</li>
-                <li>Operated Darktrace NDR across 300+ network segments and ran phishing simulation campaigns that cut user click rates by 45%.</li>
+                <li>Progressed from Trainee SOC Analyst to Deputy SOC Lead in a 24/7 MSSP SOC, mentoring 8+ analysts on McAfee ESM, FortiSIEM, CrowdStrike Falcon, and ServiceNow.</li>
+                <li>Hardened 20+ client cloud environments across Microsoft Azure Security, Defender for Cloud, and Microsoft Cloud App Security (MCAS).</li>
+                <li>Operated Darktrace NDR across 300+ network segments and ran phishing simulations that cut user click rates by 45%.</li>
               </ul>
             </div>
           </article>
@@ -575,35 +580,36 @@ SigninLogs
           <h3 class="subhead-title">Education, roots, and lecturing appointments</h3>
         </div>
 
-        <div class="grid-4" data-reveal-group>
-          <article class="plate-card" data-spotlight data-reveal>
+        <div class="roots-ledger" data-reveal-group>
+          <article class="roots-col" data-reveal>
             <div class="plate-card__top">
               <span class="card-meta">2019 to 2023</span>
               <img class="plate-card__crest plate-card__crest--mono" src="assets/logos/roots/sliit-dark.svg" alt="SLIIT official logo" width="68" height="24" decoding="async">
             </div>
             <h3>BSc (Hons) IT in Cyber Security</h3>
-            <p>Sri Lanka Institute of Information Technology (SLIIT). Coursework and honours thesis centered on SOC operations, Volatility ML memory forensics, penetration testing, and ISO 27001.</p>
+            <p>SLIIT honours graduate focusing on SOC operations, Volatility ML memory forensics, penetration testing, and ISO 27001.</p>
           </article>
 
-          <article class="plate-card" data-spotlight data-reveal>
+          <article class="roots-col" data-reveal>
             <div class="plate-card__top">
               <span class="card-meta">2004 to 2018</span>
               <img class="plate-card__crest" src="assets/logos/roots/dhammissara-mono.webp" alt="Dhammissara National School Nattandiya crest" width="26" height="26" decoding="async">
             </div>
             <h3>Dhammissara National School</h3>
-            <p>Nattandiya, Sri Lanka. Completed GCE Ordinary and Advanced Level studies (Biology stream), inter-school Karate bronze medallist, and school cricket team member.</p>
+            <p>Nattandiya, Sri Lanka. GCE O/L and A/L (Biology), inter-school Karate bronze medallist, and school cricket team.</p>
           </article>
 
-          <article class="plate-card" data-spotlight data-reveal>
+          <article class="roots-col" data-reveal>
             <div class="plate-card__top">
               <span class="card-meta">Visiting Lecturer</span>
               <img class="plate-card__crest plate-card__crest--mono" src="assets/logos/roots/nibm-dark.svg" alt="NIBM official logo" width="66" height="24" decoding="async">
             </div>
             <h3>NIBM CertHub ISC2 CC</h3>
-            <p>Recurring visiting lecturer for ISC2 CC Cyber Kickstart cohorts backed by the live <a class="inline-link" href="https://nibmcc-academy.vercel.app/" target="_blank" rel="noopener noreferrer">ISC2 CC Academy Portal</a> with 16 lessons and 55 mapped labs.</p>
+            <p>Visiting lecturer for ISC2 CC cohorts with 16 guided lessons and 55 mapped TryHackMe and Hack The Box labs.</p>
+            <a class="ledger-link" href="https://nibmcc-academy.vercel.app/" target="_blank" rel="noopener noreferrer">Open Academy Portal &nearr;</a>
           </article>
 
-          <article class="plate-card" data-spotlight data-reveal>
+          <article class="roots-col" data-reveal>
             <div class="plate-card__top">
               <span class="card-meta">1,000+ Learners</span>
               <img class="plate-card__crest" src="assets/logos/roots/kdu-dark-lockup.webp" alt="Kotelawala Defence University logo" width="74" height="24" decoding="async">
@@ -618,11 +624,14 @@ SigninLogs
     <!-- SECTION 03: SHIPPED SYSTEMS & RESEARCH -->
     <section id="projects" class="band band--raised">
       <div class="wrap">
+        <div class="chapter-rail" aria-hidden="true">
+          <span class="chapter-rail__id"><span class="chapter-rail__num">03</span> // SHIPPED SYSTEMS</span>
+          <span class="chapter-rail__rule"></span>
+          <span class="chapter-rail__meta">AI GOVERNANCE / CLOUD / SIEM / RESEARCH</span>
+        </div>
+
         <div class="section-head" data-reveal>
-          <div class="section-title-wrap">
-            <span class="sec-num" aria-hidden="true">03</span>
-            <h2 class="section-title">Shipped security systems and vulnerability research</h2>
-          </div>
+          <h2 class="section-title">Shipped security systems and vulnerability research</h2>
           <a class="btn-glass" href="https://github.com/SandaRuFdo" target="_blank" rel="noopener noreferrer">Open GitHub profile</a>
         </div>
 
@@ -637,10 +646,10 @@ SigninLogs
             <div class="project-flagship__copy">
               <span class="card-meta">System 01 / AI Security &amp; Governance</span>
               <h3>Enterprise AI Policy &amp; Governance Agent</h3>
-              <p>This full-stack fail-closed RAG security agent runs FastAPI, Next.js 15, TypeScript, Anthropic Claude Opus SSE streaming, and ChromaDB on AWS EC2. Microsoft Entra ID SSO, role-based access control, and authorization proxies enforce strict per-tenant isolation before Reciprocal Rank Fusion hybrid search touches any document index. Runtime prompt-injection guardrails, rate limiting, audit logging, and CSP/HSTS headers protect every response path.</p>
+              <p>Fail-closed multi-tenant RAG security agent running FastAPI, Next.js 15, Claude Opus SSE, and ChromaDB on AWS EC2. Microsoft Entra ID SSO and RBAC proxies lock tenant boundaries before hybrid search touches any document index.</p>
               <ul class="clean-list">
-                <li>FastAPI, Next.js 15, ChromaDB RRF, and Claude Opus SSE streaming</li>
-                <li>Microsoft Entra ID SSO with fail-closed multi-tenant RBAC isolation</li>
+                <li>FastAPI, Next.js 15, ChromaDB RRF, and Claude Opus SSE</li>
+                <li>Entra ID SSO with fail-closed multi-tenant RBAC isolation</li>
                 <li>Runtime prompt-injection guardrails, audit logging, and CSP/HSTS</li>
               </ul>
             </div>
@@ -704,9 +713,9 @@ match:  [RULE-AI-04: cross-tenant exfiltration attempt]</pre>
             </div>
           </article>
 
-          <!-- PROJECTS 02, 03 & 04: DARKROOM TELEMETRY ARCHITECTURE CARDS -->
-          <div class="grid-3 showcase-trio" data-reveal-group>
-            <article class="showcase-card" data-spotlight data-reveal>
+          <!-- PROJECTS 02, 03 & 04: OPEN ARCHITECTURAL TELEMETRY COLUMNS -->
+          <div class="systems-ledger" data-reveal-group>
+            <article class="system-col" data-reveal>
               <div class="telemetry-plate" data-ui="telemetry-plate">
                 <div class="telemetry-plate__head">
                   <span class="telemetry-plate__tag">FIG. 04 / CLOUD HYGIENE</span>
@@ -725,23 +734,19 @@ match:  [RULE-AI-04: cross-tenant exfiltration attempt]</pre>
                     <span class="telemetry-row__v">Falcon CID Audit -&gt; Qualys CAR</span>
                   </div>
                   <div class="telemetry-row">
-                    <span class="telemetry-row__k">Trigger</span>
-                    <span class="telemetry-row__v telemetry-row__v--ok">Auto-tag drift into remediation queue</span>
+                    <span class="telemetry-row__k">Outcome</span>
+                    <span class="telemetry-row__v telemetry-row__v--ok">+40% hygiene / 95%+ patch SLA</span>
                   </div>
                 </div>
               </div>
-              <div class="showcase-card__body">
+              <div class="system-col__body">
                 <span class="card-meta">System 02 / Multi-Cloud Automation</span>
                 <h3>Cross-Cloud CrowdStrike &amp; Qualys Hygiene Engine</h3>
-                <p>This Python and Qualys CAR automation polls AWS, Microsoft Azure, and GCP instance inventories against live CrowdStrike Falcon Customer IDs. Non-compliant or unmanaged hosts receive automated remediation tags in Qualys VMDR so cloud security drift closes without manual spreadsheet reconciliation.</p>
-                <ul class="clean-list">
-                  <li>Scheduled API reconciliation across AWS, Azure, and GCP</li>
-                  <li>Python, PowerShell, Qualys CAR API, and Falcon API</li>
-                </ul>
+                <p>Python and PowerShell reconciliation polls AWS, Azure, and GCP workloads against live CrowdStrike CIDs and tags unmanaged hosts in Qualys VMDR automatically.</p>
               </div>
             </article>
 
-            <article class="showcase-card" data-spotlight data-reveal>
+            <article class="system-col" data-reveal>
               <div class="telemetry-plate" data-ui="telemetry-plate">
                 <div class="telemetry-plate__head">
                   <span class="telemetry-plate__tag">FIG. 05 / SIEM PIPELINE</span>
@@ -760,23 +765,19 @@ match:  [RULE-AI-04: cross-tenant exfiltration attempt]</pre>
                     <span class="telemetry-row__v">Elastic Stack KQL -&gt; TheHive</span>
                   </div>
                   <div class="telemetry-row">
-                    <span class="telemetry-row__k">Routing</span>
-                    <span class="telemetry-row__v telemetry-row__v--ok">Unified L1/L2 escalation queue</span>
+                    <span class="telemetry-row__k">Outcome</span>
+                    <span class="telemetry-row__v telemetry-row__v--ok">-50% manual alert triage time</span>
                   </div>
                 </div>
               </div>
-              <div class="showcase-card__body">
+              <div class="system-col__body">
                 <span class="card-meta">System 03 / Detection Engineering</span>
                 <h3>Production Open-Source SIEM Stack</h3>
-                <p>This telemetry pipeline connects Wazuh endpoint agents through custom XML decoders into Elastic Stack detection indexes and automated TheHive incident cases. Replacing fragmented log consoles gave L1 and L2 SOC analysts a single investigation queue with live escalation visibility.</p>
-                <ul class="clean-list">
-                  <li>Custom XML log decoders and correlation alert rules</li>
-                  <li>Wazuh SIEM/XDR, Elastic Stack, and TheHive</li>
-                </ul>
+                <p>Links Wazuh endpoint agents through custom XML decoders into Elastic detection indexes and TheHive incident cases, giving L1/L2 analysts one unified queue.</p>
               </div>
             </article>
 
-            <article class="showcase-card" data-spotlight data-reveal>
+            <article class="system-col" data-reveal>
               <div class="telemetry-plate" data-ui="telemetry-plate">
                 <div class="telemetry-plate__head">
                   <span class="telemetry-plate__tag">FIG. 06 / ADVERSARY LAB</span>
@@ -800,31 +801,24 @@ match:  [RULE-AI-04: cross-tenant exfiltration attempt]</pre>
                   </div>
                 </div>
               </div>
-              <div class="showcase-card__body">
+              <div class="system-col__body">
                 <span class="card-meta">System 04 / Vulnerability Research</span>
                 <h3>Authorized Bug Bounty Audit &amp; CVE-2019-6447 Lab</h3>
-                <p>As undergraduate vulnerability research, I completed an authorized HackerOne web security audit on Grammarly scope (reporting XSS, CSRF, and configuration findings with Burp Suite Pro, Netsparker, and Nessus) alongside an isolated Kali Linux and Android 8 lab reproducing ES File Explorer CVE-2019-6447 with clear patch guidance.</p>
-                <ul class="clean-list">
-                  <li>Burp Suite Pro, HackerOne, Netsparker, and Nessus</li>
-                  <li>Isolated CVE-2019-6447 exploit reproduction and fix guide</li>
-                </ul>
+                <p>Undergraduate HackerOne audit on a global SaaS writing platform (XSS, CSRF, config findings with Burp Suite Pro, Netsparker, and Nessus) plus an isolated Android 8 CVE-2019-6447 reproduction lab.</p>
               </div>
             </article>
           </div>
 
-          <!-- PROJECT 05: HONOURS MEMORY FORENSICS RESEARCH PLATE -->
-          <article class="research-plate" data-spotlight data-reveal>
-            <div class="research-plate__copy">
+          <!-- PROJECT 05: OPEN HONOURS MEMORY FORENSICS RESEARCH ROW -->
+          <article class="research-row" data-reveal>
+            <div class="research-row__copy">
               <div class="plate-card__top">
                 <span class="card-meta">System 05 / Memory Forensics Research</span>
                 <span class="plate-tag">SLIIT Honours Thesis</span>
               </div>
               <h3>ML Memory Malware Classifier</h3>
-              <p>My honours research extracts API calls, registry hives, loaded DLLs, and active network sockets from Windows RAM images via Volatility, then scores evasive malware families using supervised machine learning to speed forensic triage.</p>
-              <ul class="clean-list">
-                <li>Volatility Framework, Python, and supervised machine learning</li>
-                <li>Published research pipeline on <a class="inline-link" href="https://github.com/SandaRuFdo" target="_blank" rel="noopener noreferrer">github.com/SandaRuFdo</a></li>
-              </ul>
+              <p>Extracts API calls, registry hives, loaded DLLs, and sockets from Windows RAM images via Volatility, then scores evasive malware families with supervised ML.</p>
+              <a class="ledger-link" href="https://github.com/SandaRuFdo" target="_blank" rel="noopener noreferrer">Inspect pipeline on github.com/SandaRuFdo &nearr;</a>
             </div>
 
             <div class="research-ledger" data-diagram="volatility-flow">
@@ -856,25 +850,29 @@ match:  [RULE-AI-04: cross-tenant exfiltration attempt]</pre>
     <!-- SECTION 04: PRODUCTION STACK (28 OFFICIAL LOGO PLATFORMS) & CREDENTIALS -->
     <section id="arsenal" class="band">
       <div class="wrap">
-        <div class="section-head" data-reveal>
-          <div class="section-title-wrap">
-            <span class="sec-num" aria-hidden="true">04</span>
-            <h2 class="section-title">Twenty-eight production platforms and verified credentials</h2>
-          </div>
-          <div class="filter-group" role="group" aria-label="Filter production stack by category">
+        <div class="chapter-rail" aria-hidden="true">
+          <span class="chapter-rail__id"><span class="chapter-rail__num">04</span> // PRODUCTION STACK</span>
+          <span class="chapter-rail__rule"></span>
+          <span class="chapter-rail__meta">28 ENTERPRISE PLATFORMS / 8 CERTIFICATIONS</span>
+        </div>
+
+        <div class="section-head section-head--center" data-reveal>
+          <h2 class="section-title">Twenty-eight production platforms and verified credentials</h2>
+          <p class="section-lead">Every platform below has been operated in live enterprise SOC, cloud, AppSec, or AI production environments.</p>
+          <div class="filter-group filter-group--center" role="group" aria-label="Filter production stack by category">
             <button type="button" class="filter-pill" data-arsenal-filter="all" aria-pressed="true">All (28)</button>
-            <button type="button" class="filter-pill" data-arsenal-filter="edr" aria-pressed="false">EDR &amp; Email (5)</button>
-            <button type="button" class="filter-pill" data-arsenal-filter="siem" aria-pressed="false">SIEM &amp; IR (6)</button>
-            <button type="button" class="filter-pill" data-arsenal-filter="cloud" aria-pressed="false">Cloud &amp; Zero Trust (6)</button>
-            <button type="button" class="filter-pill" data-arsenal-filter="vuln" aria-pressed="false">Vuln &amp; AppSec (6)</button>
-            <button type="button" class="filter-pill" data-arsenal-filter="ai" aria-pressed="false">Identity &amp; AI Sec (5)</button>
+            <button type="button" class="filter-pill" data-arsenal-filter="edr" aria-pressed="false">EDR &amp; Email</button>
+            <button type="button" class="filter-pill" data-arsenal-filter="siem" aria-pressed="false">SIEM &amp; IR</button>
+            <button type="button" class="filter-pill" data-arsenal-filter="cloud" aria-pressed="false">Cloud &amp; Zero Trust</button>
+            <button type="button" class="filter-pill" data-arsenal-filter="vuln" aria-pressed="false">Vuln &amp; AppSec</button>
+            <button type="button" class="filter-pill" data-arsenal-filter="ai" aria-pressed="false">Identity &amp; AI</button>
           </div>
         </div>
 
-        <div class="arsenal-grid" id="arsenalGrid" aria-live="polite"></div>
+        <div class="arsenal-lanes" id="arsenalGrid" aria-live="polite"></div>
 
-        <div class="certs-shell" id="certifications" data-spotlight data-reveal>
-          <div class="certs-shell__head">
+        <div class="certs-ledger" id="certifications" data-reveal>
+          <div class="certs-ledger__head">
             <h3>Verified certifications and hands-on lab tracks</h3>
             <span class="plate-tag">8 Exam-Backed Certifications / 2 Lab Tracks</span>
           </div>
@@ -923,20 +921,19 @@ match:  [RULE-AI-04: cross-tenant exfiltration attempt]</pre>
     <!-- SECTION 05: FIVE VERBATIM PEER ENDORSEMENTS, 16 BROADCASTS & 5 TALKS -->
     <section id="broadcasts" class="band band--raised">
       <div class="wrap">
+        <div class="chapter-rail" aria-hidden="true">
+          <span class="chapter-rail__id"><span class="chapter-rail__num">05</span> // VERIFIED SIGNAL</span>
+          <span class="chapter-rail__rule"></span>
+          <span class="chapter-rail__meta">5 PEER ENDORSEMENTS / 16 BROADCASTS</span>
+        </div>
+
         <div class="section-head" data-reveal>
-          <div class="section-title-wrap">
-            <span class="sec-num" aria-hidden="true">05</span>
-            <h2 class="section-title">Five verified peer endorsements, broadcasts, and public talks</h2>
-          </div>
-          <p class="section-lead">Five verbatim recommendations from security leaders, engineers, and HR partners confirm consistent delivery under incident pressure, alongside 16 archived broadcasts and 5 public talks.</p>
+          <h2 class="section-title">Five verified peer endorsements, broadcasts, and public talks</h2>
+          <p class="section-lead">Verbatim recommendations from security leaders, engineers, and HR partners, alongside 16 archived broadcasts and 5 public talks.</p>
         </div>
 
         <!-- INTERACTIVE 5-AUTHOR VERBATIM ENDORSEMENTS MONOGRAPH STAGE -->
-        <div class="voices-stage" id="voicesStage" data-spotlight data-reveal>
-          <span class="arch-tick arch-tick--tl" aria-hidden="true"></span>
-          <span class="arch-tick arch-tick--tr" aria-hidden="true"></span>
-          <span class="arch-tick arch-tick--bl" aria-hidden="true"></span>
-          <span class="arch-tick arch-tick--br" aria-hidden="true"></span>
+        <div class="voices-stage" id="voicesStage" data-reveal>
           <div class="voices-rail" id="voicesRail" role="tablist" aria-label="Select peer recommendation">
             <button type="button" class="voice-btn" role="tab" aria-selected="true" data-voice="sanali">
               <span class="voice-btn__name">Sanali Kaushalya</span>
@@ -986,7 +983,7 @@ match:  [RULE-AI-04: cross-tenant exfiltration attempt]</pre>
         <div class="media-grid" data-reveal>
           <div class="episode-list" id="episodeList" aria-live="polite"></div>
 
-          <aside class="keynote-panel" data-spotlight>
+          <aside class="keynote-panel">
             <span class="plate-tag">Selected keynotes &amp; workshops</span>
             <h3>Five public talks and corporate sessions</h3>
             <ul class="keynote-list">
@@ -1022,13 +1019,16 @@ match:  [RULE-AI-04: cross-tenant exfiltration attempt]</pre>
       <div class="grain" aria-hidden="true"></div>
 
       <div class="wrap">
+        <div class="chapter-rail" aria-hidden="true">
+          <span class="chapter-rail__id"><span class="chapter-rail__num">06</span> // DIRECT CONTACT</span>
+          <span class="chapter-rail__rule"></span>
+          <span class="chapter-rail__meta">COLOMBO / GLOBAL REMOTE / UAE</span>
+        </div>
+
         <div class="contact-grid" data-reveal>
           <div class="contact-copy">
-            <div class="section-title-wrap">
-              <span class="sec-num" aria-hidden="true">06</span>
-              <h2 class="section-title">Hiring for Senior SecOps, Cloud Security, Detection, or AI Security</h2>
-            </div>
-            <p class="section-lead">Immediate joiner (zero notice) for full-time Global Remote, international relocation, and UAE roles. Write directly, call, or download the verified CV.</p>
+            <h2 class="section-title">Hiring for Senior SecOps, Cloud Security, Detection, or AI Security</h2>
+            <p class="section-lead">Immediate joiner (zero notice) for full-time Global Remote, relocation, and UAE roles. Write directly, call, or download the verified CV.</p>
 
             <div class="contact-actions">
               <a class="btn-primary" href="mailto:hansakasandaru99@gmail.com">Send Email</a>
@@ -1038,7 +1038,7 @@ match:  [RULE-AI-04: cross-tenant exfiltration attempt]</pre>
             <div class="form-status" id="copyEmailStatus" role="status" aria-live="polite"></div>
           </div>
 
-          <div class="contact-ledger" data-spotlight>
+          <div class="contact-ledger">
             <div class="contact-ledger__row">
               <span>Direct Email</span>
               <a href="mailto:hansakasandaru99@gmail.com">hansakasandaru99@gmail.com</a>

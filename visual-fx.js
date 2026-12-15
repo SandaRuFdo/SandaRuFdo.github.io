@@ -1295,14 +1295,14 @@
       }
 
       var wordmarkUpdates = [];
-      var nearBottom = scrollTop >= docH - 64;
+      var nearBottom = scrollTop >= docH - 220;
       for (var w = 0; w < wordmarkNodes.length; w++) {
         var wel = wordmarkNodes[w];
         if (prefersReduced || nearBottom) {
           wordmarkUpdates.push({ el: wel, prog: 1 });
         } else {
           var wrect = wel.getBoundingClientRect();
-          var prog = Math.max(0.24, Math.min(1, (vh - wrect.top) / (vh * 0.34 + wrect.height)));
+          var prog = Math.max(0.24, Math.min(1, (vh - wrect.top + 80) / (vh * 0.28 + wrect.height)));
           wordmarkUpdates.push({ el: wel, prog: prog });
         }
       }

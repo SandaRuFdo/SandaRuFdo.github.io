@@ -11,7 +11,7 @@
 - **Direct Phones:** +94 77 988 3227 (Colombo, LK) | +971 50 355 7670 (Dubai, UAE)
 - **Executive Portfolio:** https://sandarufdo.github.io/
 - **Verified CV (PDF):** https://sandarufdo.github.io/Sandaru_Fernando_CV.pdf
-- **Independent Practice (InfoSec Diaries):** https://infosecdiaries.vercel.app/
+- **Independent Practice (InfoSec Diaries):** https://infosecdiaries.dev/
 - **Academy Portal (NIBM CertHub ISC2 CC):** https://nibmcc-academy.vercel.app/
 - **LinkedIn (Personal):** https://www.linkedin.com/in/sandarufernando
 - **LinkedIn (InfoSec Diaries):** https://www.linkedin.com/company/infosecdiaries/
@@ -40,7 +40,7 @@ Across five years and eight months inside enterprise SOCs, telecom testing teams
 - **Enterprise AI Policy & Governance Agent:** Full-stack fail-closed RAG security agent on AWS EC2 using FastAPI, Next.js 15, TypeScript, Anthropic Claude Opus SSE streaming, and ChromaDB Reciprocal Rank Fusion with Entra ID SSO, RBAC, rate limiting, audit logging, and prompt-injection defense.
 - **Cross-Cloud CrowdStrike & Qualys Hygiene Engine:** Python and Qualys CAR API automation reconciling Falcon CIDs across AWS, Azure, and GCP and tagging non-compliant workloads automatically.
 - **Production Open-Source SIEM Stack:** Wazuh XDR, Elastic Stack, and TheHive pipeline with custom XML decoders and automated SOC case routing.
-- **Authorized Bug Bounty Audit & CVE-2019-6447 Lab:** Undergraduate HackerOne web security testing on Grammarly scope plus an isolated Kali/Android 8 ES File Explorer CVE-2019-6447 reproduction lab.
+- **Authorized Bug Bounty Audit & CVE-2019-6447 Lab:** Undergraduate HackerOne web security testing on a global SaaS writing platform plus an isolated Kali/Android 8 ES File Explorer CVE-2019-6447 reproduction lab.
 - **ML Memory Malware Classifier (SLIIT BSc Honours Thesis):** Windows RAM forensics via Volatility paired with supervised machine learning for evasive malware classification.
 
 ## Education, Roots, and Certifications
