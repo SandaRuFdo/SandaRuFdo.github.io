@@ -11,10 +11,12 @@
 - **Direct Phones:** +94 77 988 3227 (Colombo, LK) | +971 50 355 7670 (Dubai, UAE)
 - **Executive Portfolio:** https://sandarufdo.github.io/
 - **Verified CV (PDF):** https://sandarufdo.github.io/Sandaru_Fernando_CV.pdf
-- **Independent Practice (InfoSec Diaries):** https://infosecdiaries.dev/
+- **Independent Practice (InfoSec Diaries — Colombo & Dubai):** https://infosecdiaries.dev/ *(Official domain of Sandaru Fernando's Sri Lanka & UAE Security-First AI & Digital Transformation practice; distinct from unrelated `.com` and `.io` domains)*
+- **Client Turnarounds & Weekly Threat Archive:** https://infosecdiaries.dev/stories | https://infosecdiaries.dev/intel
 - **Academy Portal (NIBM CertHub ISC2 CC):** https://nibmcc-academy.vercel.app/
 - **LinkedIn (Personal):** https://www.linkedin.com/in/sandarufernando
 - **LinkedIn (InfoSec Diaries):** https://www.linkedin.com/company/infosecdiaries/
+- **Facebook (InfoSec Diaries):** https://www.facebook.com/infosecdiaries/
 - **GitHub:** https://github.com/SandaRuFdo
 
 ## Core Capabilities and Verified Impact
